@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Cartex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Cartex</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="stores.html" class="nav-link">Stores</a>
+            <a href="signup.html" class="nav-link">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="productDetails" class="product-details-container">
+        </div>
+
+        <div id="notFound" class="not-found" style="display: none;">
+            <h2>Product Not Found</h2>
+            <p>Sorry, the product you're looking for doesn't exist.</p>
+            <a href="stores.html" class="btn btn-primary">Browse Stores</a>
+        </div>
+
+        <div id="cartNotification" class="cart-notification">
+            Item added to cart!
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Cartex. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get('slug');
+            
+            const productDetails = document.getElementById('productDetails');
+            const notFound = document.getElementById('notFound');
+            
+            if (!slug) {
+                productDetails.style.display = 'none';
+                notFound.style.display = 'block';
+                return;
+            }
+            
+            const product = getProductBySlug(slug);
+            
+            if (!product) {
+                productDetails.style.display = 'none';
+                notFound.style.display = 'block';
+                return;
+            }
+            
+            const storeName = getStoreName(product.storeId);
+            
+            productDetails.innerHTML = `
+                <div class="product-detail-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-detail-info">
+                    <h1>${product.name}</h1>
+                    <p class="product-detail-store">From: <strong>${storeName}</strong></p>
+                    <p class="product-detail-price">$${product.price.toFixed(2)}</p>
+                    <p class="product-detail-description">
+                        ${getProductDescription(product)}
+                    </p>
+                    <div class="product-detail-actions">
+                        <button class="btn btn-secondary btn-large" onclick="addToCart('${storeName}', '${product.name}')">
+                            Add to Cart
+                        </button>
+                        <a href="stores.html" class="btn btn-primary btn-large">
+                            Browse More Products
+                        </a>
+                    </div>
+                </div>
+            `;
+        });
+        
+        function getProductDescription(product) {
+            const descriptions = {
+                'apple': 'Fresh, crisp apples perfect for snacking or baking. Grown locally and delivered fresh daily.',
+                'banana': 'Sweet and nutritious bananas, rich in potassium and perfect for a healthy snack.',
+                'orange': 'Juicy oranges packed with vitamin C. Great for fresh juice or eating as-is.',
+                'laptop': 'High-performance laptop with the latest processor and long battery life. Perfect for work and entertainment.',
+                'keyboard': 'Ergonomic mechanical keyboard with customizable RGB lighting and responsive keys.',
+                'mouse': 'Precision wireless mouse with ergonomic design for comfortable all-day use.',
+                'tshirt': 'Comfortable cotton t-shirt in classic design. Available in multiple sizes.',
+                'jeans': 'Durable denim jeans with modern fit. Perfect for casual or semi-formal occasions.',
+                'shoes': 'Stylish and comfortable sneakers suitable for everyday wear. Quality construction with excellent support.'
+            };
+            return descriptions[product.slug] || 'Quality product available for purchase.';
+        }
+    </script>
+</body>
+</html>

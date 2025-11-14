@@ -23,6 +23,28 @@
             <a href="stores.html" class="btn btn-primary">Browse Stores</a>
         </div>
 
+        <div class="search-container">
+            <h2 class="search-heading">Search for Products</h2>
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search for products (e.g., Apple, Laptop, Jeans)..."
+                    onkeypress="handleSearchKeyPress(event)"
+                >
+                <button class="btn btn-primary search-btn" onclick="searchProducts()">
+                    🔍 Search
+                </button>
+            </div>
+        </div>
+
+        <div id="searchResults" class="search-results" style="display: none;">
+            <h2 id="searchResultsTitle"></h2>
+            <div id="searchResultsList" class="products-grid">
+            </div>
+        </div>
+
         <section class="features">
             <div class="feature-card">
                 <h3>🏪 Multiple Stores</h3>
@@ -42,6 +64,10 @@
     <footer class="footer">
         <p>&copy; 2024 Cartex. All rights reserved.</p>
     </footer>
+
+    <div id="cartNotification" class="cart-notification">
+        Item added to cart!
+    </div>
 
     <script src="script.js"></script>
 </body>

@@ -1,39 +1,56 @@
 # Cartex E-Commerce Website
 
 ## Overview
-Cartex is a simple multi-page e-commerce website that allows customers to browse products from different stores and add items to their shopping cart. The website also provides sign-up functionality for both customers and store owners.
+Cartex is a comprehensive multi-page e-commerce website that allows customers to search for products, browse stores, view individual product details, and add items to their shopping cart. The website includes product images, pricing, and dedicated product pages.
 
 **Technology Stack:** Vanilla HTML5, CSS3, and JavaScript (no frameworks)
 
 ## Current State
-The website is fully functional with three main pages:
-- Home page with navigation and feature highlights
+The website is fully functional with multiple pages:
+- Home page with product search functionality
 - Stores page displaying high-rated stores with product listings
+- Individual product detail pages for all 9 products
 - Sign-up page with dual forms for customers and store owners
 
 ## Project Structure
 
 ```
 /
-├── index.html      # Home page with welcome message and features
-├── stores.html     # Store listings and product display
-├── signup.html     # Sign-up forms for customers and store owners
-├── style.css       # Global styling and responsive design
-├── script.js       # JavaScript for interactivity and data management
-└── replit.md       # This documentation file
+├── index.html          # Home page with search and features
+├── stores.html         # Store listings and product display
+├── product.html        # Dynamic product detail page (query parameter based)
+├── signup.html         # Sign-up forms for customers and store owners
+├── style.css           # Global styling and responsive design
+├── script.js           # Centralized product catalog and functionality
+├── assets/
+│   └── images/         # Product images (9 stock photos)
+│       ├── apple.jpg
+│       ├── banana.jpg
+│       ├── orange.jpg
+│       ├── laptop.jpg
+│       ├── keyboard.jpg
+│       ├── mouse.jpg
+│       ├── tshirt.jpg
+│       ├── jeans.jpg
+│       └── shoes.jpg
+└── replit.md           # This documentation file
 ```
 
 ## Recent Changes (November 14, 2025)
 - Created complete multi-page website structure
-- Implemented navigation system linking all pages
-- Added three stores with product catalogs:
-  - Store A - Fresh Groceries (Apple, Banana, Orange)
-  - Store B - Tech Hub (Laptop, Keyboard, Mouse)
-  - Store C - Fashion Outlet (T-shirt, Jeans, Shoes)
-- Built dynamic product display functionality
+- **Implemented centralized product catalog** with prices, images, and slugs
+- **Added product images** for all 9 products (stock photos)
+- **Created dynamic product detail pages** (product.html with query parameters)
+- **Added search functionality on home page** with image results
+- Updated stores page to display product images and prices
+- Added "View Product" buttons linking to individual product pages
+- Implemented three stores with full product data:
+  - Store A - Fresh Groceries (Apple $1.99, Banana $0.99, Orange $1.49)
+  - Store B - Tech Hub (Laptop $899.99, Keyboard $49.99, Mouse $24.99)
+  - Store C - Fashion Outlet (T-shirt $19.99, Jeans $59.99, Shoes $79.99)
+- Enhanced product cards with images, prices, and action buttons
 - Created shopping cart system with add-to-cart feature
 - Implemented dual sign-up forms with tab switching
-- **Added product search functionality across all stores**
 - Styled website with clean, centered layout and responsive design
 - Set up Python HTTP server workflow on port 5000
 
@@ -41,6 +58,8 @@ The website is fully functional with three main pages:
 
 ### Home Page (index.html)
 - Welcome heading and intro text
+- **Product search bar** - Search across all stores
+- **Search results with images** - Shows product image, name, price, store, and action buttons
 - Navigation bar linking to all pages
 - Three feature cards highlighting website benefits
 - Call-to-action button to browse stores
@@ -49,11 +68,21 @@ The website is fully functional with three main pages:
 - **Product search bar** - Search across all stores by product name
 - Displays three high-rated stores with ratings and descriptions
 - "View Products" button for each store
-- Dynamic product display section
-- **Search results** - Shows matching products with store information
+- **Dynamic product cards with images** - Shows product image, name, price
+- **"View Product" and "Add to Cart" buttons** for each product
+- **Search results with images** - Shows matching products with store information
 - Add to Cart functionality with visual feedback
 - Cart notification popup
 - Enter key support for quick search
+
+### Product Detail Pages (product.html)
+- **Dynamic template** using query parameters (e.g., product.html?slug=apple)
+- **Large product image** display
+- Product name, store name, and price
+- **Product description** tailored to each item
+- "Add to Cart" and "Browse More Products" buttons
+- Responsive layout for mobile devices
+- Error handling for invalid product slugs
 
 ### Sign-Up Page (signup.html)
 - Tab switching between Customer and Store Owner forms
@@ -71,16 +100,20 @@ The website is fully functional with three main pages:
 - Professional navigation bar with active state
 
 ### JavaScript Functionality (script.js)
-- Store data management with product catalogs
-- Dynamic product display based on store selection
+- **Centralized product catalog** - Single source of truth for all products
+- Product data includes: id, name, slug, storeId, price, image path
+- Helper functions: getStoreName(), getProductBySlug()
+- Store data management with filtered product arrays
+- **Dynamic product display** with images, prices, and action buttons
 - **Product search across all stores** - Case-insensitive matching
-- **Search results display** - Shows product name, store name, and add to cart option
+- **Search results display** - Shows images, prices, store info, and action buttons
 - Shopping cart array to track added items
 - Tab switching for sign-up forms
 - Form submission handling with console logging
 - Visual notifications for user actions
 - Enter key handling for search input
 - DOMContentLoaded initialization
+- Product detail page rendering with query parameter parsing
 
 ## How to Use
 

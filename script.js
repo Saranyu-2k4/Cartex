@@ -1,24 +1,47 @@
+// Centralized product catalog
+const productsCatalog = [
+    { id: 1, name: "Apple", slug: "apple", storeId: "storeA", price: 1.99, image: "assets/images/apple.jpg" },
+    { id: 2, name: "Banana", slug: "banana", storeId: "storeA", price: 0.99, image: "assets/images/banana.jpg" },
+    { id: 3, name: "Orange", slug: "orange", storeId: "storeA", price: 1.49, image: "assets/images/orange.jpg" },
+    { id: 4, name: "Laptop", slug: "laptop", storeId: "storeB", price: 899.99, image: "assets/images/laptop.jpg" },
+    { id: 5, name: "Keyboard", slug: "keyboard", storeId: "storeB", price: 49.99, image: "assets/images/keyboard.jpg" },
+    { id: 6, name: "Mouse", slug: "mouse", storeId: "storeB", price: 24.99, image: "assets/images/mouse.jpg" },
+    { id: 7, name: "T-shirt", slug: "tshirt", storeId: "storeC", price: 19.99, image: "assets/images/tshirt.jpg" },
+    { id: 8, name: "Jeans", slug: "jeans", storeId: "storeC", price: 59.99, image: "assets/images/jeans.jpg" },
+    { id: 9, name: "Shoes", slug: "shoes", storeId: "storeC", price: 79.99, image: "assets/images/shoes.jpg" }
+];
+
 // Store data with products
 const storesData = {
     storeA: {
         name: "Store A - Fresh Groceries",
         rating: "⭐⭐⭐⭐⭐",
         description: "Fresh fruits and vegetables delivered daily",
-        products: ["Apple", "Banana", "Orange"]
+        products: productsCatalog.filter(p => p.storeId === "storeA")
     },
     storeB: {
         name: "Store B - Tech Hub",
         rating: "⭐⭐⭐⭐⭐",
         description: "Latest electronics and computer accessories",
-        products: ["Laptop", "Keyboard", "Mouse"]
+        products: productsCatalog.filter(p => p.storeId === "storeB")
     },
     storeC: {
         name: "Store C - Fashion Outlet",
         rating: "⭐⭐⭐⭐",
         description: "Trendy clothing for all occasions",
-        products: ["T-shirt", "Jeans", "Shoes"]
+        products: productsCatalog.filter(p => p.storeId === "storeC")
     }
 };
+
+// Helper function to get store name by ID
+function getStoreName(storeId) {
+    return storesData[storeId]?.name || "Unknown Store";
+}
+
+// Helper function to get product by slug
+function getProductBySlug(slug) {
+    return productsCatalog.find(p => p.slug === slug);
+}
 
 // Shopping cart array to store added items
 let shoppingCart = [];
@@ -60,8 +83,13 @@ function viewProducts(storeId) {
         const productCard = document.createElement('div');
         productCard.className = 'product-card';
         productCard.innerHTML = `
-            <h4>${product}</h4>
-            <button class="btn btn-secondary" onclick="addToCart('${store.name}', '${product}')">Add to Cart</button>
+            <img src="${product.image}" alt="${product.name}" class="product-image">
+            <h4>${product.name}</h4>
+            <p class="product-price">$${product.price.toFixed(2)}</p>
+            <div class="product-actions">
+                <a href="product.html?slug=${product.slug}" class="btn btn-primary btn-small">View Product</a>
+                <button class="btn btn-secondary btn-small" onclick="addToCart('${store.name}', '${product.name}')">Add to Cart</button>
+            </div>
         `;
         productsList.appendChild(productCard);
     });
@@ -118,43 +146,37 @@ function searchProducts() {
         return;
     }
     
-    const matchingProducts = [];
-    
-    Object.keys(storesData).forEach(storeId => {
-        const store = storesData[storeId];
-        store.products.forEach(product => {
-            if (product.toLowerCase().includes(searchTerm)) {
-                matchingProducts.push({
-                    productName: product,
-                    storeName: store.name,
-                    storeId: storeId
-                });
-            }
-        });
-    });
+    const matchingProducts = productsCatalog.filter(product => 
+        product.name.toLowerCase().includes(searchTerm)
+    );
     
     searchResultsList.innerHTML = '';
     
     if (matchingProducts.length === 0) {
         searchResultsTitle.textContent = `No products found for "${searchInput.value}"`;
         searchResults.style.display = 'block';
-        productsSection.style.display = 'none';
+        if (productsSection) productsSection.style.display = 'none';
     } else {
         searchResultsTitle.textContent = `Search Results for "${searchInput.value}" (${matchingProducts.length} found)`;
         
-        matchingProducts.forEach(item => {
+        matchingProducts.forEach(product => {
             const productCard = document.createElement('div');
             productCard.className = 'product-card search-result-card';
             productCard.innerHTML = `
-                <h4>${item.productName}</h4>
-                <p class="store-info">From: ${item.storeName}</p>
-                <button class="btn btn-secondary" onclick="addToCart('${item.storeName}', '${item.productName}')">Add to Cart</button>
+                <img src="${product.image}" alt="${product.name}" class="product-image">
+                <h4>${product.name}</h4>
+                <p class="store-info">From: ${getStoreName(product.storeId)}</p>
+                <p class="product-price">$${product.price.toFixed(2)}</p>
+                <div class="product-actions">
+                    <a href="product.html?slug=${product.slug}" class="btn btn-primary btn-small">View Product</a>
+                    <button class="btn btn-secondary btn-small" onclick="addToCart('${getStoreName(product.storeId)}', '${product.name}')">Add to Cart</button>
+                </div>
             `;
             searchResultsList.appendChild(productCard);
         });
         
         searchResults.style.display = 'block';
-        productsSection.style.display = 'none';
+        if (productsSection) productsSection.style.display = 'none';
         searchResults.scrollIntoView({ behavior: 'smooth' });
     }
 }
