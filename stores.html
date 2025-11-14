@@ -20,6 +20,27 @@
         <h1>High-Rated Stores Near You</h1>
         <p class="subtitle">Click "View Products" to see what each store offers</p>
 
+        <div class="search-container">
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search for products (e.g., Apple, Laptop, Jeans)..."
+                    onkeypress="handleSearchKeyPress(event)"
+                >
+                <button class="btn btn-primary search-btn" onclick="searchProducts()">
+                    🔍 Search
+                </button>
+            </div>
+        </div>
+
+        <div id="searchResults" class="search-results" style="display: none;">
+            <h2 id="searchResultsTitle"></h2>
+            <div id="searchResultsList" class="products-grid">
+            </div>
+        </div>
+
         <div class="stores-grid" id="storesGrid">
         </div>
 

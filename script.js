@@ -97,6 +97,75 @@ function showCartNotification() {
     }, 2000);
 }
 
+// Function to search for products across all stores
+function searchProducts() {
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const searchResultsTitle = document.getElementById('searchResultsTitle');
+    const searchResultsList = document.getElementById('searchResultsList');
+    const productsSection = document.getElementById('productsSection');
+    
+    if (!searchInput || !searchResults || !searchResultsTitle || !searchResultsList) return;
+    
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    
+    if (searchTerm === '') {
+        searchResults.style.display = 'none';
+        const productsList = document.getElementById('productsList');
+        if (productsSection && productsList && productsList.children.length > 0) {
+            productsSection.style.display = 'block';
+        }
+        return;
+    }
+    
+    const matchingProducts = [];
+    
+    Object.keys(storesData).forEach(storeId => {
+        const store = storesData[storeId];
+        store.products.forEach(product => {
+            if (product.toLowerCase().includes(searchTerm)) {
+                matchingProducts.push({
+                    productName: product,
+                    storeName: store.name,
+                    storeId: storeId
+                });
+            }
+        });
+    });
+    
+    searchResultsList.innerHTML = '';
+    
+    if (matchingProducts.length === 0) {
+        searchResultsTitle.textContent = `No products found for "${searchInput.value}"`;
+        searchResults.style.display = 'block';
+        productsSection.style.display = 'none';
+    } else {
+        searchResultsTitle.textContent = `Search Results for "${searchInput.value}" (${matchingProducts.length} found)`;
+        
+        matchingProducts.forEach(item => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card search-result-card';
+            productCard.innerHTML = `
+                <h4>${item.productName}</h4>
+                <p class="store-info">From: ${item.storeName}</p>
+                <button class="btn btn-secondary" onclick="addToCart('${item.storeName}', '${item.productName}')">Add to Cart</button>
+            `;
+            searchResultsList.appendChild(productCard);
+        });
+        
+        searchResults.style.display = 'block';
+        productsSection.style.display = 'none';
+        searchResults.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Function to handle Enter key press in search input
+function handleSearchKeyPress(event) {
+    if (event.key === 'Enter') {
+        searchProducts();
+    }
+}
+
 // Function to switch between sign-up tabs
 function switchTab(tabName) {
     const customerTab = document.getElementById('customerTab');

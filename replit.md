@@ -33,6 +33,7 @@ The website is fully functional with three main pages:
 - Built dynamic product display functionality
 - Created shopping cart system with add-to-cart feature
 - Implemented dual sign-up forms with tab switching
+- **Added product search functionality across all stores**
 - Styled website with clean, centered layout and responsive design
 - Set up Python HTTP server workflow on port 5000
 
@@ -45,11 +46,14 @@ The website is fully functional with three main pages:
 - Call-to-action button to browse stores
 
 ### Stores Page (stores.html)
+- **Product search bar** - Search across all stores by product name
 - Displays three high-rated stores with ratings and descriptions
 - "View Products" button for each store
 - Dynamic product display section
+- **Search results** - Shows matching products with store information
 - Add to Cart functionality with visual feedback
 - Cart notification popup
+- Enter key support for quick search
 
 ### Sign-Up Page (signup.html)
 - Tab switching between Customer and Store Owner forms
@@ -69,10 +73,13 @@ The website is fully functional with three main pages:
 ### JavaScript Functionality (script.js)
 - Store data management with product catalogs
 - Dynamic product display based on store selection
+- **Product search across all stores** - Case-insensitive matching
+- **Search results display** - Shows product name, store name, and add to cart option
 - Shopping cart array to track added items
 - Tab switching for sign-up forms
 - Form submission handling with console logging
 - Visual notifications for user actions
+- Enter key handling for search input
 - DOMContentLoaded initialization
 
 ## How to Use
