@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartex - Stores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Cartex</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="stores.html" class="nav-link active">Stores</a>
+            <a href="signup.html" class="nav-link">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>High-Rated Stores Near You</h1>
+        <p class="subtitle">Click "View Products" to see what each store offers</p>
+
+        <div class="stores-grid" id="storesGrid">
+        </div>
+
+        <div id="productsSection" class="products-section" style="display: none;">
+            <h2 id="storeName"></h2>
+            <div id="productsList" class="products-grid">
+            </div>
+        </div>
+
+        <div id="cartNotification" class="cart-notification">
+            Item added to cart!
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Cartex. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
