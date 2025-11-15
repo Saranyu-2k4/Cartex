@@ -144,27 +144,29 @@ body {
 }
 
 .feature-card {
-    background-color: white;
+    background-color: #ffffff;
     padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dcdcdc;
     text-align: center;
-    transition: transform 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .feature-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
 .feature-card h3 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1rem;
     font-size: 1.3rem;
+    font-weight: 700;
 }
 
 .feature-card p {
-    color: #7f8c8d;
+    color: #555555;
 }
 
 /* Buttons - Black & White Theme */
@@ -1497,13 +1499,18 @@ body {
 }
 
 .section-header h2 {
-    color: #2c3e50;
+    color: #000000;
     font-size: 2rem;
     margin-bottom: 0.5rem;
+    font-weight: 700;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .section-subtitle {
-    color: #7f8c8d;
+    color: #555555;
     font-size: 1rem;
     margin: 0;
 }
@@ -1518,10 +1525,11 @@ body {
 
 /* Store cards for home page */
 .store-card-home {
-    background-color: white;
-    border-radius: 10px;
+    background-color: #ffffff;
+    border-radius: 12px;
     padding: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dcdcdc;
     transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
@@ -1531,7 +1539,7 @@ body {
 
 .store-card-home:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
 .store-image-placeholder {
