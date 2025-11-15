@@ -146,12 +146,119 @@ body {
     background-color: #27ae60;
 }
 
+/* ===== STORES PAGE WITH SIDEBAR ===== */
+
+/* Stores Layout - Flex container for sidebar + content */
+.stores-layout {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Stores Filters Sidebar */
+.stores-filters-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+/* Filters Header */
+.filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.filters-header h3 {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.btn-reset {
+    background: none;
+    border: none;
+    color: #3498db;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.btn-reset:hover {
+    color: #2980b9;
+}
+
+/* Filter Groups */
+.filter-group {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group h4 {
+    color: #2c3e50;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+/* Filter Buttons */
+.filter-btn,
+.rating-filter-btn,
+.distance-filter-btn {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.rating-filter-btn:hover,
+.distance-filter-btn:hover {
+    background-color: #e8f4f8;
+    border-color: #3498db;
+}
+
+.filter-btn.active,
+.rating-filter-btn.active,
+.distance-filter-btn.active {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+    font-weight: 600;
+}
+
+.filter-btn:last-child,
+.rating-filter-btn:last-child,
+.distance-filter-btn:last-child {
+    margin-bottom: 0;
+}
+
+/* Stores Content Area */
+.stores-content {
+    flex: 1;
+    min-width: 0;
+}
+
 /* Stores Grid */
 .stores-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
-    margin-top: 2rem;
 }
 
 .store-card {
@@ -952,6 +1059,17 @@ body {
 
     .stores-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* Stores Layout - Stack sidebar above content on mobile */
+    .stores-layout {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .stores-filters-sidebar {
+        width: 100%;
+        position: static;
     }
 
     .products-grid {
