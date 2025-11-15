@@ -1,14 +1,14 @@
-// Centralized product catalog
+// Centralized product catalog with popularity and location data
 const productsCatalog = [
-    { id: 1, name: "Apple", slug: "apple", storeId: "storeA", price: 1.99, image: "assets/images/apple.jpg" },
-    { id: 2, name: "Banana", slug: "banana", storeId: "storeA", price: 0.99, image: "assets/images/banana.jpg" },
-    { id: 3, name: "Orange", slug: "orange", storeId: "storeA", price: 1.49, image: "assets/images/orange.jpg" },
-    { id: 4, name: "Laptop", slug: "laptop", storeId: "storeB", price: 899.99, image: "assets/images/laptop.jpg" },
-    { id: 5, name: "Keyboard", slug: "keyboard", storeId: "storeB", price: 49.99, image: "assets/images/keyboard.jpg" },
-    { id: 6, name: "Mouse", slug: "mouse", storeId: "storeB", price: 24.99, image: "assets/images/mouse.jpg" },
-    { id: 7, name: "T-shirt", slug: "tshirt", storeId: "storeC", price: 19.99, image: "assets/images/tshirt.jpg" },
-    { id: 8, name: "Jeans", slug: "jeans", storeId: "storeC", price: 59.99, image: "assets/images/jeans.jpg" },
-    { id: 9, name: "Shoes", slug: "shoes", storeId: "storeC", price: 79.99, image: "assets/images/shoes.jpg" }
+    { id: 1, name: "Apple", slug: "apple", storeId: "storeA", price: 1.99, image: "assets/images/apple.jpg", category: "Groceries", popularity: 1250, distance: 0.8 },
+    { id: 2, name: "Banana", slug: "banana", storeId: "storeA", price: 0.99, image: "assets/images/banana.jpg", category: "Groceries", popularity: 2100, distance: 0.8 },
+    { id: 3, name: "Orange", slug: "orange", storeId: "storeA", price: 1.49, image: "assets/images/orange.jpg", category: "Groceries", popularity: 890, distance: 0.8 },
+    { id: 4, name: "Laptop", slug: "laptop", storeId: "storeB", price: 899.99, image: "assets/images/laptop.jpg", category: "Electronics", popularity: 3500, distance: 1.2 },
+    { id: 5, name: "Keyboard", slug: "keyboard", storeId: "storeB", price: 49.99, image: "assets/images/keyboard.jpg", category: "Electronics", popularity: 1850, distance: 1.2 },
+    { id: 6, name: "Mouse", slug: "mouse", storeId: "storeB", price: 24.99, image: "assets/images/mouse.jpg", category: "Electronics", popularity: 1620, distance: 1.2 },
+    { id: 7, name: "T-shirt", slug: "tshirt", storeId: "storeC", price: 19.99, image: "assets/images/tshirt.jpg", category: "Fashion", popularity: 2800, distance: 2.5 },
+    { id: 8, name: "Jeans", slug: "jeans", storeId: "storeC", price: 59.99, image: "assets/images/jeans.jpg", category: "Fashion", popularity: 1980, distance: 2.5 },
+    { id: 9, name: "Shoes", slug: "shoes", storeId: "storeC", price: 79.99, image: "assets/images/shoes.jpg", category: "Fashion", popularity: 3200, distance: 2.5 }
 ];
 
 // Store data with products
@@ -41,6 +41,27 @@ function getStoreName(storeId) {
 // Helper function to get product by slug
 function getProductBySlug(slug) {
     return productsCatalog.find(p => p.slug === slug);
+}
+
+// Helper function to get nearby products sorted by popularity
+// Filters products within maxDistance (km) and sorts by popularity (highest first)
+function getNearbyPopularProducts(maxDistance = 3.0) {
+    return productsCatalog
+        .filter(product => product.distance <= maxDistance)
+        .sort((a, b) => b.popularity - a.popularity);
+}
+
+// Helper function to check if product is top selling (popularity > 2000)
+function isTopSelling(product) {
+    return product.popularity >= 2000;
+}
+
+// Helper function to get popularity badge text
+function getPopularityBadge(popularity) {
+    if (popularity >= 3000) return "🔥 Best Seller";
+    if (popularity >= 2000) return "⭐ Top Selling";
+    if (popularity >= 1500) return "📈 Popular";
+    return "";
 }
 
 // Shopping cart array to store added items
@@ -251,7 +272,7 @@ function displayAllProducts(searchTerm = '') {
     
     productsGrid.innerHTML = '';
     
-    let productsToDisplay = productsCatalog;
+    let productsToDisplay;
     
     if (searchTerm) {
         productsToDisplay = productsCatalog.filter(product => 
@@ -260,6 +281,13 @@ function displayAllProducts(searchTerm = '') {
         
         if (subtitle) {
             subtitle.textContent = `Search results for "${searchTerm}" (${productsToDisplay.length} found)`;
+        }
+    } else {
+        // Show nearby products sorted by popularity
+        productsToDisplay = getNearbyPopularProducts();
+        
+        if (subtitle) {
+            subtitle.textContent = `Showing ${productsToDisplay.length} products nearby, sorted by popularity`;
         }
     }
     
@@ -273,12 +301,17 @@ function displayAllProducts(searchTerm = '') {
     productsGrid.style.display = 'grid';
     
     productsToDisplay.forEach(product => {
+        const popularityBadge = getPopularityBadge(product.popularity);
+        const badgeHTML = popularityBadge ? `<span class="popularity-badge">${popularityBadge}</span>` : '';
+        
         const productCard = document.createElement('div');
         productCard.className = 'product-card';
         productCard.innerHTML = `
+            ${badgeHTML}
             <img src="${product.image}" alt="${product.name}" class="product-image">
             <h4>${product.name}</h4>
             <p class="store-info">From: ${getStoreName(product.storeId)}</p>
+            <p class="distance-info">📍 ${product.distance.toFixed(1)} km away</p>
             <p class="product-price">$${product.price.toFixed(2)}</p>
             <div class="product-actions">
                 <a href="product.html?slug=${product.slug}" class="btn btn-primary btn-small">View Product</a>

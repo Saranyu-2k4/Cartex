@@ -60,15 +60,20 @@
             }
             
             const storeName = getStoreName(product.storeId);
+            const popularityBadge = getPopularityBadge(product.popularity);
+            const badgeHTML = popularityBadge ? `<span class="popularity-badge-large">${popularityBadge}</span>` : '';
             
             productDetails.innerHTML = `
                 <div class="product-detail-image">
                     <img src="${product.image}" alt="${product.name}">
                 </div>
                 <div class="product-detail-info">
+                    ${badgeHTML}
                     <h1>${product.name}</h1>
                     <p class="product-detail-store">From: <strong>${storeName}</strong></p>
+                    <p class="distance-info">📍 ${product.distance.toFixed(1)} km away</p>
                     <p class="product-detail-price">$${product.price.toFixed(2)}</p>
+                    <p class="popularity-info">👥 ${product.popularity.toLocaleString()} sales</p>
                     <p class="product-detail-description">
                         ${getProductDescription(product)}
                     </p>
