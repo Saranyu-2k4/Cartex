@@ -61,10 +61,13 @@
                         </div>
                     </div>
 
-                    <!-- Compact Slider -->
-                    <div class="compact-slider-wrapper">
-                        <input type="range" id="min-price-slider" min="0" max="200000" value="0" step="100" class="compact-slider" />
-                        <input type="range" id="max-price-slider" min="0" max="200000" value="200000" step="100" class="compact-slider" />
+                    <!-- Dual-Handle Slider -->
+                    <div class="dual-slider-wrapper">
+                        <div class="slider-track" id="slider-track"></div>
+                        <input type="range" id="min-price-slider" min="0" max="200000" value="0" step="100" 
+                               class="dual-slider dual-slider-min" aria-label="Minimum price" tabindex="0" />
+                        <input type="range" id="max-price-slider" min="0" max="200000" value="200000" step="100" 
+                               class="dual-slider dual-slider-max" aria-label="Maximum price" tabindex="0" />
                     </div>
 
                     <!-- Compact Quick Price Buttons -->
