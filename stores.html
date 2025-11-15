@@ -49,27 +49,27 @@
                 <!-- Category Filter -->
                 <div class="filter-group">
                     <h4>Category</h4>
-                    <button class="filter-btn active" onclick="filterStoresByCategory('All')">All</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Electronics Stores')">Electronics Stores</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Grocery Stores')">Grocery Stores</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Clothing Stores')">Clothing Stores</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Home & Kitchen Stores')">Home & Kitchen Stores</button>
+                    <button class="filter-btn active" onclick="filterStoresByCategory('All', event)">All</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Electronics Stores', event)">Electronics Stores</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Grocery Stores', event)">Grocery Stores</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Clothing Stores', event)">Clothing Stores</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Home & Kitchen Stores', event)">Home & Kitchen Stores</button>
                 </div>
 
                 <!-- Rating Filter -->
                 <div class="filter-group">
                     <h4>Rating</h4>
-                    <button class="rating-filter-btn" onclick="filterStoresByRating(4)">⭐ 4 stars & above</button>
-                    <button class="rating-filter-btn" onclick="filterStoresByRating(3)">⭐ 3 stars & above</button>
-                    <button class="rating-filter-btn" onclick="filterStoresByRating(2)">⭐ 2 stars & above</button>
+                    <button class="rating-filter-btn" onclick="filterStoresByRating(4, event)">⭐ 4 stars & above</button>
+                    <button class="rating-filter-btn" onclick="filterStoresByRating(3, event)">⭐ 3 stars & above</button>
+                    <button class="rating-filter-btn" onclick="filterStoresByRating(2, event)">⭐ 2 stars & above</button>
                 </div>
 
                 <!-- Distance Filter -->
                 <div class="filter-group">
                     <h4>Distance</h4>
-                    <button class="distance-filter-btn" onclick="filterStoresByDistance(1)">📍 Within 1 km</button>
-                    <button class="distance-filter-btn" onclick="filterStoresByDistance(5)">📍 Within 5 km</button>
-                    <button class="distance-filter-btn" onclick="filterStoresByDistance(10)">📍 Within 10 km</button>
+                    <button class="distance-filter-btn" onclick="filterStoresByDistance(1, event)">📍 Within 1 km</button>
+                    <button class="distance-filter-btn" onclick="filterStoresByDistance(5, event)">📍 Within 5 km</button>
+                    <button class="distance-filter-btn" onclick="filterStoresByDistance(10, event)">📍 Within 10 km</button>
                 </div>
             </aside>
 

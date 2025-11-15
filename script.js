@@ -228,42 +228,48 @@ let currentStoreRating = 0;
 let currentStoreDistance = Infinity;
 
 // Function to filter stores by category
-function filterStoresByCategory(category) {
+function filterStoresByCategory(category, clickEvent) {
     currentStoreCategory = category;
     
     // Update active button styling
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.remove('active');
     });
-    event.target.classList.add('active');
+    if (clickEvent && clickEvent.target) {
+        clickEvent.target.classList.add('active');
+    }
     
     // Apply all filters
     applyAllStoreFilters();
 }
 
 // Function to filter stores by rating
-function filterStoresByRating(minRating) {
+function filterStoresByRating(minRating, clickEvent) {
     currentStoreRating = minRating;
     
     // Update active button styling
     document.querySelectorAll('.rating-filter-btn').forEach(btn => {
         btn.classList.remove('active');
     });
-    event.target.classList.add('active');
+    if (clickEvent && clickEvent.target) {
+        clickEvent.target.classList.add('active');
+    }
     
     // Apply all filters
     applyAllStoreFilters();
 }
 
 // Function to filter stores by distance
-function filterStoresByDistance(maxDistance) {
+function filterStoresByDistance(maxDistance, clickEvent) {
     currentStoreDistance = maxDistance;
     
     // Update active button styling
     document.querySelectorAll('.distance-filter-btn').forEach(btn => {
         btn.classList.remove('active');
     });
-    event.target.classList.add('active');
+    if (clickEvent && clickEvent.target) {
+        clickEvent.target.classList.add('active');
+    }
     
     // Apply all filters
     applyAllStoreFilters();
