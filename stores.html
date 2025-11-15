@@ -37,7 +37,47 @@
             </div>
         </div>
 
-        <div class="stores-grid" id="storesGrid">
+        <!-- Stores Layout with Sidebar -->
+        <div class="stores-layout">
+            <!-- Left Sidebar with Filters -->
+            <aside class="stores-filters-sidebar">
+                <div class="filters-header">
+                    <h3>Filters</h3>
+                    <button class="btn-reset" onclick="resetStoreFilters()">Reset All</button>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <button class="filter-btn active" onclick="filterStoresByCategory('All')">All</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Electronics Stores')">Electronics Stores</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Grocery Stores')">Grocery Stores</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Clothing Stores')">Clothing Stores</button>
+                    <button class="filter-btn" onclick="filterStoresByCategory('Home & Kitchen Stores')">Home & Kitchen Stores</button>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h4>Rating</h4>
+                    <button class="rating-filter-btn" onclick="filterStoresByRating(4)">⭐ 4 stars & above</button>
+                    <button class="rating-filter-btn" onclick="filterStoresByRating(3)">⭐ 3 stars & above</button>
+                    <button class="rating-filter-btn" onclick="filterStoresByRating(2)">⭐ 2 stars & above</button>
+                </div>
+
+                <!-- Distance Filter -->
+                <div class="filter-group">
+                    <h4>Distance</h4>
+                    <button class="distance-filter-btn" onclick="filterStoresByDistance(1)">📍 Within 1 km</button>
+                    <button class="distance-filter-btn" onclick="filterStoresByDistance(5)">📍 Within 5 km</button>
+                    <button class="distance-filter-btn" onclick="filterStoresByDistance(10)">📍 Within 10 km</button>
+                </div>
+            </aside>
+
+            <!-- Right Content - Stores Grid -->
+            <div class="stores-content">
+                <div class="stores-grid" id="storesGrid">
+                </div>
+            </div>
         </div>
 
         <div id="productsSection" class="products-section" style="display: none;">
