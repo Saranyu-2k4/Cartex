@@ -41,6 +41,17 @@ The website is fully functional with multiple pages:
 ## Recent Changes
 
 ### November 15, 2025
+- **Added Category Filter System to Products Page**
+  - Added filter bar with four category buttons: All, Electronics, Groceries, Fashion
+  - Filter buttons display above product grid on products.html
+  - Active filter button highlighted with blue background (#3498db)
+  - Category filtering works seamlessly with search functionality
+  - Unified rendering path through displayAllProducts() for consistent behavior
+  - Subtitle updates dynamically to show current category filter
+  - Filter resets search input when switching categories
+  - Smooth transitions between search and filter modes without page reloads
+  - filterProducts() function manages category state and triggers re-rendering
+  - currentCategoryFilter variable tracks active category across operations
 - **Added Shopping Cart Feature**
   - Created new cart.html page with full cart management
   - Added Cart link to navigation bar on all pages with dynamic item count badge
@@ -109,6 +120,11 @@ The website is fully functional with multiple pages:
 - Call-to-action button to browse stores
 
 ### Products Page (products.html) - "Most Selling Products Near You"
+- **Category filtering** - Filter bar with four category buttons (All, Electronics, Groceries, Fashion)
+  - Active filter highlighted with blue background
+  - Integrates seamlessly with search functionality
+  - Smooth transitions without page reloads
+  - Subtitle updates dynamically to show current category
 - **Popularity-based sorting** - Products sorted by sales count (highest first)
 - **Location filtering** - Shows products within 3 km of customer
 - **Popularity badges** displayed on product cards:
