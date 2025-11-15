@@ -37,11 +37,18 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
     - **Hover Effects:** Cards elevate on hover for better user interaction feedback
 - **Dynamic Product Display:** Products are dynamically rendered with images, prices, popularity badges (e.g., "🔥 Best Seller"), and distance information (e.g., "📍 1.2 km away").
 - **Stores Page:**
+    - **Left Filter Sidebar (250px):** Sticky sidebar with three filter groups
+        - **Category Filter:** All, Electronics Stores, Grocery Stores, Clothing Stores, Home & Kitchen Stores
+        - **Rating Filter:** 4 stars & above, 3 stars & above, 2 stars & above
+        - **Distance Filter:** Within 1 km, Within 5 km, Within 10 km
     - **Store Search:** Dedicated search bar that filters stores by name, category, or description
+    - **Combined Filtering (AND logic):** All filters work together (category + rating + distance + search)
     - **Store Cards:** Display store name, rating, description, category, distance, and product count
-    - **Real-time Filtering:** Search results update instantly as user types or clicks Search button
+    - **Real-time Filtering:** All filters update instantly with active button styling
     - **View Products Button:** Links to each store's product catalog
-    - **No Results Message:** Shows helpful message when no stores match the search
+    - **Reset All Button:** Clears all active filters and search
+    - **Responsive Layout:** Sidebar stacks above stores on mobile devices
+    - **No Results Message:** Shows helpful message when no stores match the filters
 - **Search & Filtering:**
     - **Product Search:** Global search functionality on the Home and Products pages
     - **Store Search:** Dedicated store search on the Stores page
