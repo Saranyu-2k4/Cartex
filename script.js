@@ -485,6 +485,10 @@ function filterByPrice(minPrice, maxPrice) {
     if (minSlider) minSlider.value = minPrice;
     if (maxSlider) maxSlider.value = maxPrice;
     
+    // Update visual track and z-index
+    updateSliderTrack();
+    updateSliderZIndex();
+    
     // Get current search term
     const searchInput = document.getElementById('product-search-input');
     const searchTerm = searchInput ? searchInput.value.trim() : '';
@@ -510,6 +514,52 @@ function applyQuickPriceFilter(minPrice, maxPrice, event) {
     filterByPrice(minPrice, maxPrice);
 }
 
+// Helper function to update the visual track fill for dual slider
+function updateSliderTrack() {
+    const sliderTrack = document.getElementById('slider-track');
+    const minSlider = document.getElementById('min-price-slider');
+    const maxSlider = document.getElementById('max-price-slider');
+    
+    if (!sliderTrack || !minSlider || !maxSlider) return;
+    
+    const min = parseInt(minSlider.min);
+    const max = parseInt(minSlider.max);
+    const minVal = parseInt(minSlider.value);
+    const maxVal = parseInt(maxSlider.value);
+    
+    // Calculate percentages
+    const minPercent = ((minVal - min) / (max - min)) * 100;
+    const maxPercent = ((maxVal - min) / (max - min)) * 100;
+    
+    // Update track gradient to show active range
+    sliderTrack.style.background = `linear-gradient(to right, 
+        #e0e0e0 0%, 
+        #e0e0e0 ${minPercent}%, 
+        #3498db ${minPercent}%, 
+        #27ae60 ${maxPercent}%, 
+        #e0e0e0 ${maxPercent}%, 
+        #e0e0e0 100%)`;
+}
+
+// Helper function to manage z-index for overlapping thumbs
+function updateSliderZIndex() {
+    const minSlider = document.getElementById('min-price-slider');
+    const maxSlider = document.getElementById('max-price-slider');
+    
+    if (!minSlider || !maxSlider) return;
+    
+    const minVal = parseInt(minSlider.value);
+    const maxVal = parseInt(maxSlider.value);
+    const gap = maxVal - minVal;
+    
+    // When thumbs are close (within 5% of range), bring min slider to front
+    if (gap < 10000) {
+        minSlider.classList.add('active-thumb');
+    } else {
+        minSlider.classList.remove('active-thumb');
+    }
+}
+
 // Function to initialize price filter event listeners
 function initializePriceFilter() {
     const minInput = document.getElementById('min-price-input');
@@ -519,37 +569,121 @@ function initializePriceFilter() {
     
     if (!minInput || !maxInput || !minSlider || !maxSlider) return;
     
-    // Sync min input with min slider
-    minInput.addEventListener('input', function() {
-        let value = parseInt(this.value) || 0;
-        if (value > currentMaxPrice) value = currentMaxPrice;
-        minSlider.value = value;
-        filterByPrice(value, currentMaxPrice);
-    });
+    const step = 100;
+    const minLimit = 0;
+    const maxLimit = 200000;
     
-    // Sync max input with max slider
-    maxInput.addEventListener('input', function() {
-        let value = parseInt(this.value) || 200000;
-        if (value < currentMinPrice) value = currentMinPrice;
-        maxSlider.value = value;
-        filterByPrice(currentMinPrice, value);
-    });
+    // Initialize track fill
+    updateSliderTrack();
+    updateSliderZIndex();
     
-    // Sync min slider with min input
+    // Min slider event listener
     minSlider.addEventListener('input', function() {
         let value = parseInt(this.value);
-        if (value > currentMaxPrice) value = currentMaxPrice;
+        const maxValue = parseInt(maxSlider.value);
+        
+        // Constraint: min cannot be greater than max - step
+        if (value > maxValue - step) {
+            value = maxValue - step;
+        }
+        
+        // Clamp to limits
+        if (value < minLimit) value = minLimit;
+        
+        // Update slider and input
         this.value = value;
-        filterByPrice(value, currentMaxPrice);
+        minInput.value = value;
+        
+        // Update visual track and z-index
+        updateSliderTrack();
+        updateSliderZIndex();
+        
+        // Apply filter
+        filterByPrice(value, maxValue);
     });
     
-    // Sync max slider with max input
+    // Max slider event listener
     maxSlider.addEventListener('input', function() {
         let value = parseInt(this.value);
-        if (value < currentMinPrice) value = currentMinPrice;
+        const minValue = parseInt(minSlider.value);
+        
+        // Constraint: max cannot be less than min + step
+        if (value < minValue + step) {
+            value = minValue + step;
+        }
+        
+        // Clamp to limits
+        if (value > maxLimit) value = maxLimit;
+        
+        // Update slider and input
         this.value = value;
-        filterByPrice(currentMinPrice, value);
+        maxInput.value = value;
+        
+        // Update visual track and z-index
+        updateSliderTrack();
+        updateSliderZIndex();
+        
+        // Apply filter
+        filterByPrice(minValue, value);
     });
+    
+    // Min input event listener
+    minInput.addEventListener('input', function() {
+        let value = parseInt(this.value) || 0;
+        const maxValue = parseInt(maxSlider.value);
+        
+        // Constraint: min cannot be greater than max - step
+        if (value > maxValue - step) {
+            value = maxValue - step;
+        }
+        
+        // Clamp to limits
+        if (value < minLimit) value = minLimit;
+        if (value > maxLimit) value = maxLimit;
+        
+        // Update input and slider
+        this.value = value;
+        minSlider.value = value;
+        
+        // Update visual track and z-index
+        updateSliderTrack();
+        updateSliderZIndex();
+        
+        // Apply filter
+        filterByPrice(value, maxValue);
+    });
+    
+    // Max input event listener
+    maxInput.addEventListener('input', function() {
+        let value = parseInt(this.value) || 200000;
+        const minValue = parseInt(minSlider.value);
+        
+        // Constraint: max cannot be less than min + step
+        if (value < minValue + step) {
+            value = minValue + step;
+        }
+        
+        // Clamp to limits
+        if (value < minLimit) value = minLimit;
+        if (value > maxLimit) value = maxLimit;
+        
+        // Update input and slider
+        this.value = value;
+        maxSlider.value = value;
+        
+        // Update visual track and z-index
+        updateSliderTrack();
+        updateSliderZIndex();
+        
+        // Apply filter
+        filterByPrice(minValue, value);
+    });
+    
+    // Also update track when using quick filter buttons
+    setTimeout(() => {
+        updateSliderTrack();
+        updateSliderZIndex();
+    }, 100);
 }
 
 // Function to display all products on the products page
