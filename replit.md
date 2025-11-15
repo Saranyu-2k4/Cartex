@@ -28,6 +28,13 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
     - **productsCatalog:** Single array containing all product data with categories, sales (popularity), and distance
     - **storesCatalog:** Single source of truth for all store data (id, name, rating, description, category, distance, products)
     - Automatic product count calculation to keep store metadata in sync
+- **Home Page:**
+    - **Top Selling Stores Near You:** Displays top 5 stores sorted by total popularity (sum of all products' popularity)
+    - **Top Selling Products:** Shows top 9 products sorted by individual popularity
+    - **Store Cards:** Display store icon, name, rating, distance, category, and "View Products" button
+    - **Product Cards:** Display product image, name, store, price, sold count, and action buttons (View/Add to Cart)
+    - **Responsive Grid Layout:** Automatically adjusts from multi-column to single-column on mobile devices
+    - **Hover Effects:** Cards elevate on hover for better user interaction feedback
 - **Dynamic Product Display:** Products are dynamically rendered with images, prices, popularity badges (e.g., "🔥 Best Seller"), and distance information (e.g., "📍 1.2 km away").
 - **Stores Page:**
     - **Store Search:** Dedicated search bar that filters stores by name, category, or description
