@@ -178,6 +178,37 @@ body {
     margin-bottom: 1.5rem;
 }
 
+.store-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.store-meta span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.store-category {
+    font-weight: 600;
+    color: #3498db;
+}
+
+.store-distance {
+    color: #27ae60;
+}
+
+.store-products {
+    color: #e67e22;
+}
+
 /* Products Section */
 .products-section {
     margin-top: 3rem;

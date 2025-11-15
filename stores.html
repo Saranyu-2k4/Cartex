@@ -28,18 +28,12 @@
                     type="text" 
                     id="searchInput" 
                     class="search-input" 
-                    placeholder="Search for products (e.g., Apple, Laptop, Jeans)..."
-                    onkeypress="handleSearchKeyPress(event)"
+                    placeholder="Search for stores (e.g., Groceries, Tech Hub, Fashion)..."
+                    onkeypress="handleStoreSearchKeyPress(event)"
                 >
-                <button class="btn btn-primary search-btn" onclick="searchProducts()">
+                <button class="btn btn-primary search-btn" onclick="searchStores()">
                     🔍 Search
                 </button>
-            </div>
-        </div>
-
-        <div id="searchResults" class="search-results" style="display: none;">
-            <h2 id="searchResultsTitle"></h2>
-            <div id="searchResultsList" class="products-grid">
             </div>
         </div>
 

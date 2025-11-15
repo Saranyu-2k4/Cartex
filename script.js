@@ -33,6 +33,43 @@ const storesData = {
     }
 };
 
+// Stores array for easier filtering and searching
+const storesCatalog = [
+    {
+        id: "storeA",
+        name: "Store A - Fresh Groceries",
+        shortName: "Fresh Groceries",
+        rating: 5,
+        ratingStars: "⭐⭐⭐⭐⭐",
+        description: "Fresh fruits and vegetables delivered daily",
+        category: "Groceries",
+        distance: 0.8,
+        productsCount: 3
+    },
+    {
+        id: "storeB",
+        name: "Store B - Tech Hub",
+        shortName: "Tech Hub",
+        rating: 5,
+        ratingStars: "⭐⭐⭐⭐⭐",
+        description: "Latest electronics and computer accessories",
+        category: "Electronics",
+        distance: 1.2,
+        productsCount: 3
+    },
+    {
+        id: "storeC",
+        name: "Store C - Fashion Outlet",
+        shortName: "Fashion Outlet",
+        rating: 4,
+        ratingStars: "⭐⭐⭐⭐",
+        description: "Trendy clothing for all occasions",
+        category: "Fashion",
+        distance: 2.5,
+        productsCount: 3
+    }
+];
+
 // Helper function to get store name by ID
 function getStoreName(storeId) {
     return storesData[storeId]?.name || "Unknown Store";
@@ -115,24 +152,69 @@ function getCartTotal() {
 }
 
 // Function to display stores on the stores page
-function displayStores() {
+// Function to display stores (all or filtered by search)
+function displayStores(storesToDisplay = storesCatalog) {
     const storesGrid = document.getElementById('storesGrid');
     if (!storesGrid) return;
 
-    Object.keys(storesData).forEach(storeId => {
-        const store = storesData[storeId];
-        
+    storesGrid.innerHTML = '';
+
+    if (storesToDisplay.length === 0) {
+        storesGrid.innerHTML = '<div class="no-results"><p>No stores found. Try a different search term!</p></div>';
+        return;
+    }
+
+    storesToDisplay.forEach(store => {
         const storeCard = document.createElement('div');
         storeCard.className = 'store-card';
         storeCard.innerHTML = `
             <h3>${store.name}</h3>
-            <div class="store-rating">${store.rating}</div>
+            <div class="store-rating">${store.ratingStars} (${store.rating}/5)</div>
             <p class="store-description">${store.description}</p>
-            <button class="btn btn-primary" onclick="viewProducts('${storeId}')">View Products</button>
+            <div class="store-meta">
+                <span class="store-category">📦 ${store.category}</span>
+                <span class="store-distance">📍 ${store.distance.toFixed(1)} km away</span>
+                <span class="store-products">🛍️ ${store.productsCount} products</span>
+            </div>
+            <button class="btn btn-primary" onclick="viewProducts('${store.id}')">View Products</button>
         `;
         
         storesGrid.appendChild(storeCard);
     });
+}
+
+// Function to search stores
+function searchStores() {
+    const searchInput = document.getElementById('searchInput');
+    const storesGrid = document.getElementById('storesGrid');
+    
+    if (!searchInput || !storesGrid) return;
+    
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    
+    // If search is empty, show all stores
+    if (searchTerm === '') {
+        displayStores(storesCatalog);
+        return;
+    }
+    
+    // Filter stores by name, category, or description
+    const matchingStores = storesCatalog.filter(store => 
+        store.name.toLowerCase().includes(searchTerm) ||
+        store.shortName.toLowerCase().includes(searchTerm) ||
+        store.category.toLowerCase().includes(searchTerm) ||
+        store.description.toLowerCase().includes(searchTerm)
+    );
+    
+    // Display filtered stores
+    displayStores(matchingStores);
+}
+
+// Function to handle search keypress (Enter key)
+function handleStoreSearchKeyPress(event) {
+    if (event.key === 'Enter') {
+        searchStores();
+    }
 }
 
 // Function to display products for a selected store
