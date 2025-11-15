@@ -64,8 +64,48 @@ function getPopularityBadge(popularity) {
     return "";
 }
 
-// Shopping cart array to store added items
+// Shopping cart array to store added items (now synced with localStorage)
 let shoppingCart = [];
+
+// Load cart from localStorage on page load
+function loadCartFromStorage() {
+    const savedCart = localStorage.getItem('cartexCart');
+    if (savedCart) {
+        shoppingCart = JSON.parse(savedCart);
+    }
+    updateCartCount();
+}
+
+// Save cart to localStorage
+function saveCartToStorage() {
+    localStorage.setItem('cartexCart', JSON.stringify(shoppingCart));
+    updateCartCount();
+}
+
+// Update cart count in navigation bar
+function updateCartCount() {
+    const cartCountElement = document.getElementById('nav-cart-count');
+    if (cartCountElement) {
+        const totalItems = shoppingCart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountElement.textContent = totalItems;
+        
+        if (totalItems > 0) {
+            cartCountElement.style.display = 'inline-block';
+        } else {
+            cartCountElement.style.display = 'none';
+        }
+    }
+}
+
+// Get cart total count
+function getCartItemCount() {
+    return shoppingCart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+// Get cart total price
+function getCartTotal() {
+    return shoppingCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+}
 
 // Function to display stores on the stores page
 function displayStores() {
@@ -120,30 +160,153 @@ function viewProducts(storeId) {
 }
 
 // Function to add item to cart
-function addToCart(storeName, productName) {
-    const cartItem = {
-        store: storeName,
-        product: productName,
-        timestamp: new Date().toISOString()
-    };
+function addToCart(storeName, productName, productSlug = null) {
+    const product = productSlug ? getProductBySlug(productSlug) : productsCatalog.find(p => p.name === productName);
     
-    shoppingCart.push(cartItem);
+    if (!product) {
+        console.error('Product not found:', productName);
+        return;
+    }
     
+    const existingItemIndex = shoppingCart.findIndex(item => item.slug === product.slug);
+    
+    if (existingItemIndex !== -1) {
+        shoppingCart[existingItemIndex].quantity += 1;
+    } else {
+        const cartItem = {
+            id: product.id,
+            slug: product.slug,
+            name: product.name,
+            store: storeName,
+            storeId: product.storeId,
+            price: product.price,
+            image: product.image,
+            quantity: 1,
+            addedAt: new Date().toISOString()
+        };
+        shoppingCart.push(cartItem);
+    }
+    
+    saveCartToStorage();
     console.log('Cart updated:', shoppingCart);
-    
     showCartNotification();
 }
 
+// Function to remove item from cart
+function removeFromCart(slug) {
+    const index = shoppingCart.findIndex(item => item.slug === slug);
+    if (index !== -1) {
+        shoppingCart.splice(index, 1);
+        saveCartToStorage();
+        displayCartItems();
+        showCartNotification('Item removed from cart!');
+    }
+}
+
+// Function to update quantity in cart
+function updateCartQuantity(slug, newQuantity) {
+    const item = shoppingCart.find(item => item.slug === slug);
+    if (item) {
+        if (newQuantity <= 0) {
+            removeFromCart(slug);
+        } else {
+            item.quantity = newQuantity;
+            saveCartToStorage();
+            displayCartItems();
+        }
+    }
+}
+
+// Function to clear entire cart
+function clearCart() {
+    shoppingCart = [];
+    saveCartToStorage();
+    displayCartItems();
+}
+
 // Function to show cart notification
-function showCartNotification() {
+function showCartNotification(message = 'Item added to cart!') {
     const notification = document.getElementById('cartNotification');
     if (!notification) return;
     
+    notification.textContent = message;
     notification.classList.add('show');
     
     setTimeout(() => {
         notification.classList.remove('show');
     }, 2000);
+}
+
+// Function to display cart items on cart.html page
+function displayCartItems() {
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartEmpty = document.getElementById('cart-empty');
+    const cartContent = document.getElementById('cart-content');
+    const subtotalElement = document.getElementById('subtotal');
+    const totalElement = document.getElementById('total');
+    const totalItemsElement = document.getElementById('total-items');
+    
+    if (!cartItemsContainer) return;
+    
+    cartItemsContainer.innerHTML = '';
+    
+    if (shoppingCart.length === 0) {
+        if (cartEmpty) cartEmpty.style.display = 'block';
+        if (cartContent) cartContent.style.display = 'none';
+        return;
+    }
+    
+    if (cartEmpty) cartEmpty.style.display = 'none';
+    if (cartContent) cartContent.style.display = 'block';
+    
+    const subtotal = getCartTotal();
+    const shipping = 5.00;
+    const total = subtotal + shipping;
+    const totalItems = getCartItemCount();
+    
+    shoppingCart.forEach(item => {
+        const cartItemDiv = document.createElement('div');
+        cartItemDiv.className = 'cart-item';
+        cartItemDiv.innerHTML = `
+            <div class="cart-item-image">
+                <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="cart-item-details">
+                <h3>${item.name}</h3>
+                <p class="cart-item-store">From: ${item.store}</p>
+                <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+            </div>
+            <div class="cart-item-quantity">
+                <button class="qty-btn" onclick="updateCartQuantity('${item.slug}', ${item.quantity - 1})">−</button>
+                <span class="qty-value">${item.quantity}</span>
+                <button class="qty-btn" onclick="updateCartQuantity('${item.slug}', ${item.quantity + 1})">+</button>
+            </div>
+            <div class="cart-item-subtotal">
+                <p>$${(item.price * item.quantity).toFixed(2)}</p>
+            </div>
+            <div class="cart-item-remove">
+                <button class="btn-remove" onclick="removeFromCart('${item.slug}')" title="Remove from cart">✕</button>
+            </div>
+        `;
+        cartItemsContainer.appendChild(cartItemDiv);
+    });
+    
+    if (subtotalElement) subtotalElement.textContent = subtotal.toFixed(2);
+    if (totalElement) totalElement.textContent = total.toFixed(2);
+    if (totalItemsElement) totalItemsElement.textContent = totalItems;
+}
+
+// Function to handle checkout (placeholder)
+function handleCheckout() {
+    if (shoppingCart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    
+    alert(`Checkout feature coming soon!\n\nYour order:\n${shoppingCart.length} items\nTotal: $${(getCartTotal() + 5.00).toFixed(2)}`);
+    
+    // In a real app, this would redirect to a checkout page
+    // For now, we'll just show a message
 }
 
 // Function to search for products across all stores
@@ -350,6 +513,9 @@ function redirectToProductsPage() {
 
 // Initialize the page based on current HTML file
 document.addEventListener('DOMContentLoaded', function() {
+    // Load cart from localStorage on every page
+    loadCartFromStorage();
+    
     if (document.getElementById('storesGrid')) {
         displayStores();
     }
@@ -379,5 +545,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 searchInput.value = searchTerm;
             }
         }
+    }
+    
+    // Cart page initialization
+    if (document.getElementById('cart-items')) {
+        displayCartItems();
     }
 });

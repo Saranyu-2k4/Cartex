@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Cartex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Cartex</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="stores.html" class="nav-link">Stores</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="cart.html" class="nav-link active">Cart <span id="nav-cart-count" class="cart-count-badge">0</span></a>
+            <a href="signup.html" class="nav-link">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Your Cart</h1>
+        
+        <div id="cart-empty" class="cart-empty">
+            <p>Your cart is empty.</p>
+            <a href="products.html" class="btn btn-primary">Browse Products</a>
+        </div>
+
+        <div id="cart-content" class="cart-content" style="display: none;">
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items will be dynamically loaded here -->
+            </div>
+
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal (<span id="total-items">0</span> items):</span>
+                    <span class="summary-price">$<span id="subtotal">0.00</span></span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span class="summary-price">$5.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span class="summary-price">$<span id="total">0.00</span></span>
+                </div>
+                <button class="btn btn-primary btn-large btn-checkout" onclick="handleCheckout()">
+                    Proceed to Checkout
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="window.location.href='products.html'">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+
+        <div id="cartNotification" class="cart-notification">
+            Item removed from cart!
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Cartex. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
