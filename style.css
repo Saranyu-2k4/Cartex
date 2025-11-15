@@ -8,25 +8,74 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background-color: #f4f4f4;
+    color: #000000;
+    background-color: #ffffff;
 }
 
-/* Navigation Bar */
+/* ===== SHINY BLACK & WHITE THEME ===== */
+
+/* Reusable Shiny Black Button */
+.shiny-black-button {
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.shiny-black-button:hover {
+    background: linear-gradient(to bottom, #1a1a1a, #4a4a4a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.shiny-black-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Shiny Title with Gradient */
+.shiny-title {
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Black and White Icon */
+.black-white-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* Black and White Theme Container */
+.black-white-theme {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #dcdcdc;
+}
+
+/* Navigation Bar - Black & White Theme */
 .navbar {
-    background-color: #2c3e50;
+    background: linear-gradient(to bottom, #000000, #2a2a2a);
     color: white;
     padding: 0.6rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .nav-brand {
     font-size: 1.2rem;
     font-weight: bold;
-    color: #3498db;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .nav-links {
@@ -36,20 +85,24 @@ body {
 }
 
 .nav-link {
-    color: white;
+    color: #ffffff;
     text-decoration: none;
     padding: 0.4rem 0.8rem;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
+    border-radius: 6px;
+    transition: all 0.3s ease;
     font-size: 0.9rem;
+    border: 1px solid transparent;
 }
 
 .nav-link:hover {
-    background-color: #34495e;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
 .nav-link.active {
-    background-color: #3498db;
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: 600;
 }
 
 /* Main Container */
@@ -114,36 +167,41 @@ body {
     color: #7f8c8d;
 }
 
-/* Buttons */
+/* Buttons - Black & White Theme */
 .btn {
     display: inline-block;
     padding: 0.75rem 1.5rem;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
     border: none;
     font-size: 1rem;
+    font-weight: 600;
 }
 
 .btn-primary {
-    background-color: #3498db;
-    color: white;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .btn-primary:hover {
-    background-color: #2980b9;
+    background: linear-gradient(to bottom, #1a1a1a, #4a4a4a);
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
 }
 
 .btn-secondary {
-    background-color: #2ecc71;
-    color: white;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .btn-secondary:hover {
-    background-color: #27ae60;
+    background: linear-gradient(to bottom, #1a1a1a, #4a4a4a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
 }
 
 /* ===== STORES PAGE WITH SIDEBAR ===== */
@@ -262,16 +320,24 @@ body {
 }
 
 .store-card {
-    background-color: white;
+    background-color: #ffffff;
     padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dcdcdc;
     text-align: center;
+    transition: all 0.3s ease;
+}
+
+.store-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
 }
 
 .store-card h3 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 0.5rem;
+    font-weight: 700;
 }
 
 .store-rating {
@@ -281,7 +347,7 @@ body {
 }
 
 .store-description {
-    color: #7f8c8d;
+    color: #555555;
     margin-bottom: 1.5rem;
 }
 
@@ -291,29 +357,30 @@ body {
     gap: 0.5rem;
     margin-bottom: 1.5rem;
     padding: 1rem;
-    background-color: #f8f9fa;
+    background-color: #f7f7f7;
     border-radius: 8px;
+    border: 1px solid #dcdcdc;
 }
 
 .store-meta span {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #2c3e50;
+    color: #000000;
     font-size: 0.9rem;
 }
 
 .store-category {
     font-weight: 600;
-    color: #3498db;
+    color: #000000;
 }
 
 .store-distance {
-    color: #27ae60;
+    color: #000000;
 }
 
 .store-products {
-    color: #e67e22;
+    color: #000000;
 }
 
 /* Products Section */
@@ -337,17 +404,25 @@ body {
 }
 
 .product-card {
-    background-color: white;
+    background-color: #ffffff;
     padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dcdcdc;
     text-align: center;
     position: relative;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
 }
 
 .product-card h4 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1rem;
+    font-weight: 700;
 }
 
 /* Popularity Badges */
@@ -520,16 +595,23 @@ body {
 /* Subtitle */
 .subtitle {
     text-align: center;
-    color: #7f8c8d;
+    color: #666666;
     margin-bottom: 1rem;
 }
 
-/* Stores Page Title - Centered */
+/* Stores Page Title - Centered with Shiny Black Gradient */
 .stores-page-title {
     text-align: center;
-    color: #2c3e50;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-top: 2rem;
     margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 2.5rem;
+    border-bottom: 2px solid #dcdcdc;
+    padding-bottom: 1rem;
 }
 
 /* Search Container */
@@ -540,36 +622,57 @@ body {
 
 .search-heading {
     text-align: center;
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1.5rem;
+    font-weight: 700;
 }
 
 .search-bar {
     display: flex;
     gap: 1rem;
-    background-color: white;
+    background-color: #ffffff;
     padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dcdcdc;
 }
 
 .search-input {
     flex: 1;
     padding: 0.75rem 1rem;
-    border: 2px solid #bdc3c7;
-    border-radius: 5px;
+    border: 2px solid #000000;
+    border-radius: 8px;
     font-size: 1rem;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+    color: #000000;
 }
 
 .search-input:focus {
     outline: none;
-    border-color: #3498db;
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
 }
 
 .search-btn {
     padding: 0.75rem 2rem;
     white-space: nowrap;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-btn:hover {
+    background: linear-gradient(to bottom, #1a1a1a, #4a4a4a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
 }
 
 /* Search Results */
@@ -774,14 +877,15 @@ body {
     margin-top: 2rem;
 }
 
-/* Left Sidebar with Filters */
+/* Left Sidebar with Filters - Black & White Theme */
 .filters-sidebar {
     width: 250px;
     flex-shrink: 0;
-    background-color: #f8f9fa;
+    background-color: #f7f7f7;
     padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dcdcdc;
     height: fit-content;
     position: sticky;
     top: 20px;
@@ -797,11 +901,11 @@ body {
 
 .sidebar-title {
     font-size: 1rem;
-    font-weight: 600;
-    color: #2c3e50;
+    font-weight: 700;
+    color: #000000;
     margin: 0 0 1rem 0;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e0e0e0;
+    border-bottom: 2px solid #dcdcdc;
 }
 
 /* Category Filters */
@@ -813,10 +917,10 @@ body {
 
 .category-filter-btn {
     padding: 0.6rem 1rem;
-    background-color: white;
-    color: #2c3e50;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.9rem;
     font-weight: 500;
@@ -825,15 +929,14 @@ body {
 }
 
 .category-filter-btn:hover {
-    background-color: #e8f4f8;
-    border-color: #3498db;
+    background-color: #f0f0f0;
     transform: translateX(3px);
 }
 
 .category-filter-btn.active {
-    background-color: #3498db;
-    color: white;
-    border-color: #3498db;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    border-color: #000000;
     font-weight: 600;
 }
 
@@ -854,22 +957,25 @@ body {
 .price-label {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #7f8c8d;
+    color: #000000;
     text-transform: uppercase;
 }
 
 .compact-price-input {
     width: 100%;
     padding: 0.5rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 5px;
+    border: 2px solid #000000;
+    border-radius: 8px;
     font-size: 0.85rem;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+    color: #000000;
 }
 
 .compact-price-input:focus {
     outline: none;
-    border-color: #3498db;
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
 }
 
 /* Dual-Handle Slider */
@@ -879,12 +985,12 @@ body {
     margin-bottom: 1rem;
 }
 
-/* Visual track showing the active price range */
+/* Visual track showing the active price/distance range */
 .slider-track {
     position: absolute;
     width: 100%;
     height: 6px;
-    background: #e0e0e0;
+    background: #cccccc;
     border-radius: 3px;
     top: 50%;
     transform: translateY(-50%);
@@ -931,14 +1037,14 @@ body {
     z-index: 5;
 }
 
-/* Webkit (Chrome, Edge, Safari) thumb styles */
+/* Webkit (Chrome, Edge, Safari) thumb styles - Black & White Theme */
 .dual-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 20px;
     height: 20px;
-    background: #3498db;
-    border: 3px solid white;
+    background: #ffffff;
+    border: 3px solid #000000;
     border-radius: 50%;
     cursor: grab;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -949,7 +1055,7 @@ body {
 
 .dual-slider::-webkit-slider-thumb:hover {
     transform: scale(1.2);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
 }
 
 .dual-slider::-webkit-slider-thumb:active {
@@ -957,12 +1063,12 @@ body {
     transform: scale(1.1);
 }
 
-/* Firefox thumb styles */
+/* Firefox thumb styles - Black & White Theme */
 .dual-slider::-moz-range-thumb {
     width: 20px;
     height: 20px;
-    background: #3498db;
-    border: 3px solid white;
+    background: #ffffff;
+    border: 3px solid #000000;
     border-radius: 50%;
     cursor: grab;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -971,7 +1077,7 @@ body {
 
 .dual-slider::-moz-range-thumb:hover {
     transform: scale(1.2);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
 }
 
 .dual-slider::-moz-range-thumb:active {
@@ -990,7 +1096,7 @@ body {
     touch-action: none;
 }
 
-/* Compact Price Buttons */
+/* Compact Price/Distance/Rating Buttons - Black & White Theme */
 .compact-price-buttons {
     display: flex;
     flex-direction: column;
@@ -999,10 +1105,10 @@ body {
 
 .compact-price-btn {
     padding: 0.5rem 0.75rem;
-    background-color: white;
-    color: #2c3e50;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.8rem;
     font-weight: 500;
@@ -1011,14 +1117,13 @@ body {
 }
 
 .compact-price-btn:hover {
-    background-color: #e8f8f0;
-    border-color: #27ae60;
+    background-color: #f0f0f0;
 }
 
 .compact-price-btn.active {
-    background-color: #27ae60;
-    color: white;
-    border-color: #27ae60;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    border-color: #000000;
     font-weight: 600;
 }
 

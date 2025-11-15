@@ -1,0 +1,76 @@
+Update my entire Cartex website (especially the Stores page and Home page UI components) to use a **shiny black & white theme**.
+
+Requirements:
+
+1. **Theme Colors**
+   - Background: Pure white (#ffffff)
+   - Sidebar panels: Soft white or light grey (#f7f7f7)
+   - Text: Jet black (#000000)
+   - Headings: Shiny black gradient (black → dark grey)
+   - Buttons: Shiny black with glossy effect
+   - Borders: Light grey (#dcdcdc)
+   - Hover effects: White text on black background
+
+2. **Search Bar + Search Button (IMPORTANT)**
+   - Search button must be:
+       - Shiny black background (glossy)
+       - White text: “Search”
+       - Rounded corners
+       - Black-and-white magnifying glass icon inside the button
+       - Icon must be on the **left** of the text
+   - Search bar input box:
+       - White background
+       - Black border
+       - Black text
+       - Subtle shadow for shiny effect
+
+3. **Heading "High Rated Stores Near You"**
+   - Keep centered
+   - Text must be shiny black with slight gradient
+   - Optional subtle underline in grey
+
+4. **Store Filter Sidebar**
+   - Keep layout identical to previous style
+   - Convert to black/white theme:
+       - Category buttons:
+           - Default: White background, black border, black text
+           - Active button: Shiny black background, white text
+       - Distance buttons: same style as category buttons
+       - Rating buttons: same style as category buttons
+       - Section titles: shiny black text
+   - Slider colors:
+       - Track: Grey (#cccccc)
+       - Active selected range: Black
+       - Thumb/handle: White circle with black border
+
+5. **Store Cards on the Right**
+   - Background white
+   - Border light grey
+   - Subtle shadow
+   - Store name: shiny black text
+   - Buttons inside store cards:
+       - Black glossy background
+       - White text
+       - Smooth hover transition
+
+6. **CSS Updates**
+   - Add reusable classes:
+       - `.shiny-black-button`
+       - `.black-white-icon`
+       - `.shiny-title`
+       - `.black-white-theme`
+   - Use gradients for shiny effects:
+       - Example:
+         background: linear-gradient(to bottom, #000000, #3a3a3a);
+
+7. **HTML + JS Compatibility**
+   - Do not break any existing JS filtering logic.
+   - Only update visuals, layout spacing, and styling.
+
+Deliverables:
+- Updated HTML for search bar and search button
+- Updated CSS to add shiny black & white theme
+- Updated SVG/PNG magnifying glass icon to black-and-white
+- Updated stores.html + style.css
+
+Make everything neat, modern, and visually clean.

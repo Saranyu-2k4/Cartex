@@ -323,14 +323,14 @@ function updateDistanceSliderTrack() {
     const minPercent = ((minVal - min) / (max - min)) * 100;
     const maxPercent = ((maxVal - min) / (max - min)) * 100;
     
-    // Update track gradient to show active range
+    // Update track gradient to show active range (Black & White Theme)
     sliderTrack.style.background = `linear-gradient(to right, 
-        #e0e0e0 0%, 
-        #e0e0e0 ${minPercent}%, 
-        #3498db ${minPercent}%, 
-        #27ae60 ${maxPercent}%, 
-        #e0e0e0 ${maxPercent}%, 
-        #e0e0e0 100%)`;
+        #cccccc 0%, 
+        #cccccc ${minPercent}%, 
+        #000000 ${minPercent}%, 
+        #000000 ${maxPercent}%, 
+        #cccccc ${maxPercent}%, 
+        #cccccc 100%)`;
 }
 
 // Function to apply all store filters together (AND logic)
@@ -785,14 +785,14 @@ function updateSliderTrack() {
     const minPercent = ((minVal - min) / (max - min)) * 100;
     const maxPercent = ((maxVal - min) / (max - min)) * 100;
     
-    // Update track gradient to show active range
+    // Update track gradient to show active range (Black & White Theme)
     sliderTrack.style.background = `linear-gradient(to right, 
-        #e0e0e0 0%, 
-        #e0e0e0 ${minPercent}%, 
-        #3498db ${minPercent}%, 
-        #27ae60 ${maxPercent}%, 
-        #e0e0e0 ${maxPercent}%, 
-        #e0e0e0 100%)`;
+        #cccccc 0%, 
+        #cccccc ${minPercent}%, 
+        #000000 ${minPercent}%, 
+        #000000 ${maxPercent}%, 
+        #cccccc ${maxPercent}%, 
+        #cccccc 100%)`;
 }
 
 // Helper function to manage z-index for overlapping thumbs
