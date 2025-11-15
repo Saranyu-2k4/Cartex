@@ -24,10 +24,20 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 
 **Technical Implementations & Feature Specifications:**
 - **Multi-page Structure:** Includes Home, Stores, Products, Product Detail, Cart, and Sign-Up pages.
-- **Centralized Product Catalog:** A single JavaScript array (`script.js`) acts as the source of truth for all product data, including categories, sales (popularity), and distance.
+- **Centralized Data Catalogs:** 
+    - **productsCatalog:** Single array containing all product data with categories, sales (popularity), and distance
+    - **storesCatalog:** Single source of truth for all store data (id, name, rating, description, category, distance, products)
+    - Automatic product count calculation to keep store metadata in sync
 - **Dynamic Product Display:** Products are dynamically rendered with images, prices, popularity badges (e.g., "🔥 Best Seller"), and distance information (e.g., "📍 1.2 km away").
+- **Stores Page:**
+    - **Store Search:** Dedicated search bar that filters stores by name, category, or description
+    - **Store Cards:** Display store name, rating, description, category, distance, and product count
+    - **Real-time Filtering:** Search results update instantly as user types or clicks Search button
+    - **View Products Button:** Links to each store's product catalog
+    - **No Results Message:** Shows helpful message when no stores match the search
 - **Search & Filtering:**
-    - **Product Search:** Global search functionality on the Home and Products pages.
+    - **Product Search:** Global search functionality on the Home and Products pages
+    - **Store Search:** Dedicated store search on the Stores page
     - **Category Filtering:** On the Products page, allowing filtering by "All," "Electronics," "Groceries," and "Fashion."
     - **Price Filtering:** On the Products page, with a **dual-handle range slider** (Rs. 0-200,000):
         - **Two independent slider handles** (MIN and MAX) with constraint logic preventing overlap
