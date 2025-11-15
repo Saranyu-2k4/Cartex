@@ -241,9 +241,110 @@ function handleSignup(event, userType) {
     }
 }
 
+// Function to display all products on the products page
+function displayAllProducts(searchTerm = '') {
+    const productsGrid = document.getElementById('products-grid');
+    const noResults = document.getElementById('no-results');
+    const subtitle = document.getElementById('products-subtitle');
+    
+    if (!productsGrid) return;
+    
+    productsGrid.innerHTML = '';
+    
+    let productsToDisplay = productsCatalog;
+    
+    if (searchTerm) {
+        productsToDisplay = productsCatalog.filter(product => 
+            product.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        
+        if (subtitle) {
+            subtitle.textContent = `Search results for "${searchTerm}" (${productsToDisplay.length} found)`;
+        }
+    }
+    
+    if (productsToDisplay.length === 0) {
+        productsGrid.style.display = 'none';
+        if (noResults) noResults.style.display = 'block';
+        return;
+    }
+    
+    if (noResults) noResults.style.display = 'none';
+    productsGrid.style.display = 'grid';
+    
+    productsToDisplay.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+            <img src="${product.image}" alt="${product.name}" class="product-image">
+            <h4>${product.name}</h4>
+            <p class="store-info">From: ${getStoreName(product.storeId)}</p>
+            <p class="product-price">$${product.price.toFixed(2)}</p>
+            <div class="product-actions">
+                <a href="product.html?slug=${product.slug}" class="btn btn-primary btn-small">View Product</a>
+                <button class="btn btn-secondary btn-small" onclick="addToCart('${getStoreName(product.storeId)}', '${product.name}')">Add to Cart</button>
+            </div>
+        `;
+        productsGrid.appendChild(productCard);
+    });
+}
+
+// Function to handle products page search
+function searchProductsPage() {
+    const searchInput = document.getElementById('product-search-input');
+    if (!searchInput) return;
+    
+    const searchTerm = searchInput.value.trim();
+    
+    if (searchTerm) {
+        window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
+    } else {
+        displayAllProducts();
+    }
+}
+
+// Function to redirect home page search to products page
+function redirectToProductsPage() {
+    const searchInput = document.getElementById('searchInput');
+    if (!searchInput) return;
+    
+    const searchTerm = searchInput.value.trim();
+    
+    if (searchTerm) {
+        window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
+    }
+}
+
 // Initialize the page based on current HTML file
 document.addEventListener('DOMContentLoaded', function() {
     if (document.getElementById('storesGrid')) {
         displayStores();
+    }
+    
+    // Products page initialization
+    if (document.getElementById('products-grid')) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchTerm = urlParams.get('search');
+        
+        displayAllProducts(searchTerm || '');
+        
+        const searchBtn = document.getElementById('product-search-btn');
+        const searchInput = document.getElementById('product-search-input');
+        
+        if (searchBtn) {
+            searchBtn.addEventListener('click', searchProductsPage);
+        }
+        
+        if (searchInput) {
+            searchInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    searchProductsPage();
+                }
+            });
+            
+            if (searchTerm) {
+                searchInput.value = searchTerm;
+            }
+        }
     }
 });

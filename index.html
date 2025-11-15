@@ -32,17 +32,11 @@
                     id="searchInput" 
                     class="search-input" 
                     placeholder="Search for products (e.g., Apple, Laptop, Jeans)..."
-                    onkeypress="handleSearchKeyPress(event)"
+                    onkeypress="if(event.key === 'Enter') redirectToProductsPage()"
                 >
-                <button class="btn btn-primary search-btn" onclick="searchProducts()">
+                <button class="btn btn-primary search-btn" onclick="redirectToProductsPage()">
                     🔍 Search
                 </button>
-            </div>
-        </div>
-
-        <div id="searchResults" class="search-results" style="display: none;">
-            <h2 id="searchResultsTitle"></h2>
-            <div id="searchResultsList" class="products-grid">
             </div>
         </div>
 
