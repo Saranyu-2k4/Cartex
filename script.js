@@ -44,7 +44,7 @@ const storesCatalog = [
         rating: 5,
         ratingStars: "⭐⭐⭐⭐⭐",
         description: "Fresh fruits and vegetables delivered daily",
-        category: "Groceries",
+        category: "Grocery Stores",
         distance: 0.8,
         products: productsCatalog.filter(p => p.storeId === "storeA")
     },
@@ -55,7 +55,7 @@ const storesCatalog = [
         rating: 5,
         ratingStars: "⭐⭐⭐⭐⭐",
         description: "Latest electronics and computer accessories",
-        category: "Electronics",
+        category: "Electronics Stores",
         distance: 1.2,
         products: productsCatalog.filter(p => p.storeId === "storeB")
     },
@@ -66,9 +66,20 @@ const storesCatalog = [
         rating: 4,
         ratingStars: "⭐⭐⭐⭐",
         description: "Trendy clothing for all occasions",
-        category: "Fashion",
+        category: "Clothing Stores",
         distance: 2.5,
         products: productsCatalog.filter(p => p.storeId === "storeC")
+    },
+    {
+        id: "storeD",
+        name: "Store D - Home Essentials",
+        shortName: "Home Essentials",
+        rating: 4,
+        ratingStars: "⭐⭐⭐⭐",
+        description: "Quality home and kitchen products",
+        category: "Home & Kitchen Stores",
+        distance: 3.2,
+        products: []
     }
 ];
 
@@ -196,31 +207,10 @@ function displayStores(storesToDisplay = storesCatalog) {
     });
 }
 
-// Function to search stores
+// Function to search stores (now works with filters)
 function searchStores() {
-    const searchInput = document.getElementById('searchInput');
-    const storesGrid = document.getElementById('storesGrid');
-    
-    if (!searchInput || !storesGrid) return;
-    
-    const searchTerm = searchInput.value.trim().toLowerCase();
-    
-    // If search is empty, show all stores
-    if (searchTerm === '') {
-        displayStores(storesCatalog);
-        return;
-    }
-    
-    // Filter stores by name, category, or description
-    const matchingStores = storesCatalog.filter(store => 
-        store.name.toLowerCase().includes(searchTerm) ||
-        store.shortName.toLowerCase().includes(searchTerm) ||
-        store.category.toLowerCase().includes(searchTerm) ||
-        store.description.toLowerCase().includes(searchTerm)
-    );
-    
-    // Display filtered stores
-    displayStores(matchingStores);
+    // Simply call the unified filter function which handles search + all filters
+    applyAllStoreFilters();
 }
 
 // Function to handle search keypress (Enter key)
@@ -228,6 +218,121 @@ function handleStoreSearchKeyPress(event) {
     if (event.key === 'Enter') {
         searchStores();
     }
+}
+
+// ===== STORE FILTER FUNCTIONALITY =====
+
+// Current filter states for stores page
+let currentStoreCategory = 'All';
+let currentStoreRating = 0;
+let currentStoreDistance = Infinity;
+
+// Function to filter stores by category
+function filterStoresByCategory(category) {
+    currentStoreCategory = category;
+    
+    // Update active button styling
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Apply all filters
+    applyAllStoreFilters();
+}
+
+// Function to filter stores by rating
+function filterStoresByRating(minRating) {
+    currentStoreRating = minRating;
+    
+    // Update active button styling
+    document.querySelectorAll('.rating-filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Apply all filters
+    applyAllStoreFilters();
+}
+
+// Function to filter stores by distance
+function filterStoresByDistance(maxDistance) {
+    currentStoreDistance = maxDistance;
+    
+    // Update active button styling
+    document.querySelectorAll('.distance-filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Apply all filters
+    applyAllStoreFilters();
+}
+
+// Function to apply all store filters together (AND logic)
+function applyAllStoreFilters() {
+    const searchInput = document.getElementById('searchInput');
+    const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    
+    // Start with all stores
+    let filteredStores = storesCatalog;
+    
+    // Filter by category
+    if (currentStoreCategory !== 'All') {
+        filteredStores = filteredStores.filter(store => 
+            store.category === currentStoreCategory
+        );
+    }
+    
+    // Filter by rating
+    if (currentStoreRating > 0) {
+        filteredStores = filteredStores.filter(store => 
+            store.rating >= currentStoreRating
+        );
+    }
+    
+    // Filter by distance
+    if (currentStoreDistance !== Infinity) {
+        filteredStores = filteredStores.filter(store => 
+            store.distance <= currentStoreDistance
+        );
+    }
+    
+    // Filter by search term (if any)
+    if (searchTerm !== '') {
+        filteredStores = filteredStores.filter(store => 
+            store.name.toLowerCase().includes(searchTerm) ||
+            store.shortName.toLowerCase().includes(searchTerm) ||
+            store.category.toLowerCase().includes(searchTerm) ||
+            store.description.toLowerCase().includes(searchTerm)
+        );
+    }
+    
+    // Display filtered stores
+    displayStores(filteredStores);
+}
+
+// Function to reset all store filters
+function resetStoreFilters() {
+    currentStoreCategory = 'All';
+    currentStoreRating = 0;
+    currentStoreDistance = Infinity;
+    
+    // Reset search input
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) searchInput.value = '';
+    
+    // Reset active buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.rating-filter-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.distance-filter-btn').forEach(btn => btn.classList.remove('active'));
+    
+    // Set "All" as active
+    const allBtn = document.querySelector('.filter-btn[onclick*="All"]');
+    if (allBtn) allBtn.classList.add('active');
+    
+    // Display all stores
+    displayStores(storesCatalog);
 }
 
 // Function to display products for a selected store
