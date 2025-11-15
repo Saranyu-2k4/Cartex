@@ -67,6 +67,9 @@ function getPopularityBadge(popularity) {
 // Shopping cart array to store added items (now synced with localStorage)
 let shoppingCart = [];
 
+// Current category filter (global variable)
+let currentCategoryFilter = 'All';
+
 // Load cart from localStorage on page load
 function loadCartFromStorage() {
     const savedCart = localStorage.getItem('cartexCart');
@@ -425,6 +428,43 @@ function handleSignup(event, userType) {
     }
 }
 
+// Function to filter products by category
+function filterProducts(category) {
+    currentCategoryFilter = category;
+    
+    // Update active filter button
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+        if (btn.getAttribute('data-category') === category) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+    
+    // Clear search input when filtering
+    const searchInput = document.getElementById('product-search-input');
+    if (searchInput) {
+        searchInput.value = '';
+    }
+    
+    // Reset display states
+    const productsGrid = document.getElementById('products-grid');
+    const noResults = document.getElementById('no-results');
+    
+    if (productsGrid) {
+        productsGrid.style.display = 'grid';
+        productsGrid.innerHTML = '';
+    }
+    
+    if (noResults) {
+        noResults.style.display = 'none';
+    }
+    
+    // Re-display products with new filter (explicitly pass empty string to exit search mode)
+    displayAllProducts('');
+}
+
 // Function to display all products on the products page
 function displayAllProducts(searchTerm = '') {
     const productsGrid = document.getElementById('products-grid');
@@ -438,6 +478,7 @@ function displayAllProducts(searchTerm = '') {
     let productsToDisplay;
     
     if (searchTerm) {
+        // Search mode: filter by search term only (ignores category filter)
         productsToDisplay = productsCatalog.filter(product => 
             product.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
@@ -446,11 +487,23 @@ function displayAllProducts(searchTerm = '') {
             subtitle.textContent = `Search results for "${searchTerm}" (${productsToDisplay.length} found)`;
         }
     } else {
-        // Show nearby products sorted by popularity
-        productsToDisplay = getNearbyPopularProducts();
+        // Normal mode: apply category filter and show nearby products sorted by popularity
+        let filteredProducts = getNearbyPopularProducts();
+        
+        // Apply category filter
+        if (currentCategoryFilter !== 'All') {
+            filteredProducts = filteredProducts.filter(product => 
+                product.category === currentCategoryFilter
+            );
+        }
+        
+        productsToDisplay = filteredProducts;
         
         if (subtitle) {
-            subtitle.textContent = `Showing ${productsToDisplay.length} products nearby, sorted by popularity`;
+            const categoryText = currentCategoryFilter === 'All' 
+                ? 'all categories' 
+                : currentCategoryFilter;
+            subtitle.textContent = `Showing ${productsToDisplay.length} products in ${categoryText}, sorted by popularity`;
         }
     }
     
@@ -492,11 +545,8 @@ function searchProductsPage() {
     
     const searchTerm = searchInput.value.trim();
     
-    if (searchTerm) {
-        window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
-    } else {
-        displayAllProducts();
-    }
+    // Call displayAllProducts with search term (no redirect needed)
+    displayAllProducts(searchTerm);
 }
 
 // Function to redirect home page search to products page

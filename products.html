@@ -30,6 +30,15 @@
             <button id="product-search-btn">🔍 Search</button>
         </div>
 
+        <!-- Category Filter Bar -->
+        <div class="filter-bar">
+            <span class="filter-label">Filter by Category:</span>
+            <button class="filter-btn active" onclick="filterProducts('All')" data-category="All">All</button>
+            <button class="filter-btn" onclick="filterProducts('Electronics')" data-category="Electronics">Electronics</button>
+            <button class="filter-btn" onclick="filterProducts('Groceries')" data-category="Groceries">Groceries</button>
+            <button class="filter-btn" onclick="filterProducts('Fashion')" data-category="Fashion">Fashion</button>
+        </div>
+
         <!-- Products Grid -->
         <div id="products-grid" class="products-grid">
             <!-- Products will be dynamically loaded here -->

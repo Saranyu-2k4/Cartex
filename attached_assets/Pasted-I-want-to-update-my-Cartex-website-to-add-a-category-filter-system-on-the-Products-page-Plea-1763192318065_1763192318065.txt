@@ -1,0 +1,59 @@
+I want to update my Cartex website to add a **category filter system** on the Products page.
+
+Please update the Products page with these requirements:
+
+1. **Products Page (products.html):**
+   - Add a filter bar above the product grid.
+   - The filter bar should include buttons such as:
+       - “All”
+       - “Tech Devices”
+       - “Grocery”
+       - “Clothing”
+       - “Home Items”
+       - (You can add more categories if needed)
+   - When a filter is clicked, only products in that category should be displayed.
+   - The filter button for the active category should be highlighted.
+
+2. **Update script.js:**
+   - Add a `category` property to each product in the product list.
+   - Example:
+       - Tech Devices → Laptop, Keyboard, Mouse
+       - Grocery → Apple, Banana, Orange
+       - Clothing → T-Shirt, Jeans, Shoes
+   - Add a function `filterProducts(category)` that:
+       - Shows all products when category = "All"
+       - Shows only matching category products when another filter is selected
+   - Make sure this filter system works together with the existing logic for:
+       - Most selling products
+       - Search bar (search should still work even if a filter is selected)
+
+3. **Style.css updates:**
+   - Style the filter bar horizontally.
+   - Make filter buttons neat, small, and clickable.
+   - Add a highlight style for the selected filter (example: bold or background color).
+   - Keep page layout clean and responsive.
+
+4. **Products Page Layout:**
+   - Products must show:
+       - Product image
+       - Product name
+       - Store name
+       - Category
+       - “View Product” button
+       - “Add to Cart” button
+   - Products should be shown in a grid that updates when filters are used.
+
+5. **Compatibility:**
+   - Make sure the filter works correctly with:
+       - Search results (search should override filter)
+       - Product detail pages
+       - Add to Cart system
+       - Navigation bar
+
+Please generate the updated code for:
+- products.html (with filter buttons)
+- script.js (with category filtering logic)
+- style.css (with filter styling)
+- Any necessary updates to product detail pages
+
+Make everything simple, clean, and ready to paste into Replit.

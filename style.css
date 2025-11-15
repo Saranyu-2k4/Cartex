@@ -608,6 +608,52 @@ body {
     white-space: nowrap;
 }
 
+/* Category Filter Bar */
+.filter-bar {
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+    background-color: white;
+    padding: 1.2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+    margin-right: 0.5rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 1.2rem;
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #d5dbdb;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
 /* Footer */
 .footer {
     background-color: #2c3e50;
