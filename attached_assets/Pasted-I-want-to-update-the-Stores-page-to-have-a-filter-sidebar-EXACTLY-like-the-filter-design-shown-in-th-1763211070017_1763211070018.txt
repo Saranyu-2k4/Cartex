@@ -1,0 +1,65 @@
+I want to update the Stores page to have a filter sidebar EXACTLY like the filter design shown in the image (category buttons, small boxes, clean UI).  
+However, instead of Price filters, it must contain store-related filters.
+
+Please update the Stores page with this structure:
+
+1. **Left Filter Sidebar (same style as image)**
+   - Title: “Categories”
+   - Category buttons (same button style as “All Products”, “Electronics”, etc.)
+       - All Stores (highlighted by default)
+       - Electronics Stores
+       - Grocery Stores
+       - Clothing Stores
+       - Home & Kitchen
+       - Fashion Stores
+   - Add a horizontal line separator.
+
+2. **Replace Price Range with Distance Filter**
+   - Title: “Distance”
+   - Replace MIN/MAX boxes with:
+       - MIN Distance (0 km)
+       - MAX Distance (10 km or 20 km)
+   - Replace price slider with a **two-handle distance slider** (same style).
+   - Replace quick price filter buttons with:
+       - “Within 1 km”
+       - “Within 5 km”
+       - “Within 10 km”
+       - “Above 10 km”
+   - Replace the “All Prices” button with:
+       - “All Distances” (green button)
+
+3. **Add Rating Filter (Below Distance)**
+   - Title: “Ratings”
+   - Buttons in same style:
+       - 4★ & Above
+       - 3★ & Above
+       - 2★ & Above
+       - All Ratings (green button)
+
+4. **Layout Requirements**
+   - Sidebar must stay on the LEFT of the Stores list.
+   - Store cards must appear on the RIGHT side.
+   - Sidebar width similar to the image (~250px).
+   - Responsive layout: On mobile, sidebar collapses above store list.
+
+5. **JavaScript Updates (script.js)**
+   - Add filtering logic for:
+       - Category filter → store.category
+       - Distance filter → store.distance (use placeholder numbers)
+       - Rating filter → store.rating
+   - Filters must combine with AND logic.
+   - Store search bar must still work.
+   - When any filter changes, the store list updates instantly.
+
+6. **CSS Updates**
+   - Match the exact design style shown in the provided image.
+   - Same button shapes, same paddings, same colors.
+   - Same slider styling.
+   - Same spacing and card layout.
+
+7. **Deliverables**
+   - Updated stores.html (new sidebar structure)
+   - Updated script.js (store filtering functions)
+   - Updated style.css (filters styled exactly like the image)
+
+Make everything clean, minimal, and easy to paste into Replit.

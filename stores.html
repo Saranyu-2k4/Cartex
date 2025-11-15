@@ -38,46 +38,81 @@
         </div>
 
         <!-- Stores Layout with Sidebar -->
-        <div class="stores-layout">
-            <!-- Left Sidebar with Filters -->
-            <aside class="stores-filters-sidebar">
-                <div class="filters-header">
-                    <h3>Filters</h3>
-                    <button class="btn-reset" onclick="resetStoreFilters()">Reset All</button>
+        <div class="products-layout">
+            <!-- Left Sidebar with Filters (Same style as Products page) -->
+            <aside class="filters-sidebar">
+                <!-- Categories Section -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Categories</h3>
+                    <div class="category-filters">
+                        <button class="category-filter-btn active" onclick="filterStoresByCategory('All')" data-category="All">All Stores</button>
+                        <button class="category-filter-btn" onclick="filterStoresByCategory('Electronics Stores')" data-category="Electronics Stores">Electronics Stores</button>
+                        <button class="category-filter-btn" onclick="filterStoresByCategory('Grocery Stores')" data-category="Grocery Stores">Grocery Stores</button>
+                        <button class="category-filter-btn" onclick="filterStoresByCategory('Clothing Stores')" data-category="Clothing Stores">Clothing Stores</button>
+                        <button class="category-filter-btn" onclick="filterStoresByCategory('Home & Kitchen Stores')" data-category="Home & Kitchen Stores">Home & Kitchen</button>
+                        <button class="category-filter-btn" onclick="filterStoresByCategory('Fashion Stores')" data-category="Fashion Stores">Fashion Stores</button>
+                    </div>
                 </div>
 
-                <!-- Category Filter -->
-                <div class="filter-group">
-                    <h4>Category</h4>
-                    <button class="filter-btn active" onclick="filterStoresByCategory('All', event)">All</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Electronics Stores', event)">Electronics Stores</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Grocery Stores', event)">Grocery Stores</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Clothing Stores', event)">Clothing Stores</button>
-                    <button class="filter-btn" onclick="filterStoresByCategory('Home & Kitchen Stores', event)">Home & Kitchen Stores</button>
+                <!-- Distance Filter Section (Replaces Price Range) -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Distance</h3>
+                    
+                    <!-- Compact Distance Inputs -->
+                    <div class="price-range-display">
+                        <div class="price-display-box">
+                            <span class="price-label">Min</span>
+                            <input type="number" id="min-distance-input" min="0" max="20" value="0" class="compact-price-input" />
+                        </div>
+                        <div class="price-display-box">
+                            <span class="price-label">Max</span>
+                            <input type="number" id="max-distance-input" min="0" max="20" value="20" class="compact-price-input" />
+                        </div>
+                    </div>
+
+                    <!-- Dual-Handle Slider -->
+                    <div class="dual-slider-wrapper">
+                        <div class="slider-track" id="distance-slider-track"></div>
+                        <input type="range" id="min-distance-slider" min="0" max="20" value="0" step="0.5" 
+                               class="dual-slider dual-slider-min" aria-label="Minimum distance" tabindex="0" />
+                        <input type="range" id="max-distance-slider" min="0" max="20" value="20" step="0.5" 
+                               class="dual-slider dual-slider-max" aria-label="Maximum distance" tabindex="0" />
+                    </div>
+
+                    <!-- Compact Quick Distance Buttons -->
+                    <div class="compact-price-buttons">
+                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(0, 1, event)" data-range="0-1">Within 1 km</button>
+                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(0, 5, event)" data-range="0-5">Within 5 km</button>
+                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(0, 10, event)" data-range="0-10">Within 10 km</button>
+                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(10, 20, event)" data-range="10-20">Above 10 km</button>
+                        <button class="compact-price-btn active" onclick="applyQuickDistanceFilter(0, 20, event)" data-range="all">All Distances</button>
+                    </div>
                 </div>
 
-                <!-- Rating Filter -->
-                <div class="filter-group">
-                    <h4>Rating</h4>
-                    <button class="rating-filter-btn" onclick="filterStoresByRating(4, event)">⭐ 4 stars & above</button>
-                    <button class="rating-filter-btn" onclick="filterStoresByRating(3, event)">⭐ 3 stars & above</button>
-                    <button class="rating-filter-btn" onclick="filterStoresByRating(2, event)">⭐ 2 stars & above</button>
-                </div>
-
-                <!-- Distance Filter -->
-                <div class="filter-group">
-                    <h4>Distance</h4>
-                    <button class="distance-filter-btn" onclick="filterStoresByDistance(1, event)">📍 Within 1 km</button>
-                    <button class="distance-filter-btn" onclick="filterStoresByDistance(5, event)">📍 Within 5 km</button>
-                    <button class="distance-filter-btn" onclick="filterStoresByDistance(10, event)">📍 Within 10 km</button>
+                <!-- Rating Filter Section -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Ratings</h3>
+                    <div class="compact-price-buttons">
+                        <button class="compact-price-btn" onclick="filterStoresByRating(4, event)" data-rating="4">4★ & Above</button>
+                        <button class="compact-price-btn" onclick="filterStoresByRating(3, event)" data-rating="3">3★ & Above</button>
+                        <button class="compact-price-btn" onclick="filterStoresByRating(2, event)" data-rating="2">2★ & Above</button>
+                        <button class="compact-price-btn active" onclick="filterStoresByRating(0, event)" data-rating="all">All Ratings</button>
+                    </div>
                 </div>
             </aside>
 
-            <!-- Right Content - Stores Grid -->
-            <div class="stores-content">
+            <!-- Right Content Area with Stores -->
+            <main class="products-content">
+                <!-- Stores Grid -->
                 <div class="stores-grid" id="storesGrid">
+                    <!-- Stores will be dynamically loaded here -->
                 </div>
-            </div>
+
+                <!-- No Results Message -->
+                <div id="no-stores-results" class="no-results" style="display: none;">
+                    <p>No stores found. Try adjusting your filters or search terms!</p>
+                </div>
+            </main>
         </div>
 
         <div id="productsSection" class="products-section" style="display: none;">
