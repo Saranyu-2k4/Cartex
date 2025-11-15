@@ -726,54 +726,122 @@ body {
     border-color: #3498db;
 }
 
-/* Compact Slider */
-.compact-slider-wrapper {
+/* Dual-Handle Slider */
+.dual-slider-wrapper {
     position: relative;
-    height: 30px;
+    height: 40px;
     margin-bottom: 1rem;
 }
 
-.compact-slider {
-    -webkit-appearance: none;
+/* Visual track showing the active price range */
+.slider-track {
+    position: absolute;
     width: 100%;
-    height: 5px;
-    background: linear-gradient(to right, #3498db, #27ae60);
-    border-radius: 5px;
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Base styles for both sliders */
+.dual-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: transparent;
+    border-radius: 3px;
     outline: none;
     position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    margin: 0;
+}
+
+/* Make slider thumbs interactive */
+.dual-slider::-webkit-slider-thumb {
     pointer-events: auto;
 }
 
-.compact-slider::-webkit-slider-thumb {
+.dual-slider::-moz-range-thumb {
+    pointer-events: auto;
+}
+
+/* Min slider has lower z-index by default */
+.dual-slider-min {
+    z-index: 3;
+}
+
+/* Max slider has higher z-index by default */
+.dual-slider-max {
+    z-index: 4;
+}
+
+/* When min value is close to max, increase min slider z-index */
+.dual-slider-min.active-thumb {
+    z-index: 5;
+}
+
+/* Webkit (Chrome, Edge, Safari) thumb styles */
+.dual-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     background: #3498db;
-    border: 2px solid white;
+    border: 3px solid white;
     border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    z-index: 10;
 }
 
-.compact-slider::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
+.dual-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
 }
 
-.compact-slider::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
+.dual-slider::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+/* Firefox thumb styles */
+.dual-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
     background: #3498db;
-    border: 2px solid white;
+    border: 3px solid white;
     border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.compact-slider::-moz-range-thumb:hover {
-    transform: scale(1.15);
+.dual-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.dual-slider::-moz-range-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+/* Remove track styling in Firefox */
+.dual-slider::-moz-range-track {
+    background: transparent;
+    border: none;
+}
+
+/* Touch-friendly interaction */
+.dual-slider {
+    touch-action: none;
 }
 
 /* Compact Price Buttons */
