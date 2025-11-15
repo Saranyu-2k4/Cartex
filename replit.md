@@ -14,13 +14,15 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 
 **UI/UX Decisions:**
 - Clean, modern design with a blue color scheme and centered content.
-- **Products page features left sidebar layout** with filters on the left and products grid on the right.
-- **250px sticky sidebar** on Products page containing all filters (category and price).
+- **Products and Stores pages feature left sidebar layout** with filters on the left and content grid on the right.
+- **250px sticky sidebar** on both Products and Stores pages containing all filters (category, price/distance, and rating).
+- **Consistent filter design:** Both pages share the same sidebar styling, button design, and dual-handle slider components.
 - Responsive design implemented with CSS Grid and Flexbox for optimal viewing across devices.
-- **Sidebar stacks above products on mobile devices** for seamless mobile experience.
+- **Sidebar stacks above content on mobile devices** (<768px) for seamless mobile experience.
 - Professional navigation bar with active states and dynamic cart item count badge.
 - Product cards display images, names, store info, prices, popularity badges, and distance.
-- Modern gradient slider for price filtering and distinct highlights for active filters.
+- Store cards display name, rating, description, category, distance, and product count.
+- Modern gradient sliders for price and distance filtering with distinct highlights for active ranges.
 
 **Technical Implementations & Feature Specifications:**
 - **Multi-page Structure:** Includes Home, Stores, Products, Product Detail, Cart, and Sign-Up pages.
@@ -37,18 +39,23 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
     - **Hover Effects:** Cards elevate on hover for better user interaction feedback
 - **Dynamic Product Display:** Products are dynamically rendered with images, prices, popularity badges (e.g., "🔥 Best Seller"), and distance information (e.g., "📍 1.2 km away").
 - **Stores Page:**
-    - **Left Filter Sidebar (250px):** Sticky sidebar with three filter groups
-        - **Category Filter:** All, Electronics Stores, Grocery Stores, Clothing Stores, Home & Kitchen Stores
-        - **Rating Filter:** 4 stars & above, 3 stars & above, 2 stars & above
-        - **Distance Filter:** Within 1 km, Within 5 km, Within 10 km
+    - **Left Filter Sidebar (250px):** Sticky sidebar matching Products page design with three filter sections
+        - **Category Filter:** All Stores, Electronics Stores, Grocery Stores, Clothing Stores, Home & Kitchen, Fashion Stores
+        - **Distance Filter:** Dual-handle range slider (0-20 km) with:
+            - **MIN/MAX input boxes** for precise manual entry, synced bidirectionally with sliders
+            - **Visual track gradient** dynamically updates to show active distance range
+            - **Quick filter buttons** (Within 1 km, Within 5 km, Within 10 km, Above 10 km, All Distances)
+            - **Constraint enforcement:** Min value never exceeds Max - 0.5 km
+            - **Touch-friendly:** Works on desktop and mobile devices
+        - **Rating Filter:** 4★ & Above, 3★ & Above, 2★ & Above, All Ratings
     - **Store Search:** Dedicated search bar that filters stores by name, category, or description
-    - **Combined Filtering (AND logic):** All filters work together (category + rating + distance + search)
+    - **Combined Filtering (AND logic):** All filters work together (category + rating + distance range + search)
     - **Store Cards:** Display store name, rating, description, category, distance, and product count
-    - **Real-time Filtering:** All filters update instantly with active button styling
+    - **Real-time Filtering:** All filters update instantly with active button styling (green for active)
     - **View Products Button:** Links to each store's product catalog
-    - **Reset All Button:** Clears all active filters and search
-    - **Responsive Layout:** Sidebar stacks above stores on mobile devices
+    - **Responsive Layout:** Sidebar stacks above stores on mobile devices (<768px)
     - **No Results Message:** Shows helpful message when no stores match the filters
+    - **Design Consistency:** Uses same .filters-sidebar and .products-layout classes as Products page
 - **Search & Filtering:**
     - **Product Search:** Global search functionality on the Home and Products pages
     - **Store Search:** Dedicated store search on the Stores page
