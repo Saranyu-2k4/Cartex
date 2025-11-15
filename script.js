@@ -70,6 +70,10 @@ let shoppingCart = [];
 // Current category filter (global variable)
 let currentCategoryFilter = 'All';
 
+// Current price filter range (global variables)
+let currentMinPrice = 0;
+let currentMaxPrice = 200000;
+
 // Load cart from localStorage on page load
 function loadCartFromStorage() {
     const savedCart = localStorage.getItem('cartexCart');
@@ -465,6 +469,89 @@ function filterProducts(category) {
     displayAllProducts('');
 }
 
+// Function to filter products by price range
+function filterByPrice(minPrice, maxPrice) {
+    currentMinPrice = minPrice;
+    currentMaxPrice = maxPrice;
+    
+    // Update the input fields
+    const minInput = document.getElementById('min-price-input');
+    const maxInput = document.getElementById('max-price-input');
+    const minSlider = document.getElementById('min-price-slider');
+    const maxSlider = document.getElementById('max-price-slider');
+    
+    if (minInput) minInput.value = minPrice;
+    if (maxInput) maxInput.value = maxPrice;
+    if (minSlider) minSlider.value = minPrice;
+    if (maxSlider) maxSlider.value = maxPrice;
+    
+    // Get current search term
+    const searchInput = document.getElementById('product-search-input');
+    const searchTerm = searchInput ? searchInput.value.trim() : '';
+    
+    // Re-display products with price filter applied
+    displayAllProducts(searchTerm);
+}
+
+// Function to apply quick price filter buttons
+function applyQuickPriceFilter(minPrice, maxPrice, event) {
+    // Update active button state
+    const priceButtons = document.querySelectorAll('.price-filter-btn');
+    priceButtons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Find and activate the clicked button
+    if (event && event.target) {
+        event.target.classList.add('active');
+    }
+    
+    // Apply the price filter
+    filterByPrice(minPrice, maxPrice);
+}
+
+// Function to initialize price filter event listeners
+function initializePriceFilter() {
+    const minInput = document.getElementById('min-price-input');
+    const maxInput = document.getElementById('max-price-input');
+    const minSlider = document.getElementById('min-price-slider');
+    const maxSlider = document.getElementById('max-price-slider');
+    
+    if (!minInput || !maxInput || !minSlider || !maxSlider) return;
+    
+    // Sync min input with min slider
+    minInput.addEventListener('input', function() {
+        let value = parseInt(this.value) || 0;
+        if (value > currentMaxPrice) value = currentMaxPrice;
+        minSlider.value = value;
+        filterByPrice(value, currentMaxPrice);
+    });
+    
+    // Sync max input with max slider
+    maxInput.addEventListener('input', function() {
+        let value = parseInt(this.value) || 200000;
+        if (value < currentMinPrice) value = currentMinPrice;
+        maxSlider.value = value;
+        filterByPrice(currentMinPrice, value);
+    });
+    
+    // Sync min slider with min input
+    minSlider.addEventListener('input', function() {
+        let value = parseInt(this.value);
+        if (value > currentMaxPrice) value = currentMaxPrice;
+        this.value = value;
+        filterByPrice(value, currentMaxPrice);
+    });
+    
+    // Sync max slider with max input
+    maxSlider.addEventListener('input', function() {
+        let value = parseInt(this.value);
+        if (value < currentMinPrice) value = currentMinPrice;
+        this.value = value;
+        filterByPrice(currentMinPrice, value);
+    });
+}
+
 // Function to display all products on the products page
 function displayAllProducts(searchTerm = '') {
     const productsGrid = document.getElementById('products-grid');
@@ -478,16 +565,18 @@ function displayAllProducts(searchTerm = '') {
     let productsToDisplay;
     
     if (searchTerm) {
-        // Search mode: filter by search term only (ignores category filter)
+        // Search mode: filter by search term and price range
         productsToDisplay = productsCatalog.filter(product => 
-            product.name.toLowerCase().includes(searchTerm.toLowerCase())
+            product.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
+            product.price >= currentMinPrice &&
+            product.price <= currentMaxPrice
         );
         
         if (subtitle) {
             subtitle.textContent = `Search results for "${searchTerm}" (${productsToDisplay.length} found)`;
         }
     } else {
-        // Normal mode: apply category filter and show nearby products sorted by popularity
+        // Normal mode: apply category filter, price filter, and show nearby products sorted by popularity
         let filteredProducts = getNearbyPopularProducts();
         
         // Apply category filter
@@ -496,6 +585,12 @@ function displayAllProducts(searchTerm = '') {
                 product.category === currentCategoryFilter
             );
         }
+        
+        // Apply price filter
+        filteredProducts = filteredProducts.filter(product => 
+            product.price >= currentMinPrice &&
+            product.price <= currentMaxPrice
+        );
         
         productsToDisplay = filteredProducts;
         
@@ -574,6 +669,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (document.getElementById('products-grid')) {
         const urlParams = new URLSearchParams(window.location.search);
         const searchTerm = urlParams.get('search');
+        
+        // Initialize price filter before displaying products
+        initializePriceFilter();
         
         displayAllProducts(searchTerm || '');
         
