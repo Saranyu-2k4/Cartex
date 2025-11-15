@@ -890,10 +890,101 @@ function redirectToProductsPage() {
     }
 }
 
+// ===== HOME PAGE FUNCTIONS =====
+
+// Function to calculate total popularity for a store (sum of all its products' popularity)
+function calculateStorePopularity(store) {
+    return store.products.reduce((total, product) => total + product.popularity, 0);
+}
+
+// Function to display top selling stores on home page
+function displayTopStoresHome(limit = 5) {
+    const topStoresGrid = document.getElementById('topStoresGrid');
+    if (!topStoresGrid) return;
+    
+    // Calculate total popularity for each store and sort by it
+    const storesWithPopularity = storesCatalog.map(store => ({
+        ...store,
+        totalPopularity: calculateStorePopularity(store)
+    }));
+    
+    // Sort by total popularity (highest first) and get top stores
+    const topStores = storesWithPopularity
+        .sort((a, b) => b.totalPopularity - a.totalPopularity)
+        .slice(0, limit);
+    
+    // Clear the grid
+    topStoresGrid.innerHTML = '';
+    
+    // Display each store
+    topStores.forEach(store => {
+        const storeCard = document.createElement('div');
+        storeCard.className = 'store-card-home';
+        storeCard.innerHTML = `
+            <div class="store-image-placeholder">
+                <span class="store-icon">${store.category === 'Groceries' ? '🥗' : store.category === 'Electronics' ? '💻' : '👕'}</span>
+            </div>
+            <div class="store-card-content">
+                <h3>${store.shortName}</h3>
+                <p class="store-rating">${store.ratingStars} (${store.rating}/5)</p>
+                <p class="store-distance">📍 ${store.distance.toFixed(1)} km away</p>
+                <p class="store-category">${store.category}</p>
+            </div>
+            <button class="btn btn-primary btn-small" onclick="window.location.href='products.html?store=${store.id}'">
+                View Products
+            </button>
+        `;
+        topStoresGrid.appendChild(storeCard);
+    });
+}
+
+// Function to display top selling products on home page
+function displayTopProductsHome(limit = 10, maxDistance = 5.0) {
+    const topProductsGrid = document.getElementById('topProductsGrid');
+    if (!topProductsGrid) return;
+    
+    // Get nearby products and sort by popularity (highest first)
+    const topProducts = productsCatalog
+        .filter(product => product.distance <= maxDistance)
+        .sort((a, b) => b.popularity - a.popularity)
+        .slice(0, limit);
+    
+    // Clear the grid
+    topProductsGrid.innerHTML = '';
+    
+    // Display each product
+    topProducts.forEach(product => {
+        const popularityBadge = getPopularityBadge(product.popularity);
+        const badgeHTML = popularityBadge ? `<span class="popularity-badge">${popularityBadge}</span>` : '';
+        
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card-home';
+        productCard.innerHTML = `
+            ${badgeHTML}
+            <img src="${product.image}" alt="${product.name}" class="product-image">
+            <h4>${product.name}</h4>
+            <p class="store-info">From: ${getStoreName(product.storeId)}</p>
+            <p class="product-price">$${product.price.toFixed(2)}</p>
+            <p class="sold-count">Sold: ${product.popularity.toLocaleString()}</p>
+            <div class="product-actions-home">
+                <a href="product.html?slug=${product.slug}" class="btn btn-primary btn-small">View</a>
+                <button class="btn btn-secondary btn-small" onclick="addToCart('${getStoreName(product.storeId)}', '${product.name}')">Add to Cart</button>
+            </div>
+        `;
+        topProductsGrid.appendChild(productCard);
+    });
+}
+
 // Initialize the page based on current HTML file
 document.addEventListener('DOMContentLoaded', function() {
     // Load cart from localStorage on every page
     loadCartFromStorage();
+    
+    // Home page initialization - display top stores and products
+    if (document.getElementById('topStoresGrid') && document.getElementById('topProductsGrid')) {
+        displayTopStoresHome(5);  // Show top 5 stores
+        displayTopProductsHome(9); // Show top 9 products (looks good in 3-column grid)
+    }
     
     if (document.getElementById('storesGrid')) {
         displayStores();
