@@ -11,7 +11,8 @@ const productsCatalog = [
     { id: 9, name: "Shoes", slug: "shoes", storeId: "storeC", price: 79.99, image: "assets/images/shoes.jpg", category: "Fashion", popularity: 3200, distance: 2.5 }
 ];
 
-// Store data with products
+// DEPRECATED: Legacy store data object - kept for backward compatibility only
+// All new code should use storesCatalog instead
 const storesData = {
     storeA: {
         name: "Store A - Fresh Groceries",
@@ -33,7 +34,8 @@ const storesData = {
     }
 };
 
-// Stores array for easier filtering and searching
+// Stores catalog - SINGLE SOURCE OF TRUTH for all store data
+// To add a new store: add an entry here with all required fields
 const storesCatalog = [
     {
         id: "storeA",
@@ -44,7 +46,7 @@ const storesCatalog = [
         description: "Fresh fruits and vegetables delivered daily",
         category: "Groceries",
         distance: 0.8,
-        productsCount: 3
+        products: productsCatalog.filter(p => p.storeId === "storeA")
     },
     {
         id: "storeB",
@@ -55,7 +57,7 @@ const storesCatalog = [
         description: "Latest electronics and computer accessories",
         category: "Electronics",
         distance: 1.2,
-        productsCount: 3
+        products: productsCatalog.filter(p => p.storeId === "storeB")
     },
     {
         id: "storeC",
@@ -66,13 +68,24 @@ const storesCatalog = [
         description: "Trendy clothing for all occasions",
         category: "Fashion",
         distance: 2.5,
-        productsCount: 3
+        products: productsCatalog.filter(p => p.storeId === "storeC")
     }
 ];
 
+// Add productsCount to each store automatically (keeps count in sync)
+storesCatalog.forEach(store => {
+    store.productsCount = store.products.length;
+});
+
+// Helper function to get store by ID from catalog
+function getStoreById(storeId) {
+    return storesCatalog.find(store => store.id === storeId);
+}
+
 // Helper function to get store name by ID
 function getStoreName(storeId) {
-    return storesData[storeId]?.name || "Unknown Store";
+    const store = getStoreById(storeId);
+    return store?.name || "Unknown Store";
 }
 
 // Helper function to get product by slug
@@ -219,10 +232,15 @@ function handleStoreSearchKeyPress(event) {
 
 // Function to display products for a selected store
 function viewProducts(storeId) {
-    const store = storesData[storeId];
+    const store = getStoreById(storeId);
     const productsSection = document.getElementById('productsSection');
     const storeName = document.getElementById('storeName');
     const productsList = document.getElementById('productsList');
+    
+    if (!store) {
+        console.error('Store not found:', storeId);
+        return;
+    }
     
     if (!productsSection || !storeName || !productsList) return;
 
