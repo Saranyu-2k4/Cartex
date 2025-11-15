@@ -14,7 +14,10 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 
 **UI/UX Decisions:**
 - Clean, modern design with a blue color scheme and centered content.
+- **Products page features left sidebar layout** with filters on the left and products grid on the right.
+- **250px sticky sidebar** on Products page containing all filters (category and price).
 - Responsive design implemented with CSS Grid and Flexbox for optimal viewing across devices.
+- **Sidebar stacks above products on mobile devices** for seamless mobile experience.
 - Professional navigation bar with active states and dynamic cart item count badge.
 - Product cards display images, names, store info, prices, popularity badges, and distance.
 - Modern gradient slider for price filtering and distinct highlights for active filters.
