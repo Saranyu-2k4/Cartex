@@ -125,13 +125,13 @@ body {
 
 .hero-section h1 {
     font-size: 2.5rem;
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1rem;
 }
 
 .intro-text {
     font-size: 1.2rem;
-    color: #7f8c8d;
+    color: #555555;
     margin-bottom: 2rem;
 }
 
@@ -233,15 +233,16 @@ body {
 }
 
 .filters-header h3 {
-    color: #2c3e50;
+    color: #000000;
     font-size: 1.3rem;
     margin: 0;
+    font-weight: 700;
 }
 
 .btn-reset {
     background: none;
     border: none;
-    color: #3498db;
+    color: #000000;
     font-size: 0.85rem;
     cursor: pointer;
     text-decoration: underline;
@@ -249,7 +250,7 @@ body {
 }
 
 .btn-reset:hover {
-    color: #2980b9;
+    color: #3a3a3a;
 }
 
 /* Filter Groups */
@@ -262,10 +263,11 @@ body {
 }
 
 .filter-group h4 {
-    color: #2c3e50;
+    color: #000000;
     font-size: 1rem;
     margin-bottom: 1rem;
     margin-top: 0;
+    font-weight: 700;
 }
 
 /* Filter Buttons */
@@ -276,10 +278,10 @@ body {
     width: 100%;
     padding: 0.75rem;
     margin-bottom: 0.5rem;
-    background-color: #f8f9fa;
-    color: #2c3e50;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #dcdcdc;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.9rem;
     text-align: left;
@@ -289,16 +291,16 @@ body {
 .filter-btn:hover,
 .rating-filter-btn:hover,
 .distance-filter-btn:hover {
-    background-color: #e8f4f8;
-    border-color: #3498db;
+    background-color: #f7f7f7;
+    border-color: #000000;
 }
 
 .filter-btn.active,
 .rating-filter-btn.active,
 .distance-filter-btn.active {
-    background-color: #3498db;
-    color: white;
-    border-color: #3498db;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    border-color: #000000;
     font-weight: 600;
 }
 
@@ -393,7 +395,7 @@ body {
 }
 
 .products-section h2 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1.5rem;
     text-align: center;
 }
@@ -456,7 +458,7 @@ body {
 
 /* Distance and Popularity Info */
 .distance-info {
-    color: #27ae60;
+    color: #000000;
     font-size: 0.9rem;
     margin: 0.5rem 0;
     font-weight: 500;
@@ -470,7 +472,7 @@ body {
 }
 
 .store-info {
-    color: #7f8c8d;
+    color: #555555;
     font-size: 0.9rem;
     margin: 0.5rem 0;
 }
@@ -487,7 +489,7 @@ body {
 
 .signup-container h1 {
     text-align: center;
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 2rem;
 }
 
@@ -505,7 +507,7 @@ body {
     border-radius: 5px;
     cursor: pointer;
     font-size: 1rem;
-    color: #2c3e50;
+    color: #000000;
     transition: all 0.3s ease;
 }
 
@@ -514,7 +516,7 @@ body {
 }
 
 .tab-button.active {
-    background-color: #3498db;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
     color: white;
 }
 
@@ -527,7 +529,7 @@ body {
 }
 
 .tab-content h2 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1.5rem;
     font-size: 1.5rem;
 }
@@ -540,7 +542,7 @@ body {
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    color: #2c3e50;
+    color: #000000;
     font-weight: 500;
 }
 
@@ -555,7 +557,7 @@ body {
 
 .form-group input:focus {
     outline: none;
-    border-color: #3498db;
+    border-color: #000000;
 }
 
 /* Success Message */
@@ -685,7 +687,7 @@ body {
 }
 
 .search-results h2 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1.5rem;
     text-align: center;
 }
@@ -695,7 +697,7 @@ body {
 }
 
 .store-info {
-    color: #7f8c8d;
+    color: #555555;
     font-size: 0.9rem;
     margin-bottom: 1rem;
     font-style: italic;
@@ -714,7 +716,7 @@ body {
 .product-price {
     font-size: 1.3rem;
     font-weight: bold;
-    color: #27ae60;
+    color: #000000;
     margin: 0.5rem 0;
 }
 
@@ -758,13 +760,13 @@ body {
 }
 
 .product-detail-info h1 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1rem;
     font-size: 2rem;
 }
 
 .product-detail-store {
-    color: #7f8c8d;
+    color: #555555;
     font-size: 1rem;
     margin-bottom: 1rem;
 }
@@ -772,7 +774,7 @@ body {
 .product-detail-price {
     font-size: 2rem;
     font-weight: bold;
-    color: #27ae60;
+    color: #000000;
     margin: 1rem 0;
 }
 
@@ -799,12 +801,12 @@ body {
 }
 
 .not-found h2 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1rem;
 }
 
 .not-found p {
-    color: #7f8c8d;
+    color: #555555;
     margin-bottom: 2rem;
 }
 
@@ -818,14 +820,14 @@ body {
 }
 
 .no-results p {
-    color: #7f8c8d;
+    color: #555555;
     font-size: 1.1rem;
 }
 
 /* Products Page */
 #products-subtitle {
     text-align: center;
-    color: #7f8c8d;
+    color: #555555;
     margin-bottom: 2rem;
     font-size: 1.1rem;
 }
@@ -851,12 +853,26 @@ body {
 
 .search-section input:focus {
     outline: none;
-    border-color: #3498db;
+    border-color: #000000;
 }
 
 .search-section button {
     padding: 0.75rem 2rem;
     white-space: nowrap;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.search-section button:hover {
+    background: linear-gradient(to bottom, #1a1a1a, #4a4a4a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
 }
 
 /* Products Page Layout with Sidebar */
@@ -870,7 +886,7 @@ body {
 }
 
 .page-header p {
-    color: #7f8c8d;
+    color: #555555;
 }
 
 .products-layout {
@@ -1137,8 +1153,8 @@ body {
 
 /* Footer */
 .footer {
-    background-color: #2c3e50;
-    color: white;
+    background: linear-gradient(to bottom, #000000, #2a2a2a);
+    color: #ffffff;
     text-align: center;
     padding: 1.5rem;
     margin-top: 3rem;
@@ -1276,7 +1292,7 @@ body {
 
 .cart-empty p {
     font-size: 1.2rem;
-    color: #7f8c8d;
+    color: #555555;
     margin-bottom: 2rem;
 }
 
@@ -1325,19 +1341,19 @@ body {
 }
 
 .cart-item-details h3 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 0.5rem;
     font-size: 1.1rem;
 }
 
 .cart-item-store {
-    color: #7f8c8d;
+    color: #555555;
     font-size: 0.9rem;
     margin: 0.3rem 0;
 }
 
 .cart-item-price {
-    color: #27ae60;
+    color: #000000;
     font-weight: bold;
     font-size: 1.1rem;
     margin: 0.5rem 0 0 0;
@@ -1364,7 +1380,7 @@ body {
 }
 
 .qty-btn:hover {
-    background-color: #3498db;
+    background: linear-gradient(to bottom, #000000, #3a3a3a);
     color: white;
 }
 
@@ -1383,7 +1399,7 @@ body {
 .cart-item-subtotal p {
     font-weight: bold;
     font-size: 1.1rem;
-    color: #2c3e50;
+    color: #000000;
     margin: 0;
 }
 
@@ -1423,7 +1439,7 @@ body {
 }
 
 .cart-summary h2 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 1.5rem;
     font-size: 1.5rem;
 }
@@ -1441,19 +1457,19 @@ body {
 
 .summary-price {
     font-weight: bold;
-    color: #2c3e50;
+    color: #000000;
 }
 
 .total-row {
     font-size: 1.2rem;
     font-weight: bold;
-    color: #2c3e50;
+    color: #000000;
     margin-top: 0.5rem;
     padding-top: 1rem;
 }
 
 .total-row .summary-price {
-    color: #27ae60;
+    color: #000000;
     font-size: 1.4rem;
 }
 
@@ -1466,7 +1482,7 @@ body {
 .cart-summary .btn-secondary {
     width: 100%;
     background-color: #ecf0f1;
-    color: #2c3e50;
+    color: #000000;
 }
 
 .cart-summary .btn-secondary:hover {
@@ -1563,7 +1579,7 @@ body {
 }
 
 .store-card-home h3 {
-    color: #2c3e50;
+    color: #000000;
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
 }
@@ -1575,13 +1591,13 @@ body {
 }
 
 .store-distance {
-    color: #27ae60;
+    color: #000000;
     font-size: 0.85rem;
     margin: 0.25rem 0;
 }
 
 .store-category {
-    color: #3498db;
+    color: #000000;
     font-size: 0.85rem;
     font-weight: bold;
     margin: 0.5rem 0;
@@ -1618,19 +1634,19 @@ body {
 }
 
 .product-card-home h4 {
-    color: #2c3e50;
+    color: #000000;
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
 }
 
 .product-card-home .store-info {
-    color: #7f8c8d;
+    color: #555555;
     font-size: 0.85rem;
     margin: 0.25rem 0;
 }
 
 .product-card-home .product-price {
-    color: #27ae60;
+    color: #000000;
     font-size: 1.3rem;
     font-weight: bold;
     margin: 0.5rem 0;
