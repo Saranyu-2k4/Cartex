@@ -524,6 +524,14 @@ body {
     margin-bottom: 1rem;
 }
 
+/* Stores Page Title - Centered */
+.stores-page-title {
+    text-align: center;
+    color: #2c3e50;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
 /* Search Container */
 .search-container {
     max-width: 800px;
