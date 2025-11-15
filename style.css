@@ -1251,3 +1251,204 @@ body {
         top: 0;
     }
 }
+
+/* ===== HOME PAGE SECTIONS ===== */
+
+/* General section styling for home page */
+.home-section {
+    margin: 3rem 0;
+    padding: 2rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: #7f8c8d;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Horizontal scrollable grid for stores and products */
+.horizontal-scroll-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+/* Store cards for home page */
+.store-card-home {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.store-card-home:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.store-image-placeholder {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.store-icon {
+    font-size: 3rem;
+}
+
+.store-card-content {
+    flex: 1;
+    margin-bottom: 1rem;
+}
+
+.store-card-home h3 {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.store-rating {
+    color: #f39c12;
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+}
+
+.store-distance {
+    color: #27ae60;
+    font-size: 0.85rem;
+    margin: 0.25rem 0;
+}
+
+.store-category {
+    color: #3498db;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.store-card-home .btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Product cards for home page */
+.product-card-home {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card-home:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-card-home .product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.product-card-home h4 {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-card-home .store-info {
+    color: #7f8c8d;
+    font-size: 0.85rem;
+    margin: 0.25rem 0;
+}
+
+.product-card-home .product-price {
+    color: #27ae60;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.product-card-home .sold-count {
+    color: #e67e22;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin: 0.25rem 0 1rem 0;
+}
+
+.product-actions-home {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.product-actions-home .btn {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+}
+
+/* Responsive home page sections */
+@media (max-width: 768px) {
+    .horizontal-scroll-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .store-image-placeholder {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .store-icon {
+        font-size: 2.5rem;
+    }
+    
+    .product-card-home .product-image {
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .horizontal-scroll-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .home-section {
+        margin: 2rem 0;
+        padding: 1rem 0;
+    }
+}
