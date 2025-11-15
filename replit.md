@@ -41,6 +41,22 @@ The website is fully functional with multiple pages:
 ## Recent Changes
 
 ### November 15, 2025
+- **Implemented "Most Selling Products Near You" feature**
+  - Added popularity scores (sales count) to all products
+  - Added location data (distance in km) to all products
+  - Products sorted by popularity (highest selling first)
+  - Products filtered by proximity (within 3 km by default)
+  - Popularity badges: "🔥 Best Seller" (3000+ sales), "⭐ Top Selling" (2000+), "📈 Popular" (1500+)
+  - Distance display on each product card (e.g., "📍 1.2 km away")
+- **Updated Products page** (products.html)
+  - Changed title to "Most Selling Products Near You"
+  - Shows products sorted by popularity and filtered by distance
+  - Displays popularity badges on product cards
+  - Shows distance information for each product
+- **Updated Product Detail page** (product.html)
+  - Shows popularity badge at the top
+  - Displays total sales count (e.g., "👥 3,500 sales")
+  - Shows distance from customer location
 - **Added dedicated Products page** (products.html)
 - Added "Products" link to navigation on all pages
 - **Made navigation bar compact and professional** across all pages
@@ -50,7 +66,6 @@ The website is fully functional with multiple pages:
   - Mobile-responsive navbar that stays horizontal
 - Updated home page search to redirect to Products page
 - Implemented search filtering on Products page via query parameters
-- Products page displays all 9 products from all stores
 - Each product shows image, name, store, price, View Product and Add to Cart buttons
 - Search functionality: products.html?search=query for filtered results
 
@@ -81,14 +96,22 @@ The website is fully functional with multiple pages:
 - Three feature cards highlighting website benefits
 - Call-to-action button to browse stores
 
-### Products Page (products.html) - NEW!
-- **Shows all 9 products** from all stores in one place
+### Products Page (products.html) - "Most Selling Products Near You"
+- **Popularity-based sorting** - Products sorted by sales count (highest first)
+- **Location filtering** - Shows products within 3 km of customer
+- **Popularity badges** displayed on product cards:
+  - 🔥 Best Seller (3000+ sales)
+  - ⭐ Top Selling (2000+ sales)
+  - 📈 Popular (1500+ sales)
+- **Distance display** - Shows how far each product is (e.g., "📍 1.2 km away")
 - **Product search with filtering** - Search by product name
 - Each product card displays:
   - Product image
   - Product name
   - Store name (e.g., "From: Store A - Fresh Groceries")
+  - Distance from customer
   - Price
+  - Popularity badge (if applicable)
   - "View Product" button - Links to detailed product page
   - "Add to Cart" button - Adds item to cart
 - **URL-based filtering** - products.html?search=apple shows filtered results
@@ -108,8 +131,11 @@ The website is fully functional with multiple pages:
 
 ### Product Detail Pages (product.html)
 - **Dynamic template** using query parameters (e.g., product.html?slug=apple)
+- **Popularity badge** at the top (e.g., "🔥 Best Seller")
 - **Large product image** display
 - Product name, store name, and price
+- **Distance information** - Shows how far the product is
+- **Sales count display** - Shows total sales (e.g., "👥 3,500 sales")
 - **Product description** tailored to each item
 - "Add to Cart" and "Browse More Products" buttons
 - Responsive layout for mobile devices
@@ -132,10 +158,17 @@ The website is fully functional with multiple pages:
 
 ### JavaScript Functionality (script.js)
 - **Centralized product catalog** - Single source of truth for all products
-- Product data includes: id, name, slug, storeId, price, image path
-- Helper functions: getStoreName(), getProductBySlug()
+- Product data includes: id, name, slug, storeId, price, image path, **category, popularity (sales), distance (km)**
+- Helper functions:
+  - getStoreName() - Get store name by ID
+  - getProductBySlug() - Find product by slug
+  - **getNearbyPopularProducts()** - Filter products by distance and sort by popularity
+  - **getPopularityBadge()** - Get badge text based on sales count
+  - **isTopSelling()** - Check if product has 2000+ sales
 - Store data management with filtered product arrays
-- **Dynamic product display** with images, prices, and action buttons
+- **Dynamic product display** with images, prices, popularity badges, distance info, and action buttons
+- **Popularity-based sorting** - Products sorted by sales count (highest first)
+- **Location filtering** - Shows products within 3 km by default
 - **Product search across all stores** - Case-insensitive matching
 - **Search results display** - Shows images, prices, store info, and action buttons
 - Shopping cart array to track added items
