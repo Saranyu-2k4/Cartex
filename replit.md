@@ -7,8 +7,9 @@ Cartex is a comprehensive multi-page e-commerce website that allows customers to
 
 ## Current State
 The website is fully functional with multiple pages:
-- Home page with product search functionality
+- Home page with product search (redirects to Products page)
 - Stores page displaying high-rated stores with product listings
+- **Products page showing all products from all stores**
 - Individual product detail pages for all 9 products
 - Sign-up page with dual forms for customers and store owners
 
@@ -18,6 +19,7 @@ The website is fully functional with multiple pages:
 /
 ├── index.html          # Home page with search and features
 ├── stores.html         # Store listings and product display
+├── products.html       # All products page with search filtering
 ├── product.html        # Dynamic product detail page (query parameter based)
 ├── signup.html         # Sign-up forms for customers and store owners
 ├── style.css           # Global styling and responsive design
@@ -36,7 +38,18 @@ The website is fully functional with multiple pages:
 └── replit.md           # This documentation file
 ```
 
-## Recent Changes (November 14, 2025)
+## Recent Changes
+
+### November 15, 2025
+- **Added dedicated Products page** (products.html)
+- Added "Products" link to navigation on all pages
+- Updated home page search to redirect to Products page
+- Implemented search filtering on Products page via query parameters
+- Products page displays all 9 products from all stores
+- Each product shows image, name, store, price, View Product and Add to Cart buttons
+- Search functionality: products.html?search=query for filtered results
+
+### November 14, 2025
 - Created complete multi-page website structure
 - **Implemented centralized product catalog** with prices, images, and slugs
 - **Added product images** for all 9 products (stock photos)
@@ -58,11 +71,24 @@ The website is fully functional with multiple pages:
 
 ### Home Page (index.html)
 - Welcome heading and intro text
-- **Product search bar** - Search across all stores
-- **Search results with images** - Shows product image, name, price, store, and action buttons
-- Navigation bar linking to all pages
+- **Product search bar** - Redirects to Products page with search results
+- Navigation bar linking to all pages (Home, Stores, Products, Sign Up)
 - Three feature cards highlighting website benefits
 - Call-to-action button to browse stores
+
+### Products Page (products.html) - NEW!
+- **Shows all 9 products** from all stores in one place
+- **Product search with filtering** - Search by product name
+- Each product card displays:
+  - Product image
+  - Product name
+  - Store name (e.g., "From: Store A - Fresh Groceries")
+  - Price
+  - "View Product" button - Links to detailed product page
+  - "Add to Cart" button - Adds item to cart
+- **URL-based filtering** - products.html?search=apple shows filtered results
+- **No results message** when search finds no matches
+- Responsive grid layout for all screen sizes
 
 ### Stores Page (stores.html)
 - **Product search bar** - Search across all stores by product name
