@@ -225,18 +225,22 @@ function handleStoreSearchKeyPress(event) {
 // Current filter states for stores page
 let currentStoreCategory = 'All';
 let currentStoreRating = 0;
-let currentStoreDistance = Infinity;
+let currentMinDistance = 0;
+let currentMaxDistance = 20;
 
 // Function to filter stores by category
-function filterStoresByCategory(category, clickEvent) {
+function filterStoresByCategory(category) {
     currentStoreCategory = category;
     
     // Update active button styling
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.category-filter-btn').forEach(btn => {
         btn.classList.remove('active');
     });
-    if (clickEvent && clickEvent.target) {
-        clickEvent.target.classList.add('active');
+    
+    // Find and activate the clicked button
+    const activeBtn = document.querySelector(`.category-filter-btn[data-category="${category}"]`);
+    if (activeBtn) {
+        activeBtn.classList.add('active');
     }
     
     // Apply all filters
@@ -244,35 +248,89 @@ function filterStoresByCategory(category, clickEvent) {
 }
 
 // Function to filter stores by rating
-function filterStoresByRating(minRating, clickEvent) {
+function filterStoresByRating(minRating, event) {
     currentStoreRating = minRating;
     
     // Update active button styling
-    document.querySelectorAll('.rating-filter-btn').forEach(btn => {
+    const ratingButtons = document.querySelectorAll('.sidebar-section:nth-child(3) .compact-price-btn');
+    ratingButtons.forEach(btn => {
         btn.classList.remove('active');
     });
-    if (clickEvent && clickEvent.target) {
-        clickEvent.target.classList.add('active');
+    
+    // Find and activate the clicked button
+    if (event && event.target) {
+        event.target.classList.add('active');
     }
     
     // Apply all filters
     applyAllStoreFilters();
 }
 
-// Function to filter stores by distance
-function filterStoresByDistance(maxDistance, clickEvent) {
-    currentStoreDistance = maxDistance;
+// Function to filter stores by distance range
+function filterByDistance(minDistance, maxDistance) {
+    currentMinDistance = minDistance;
+    currentMaxDistance = maxDistance;
     
-    // Update active button styling
-    document.querySelectorAll('.distance-filter-btn').forEach(btn => {
-        btn.classList.remove('active');
-    });
-    if (clickEvent && clickEvent.target) {
-        clickEvent.target.classList.add('active');
-    }
+    // Update the input fields
+    const minInput = document.getElementById('min-distance-input');
+    const maxInput = document.getElementById('max-distance-input');
+    const minSlider = document.getElementById('min-distance-slider');
+    const maxSlider = document.getElementById('max-distance-slider');
+    
+    if (minInput) minInput.value = minDistance;
+    if (maxInput) maxInput.value = maxDistance;
+    if (minSlider) minSlider.value = minDistance;
+    if (maxSlider) maxSlider.value = maxDistance;
+    
+    // Update visual track
+    updateDistanceSliderTrack();
     
     // Apply all filters
     applyAllStoreFilters();
+}
+
+// Function to apply quick distance filter buttons
+function applyQuickDistanceFilter(minDistance, maxDistance, event) {
+    // Update active button state
+    const distanceButtons = document.querySelectorAll('.sidebar-section:nth-child(2) .compact-price-btn');
+    distanceButtons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Find and activate the clicked button
+    if (event && event.target) {
+        event.target.classList.add('active');
+    }
+    
+    // Apply the distance filter
+    filterByDistance(minDistance, maxDistance);
+}
+
+// Helper function to update the visual track fill for distance slider
+function updateDistanceSliderTrack() {
+    const sliderTrack = document.getElementById('distance-slider-track');
+    const minSlider = document.getElementById('min-distance-slider');
+    const maxSlider = document.getElementById('max-distance-slider');
+    
+    if (!sliderTrack || !minSlider || !maxSlider) return;
+    
+    const min = parseFloat(minSlider.min);
+    const max = parseFloat(minSlider.max);
+    const minVal = parseFloat(minSlider.value);
+    const maxVal = parseFloat(maxSlider.value);
+    
+    // Calculate percentages
+    const minPercent = ((minVal - min) / (max - min)) * 100;
+    const maxPercent = ((maxVal - min) / (max - min)) * 100;
+    
+    // Update track gradient to show active range
+    sliderTrack.style.background = `linear-gradient(to right, 
+        #e0e0e0 0%, 
+        #e0e0e0 ${minPercent}%, 
+        #3498db ${minPercent}%, 
+        #27ae60 ${maxPercent}%, 
+        #e0e0e0 ${maxPercent}%, 
+        #e0e0e0 100%)`;
 }
 
 // Function to apply all store filters together (AND logic)
@@ -297,12 +355,10 @@ function applyAllStoreFilters() {
         );
     }
     
-    // Filter by distance
-    if (currentStoreDistance !== Infinity) {
-        filteredStores = filteredStores.filter(store => 
-            store.distance <= currentStoreDistance
-        );
-    }
+    // Filter by distance range
+    filteredStores = filteredStores.filter(store => 
+        store.distance >= currentMinDistance && store.distance <= currentMaxDistance
+    );
     
     // Filter by search term (if any)
     if (searchTerm !== '') {
@@ -316,29 +372,16 @@ function applyAllStoreFilters() {
     
     // Display filtered stores
     displayStores(filteredStores);
-}
-
-// Function to reset all store filters
-function resetStoreFilters() {
-    currentStoreCategory = 'All';
-    currentStoreRating = 0;
-    currentStoreDistance = Infinity;
     
-    // Reset search input
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput) searchInput.value = '';
-    
-    // Reset active buttons
-    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.rating-filter-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.distance-filter-btn').forEach(btn => btn.classList.remove('active'));
-    
-    // Set "All" as active
-    const allBtn = document.querySelector('.filter-btn[onclick*="All"]');
-    if (allBtn) allBtn.classList.add('active');
-    
-    // Display all stores
-    displayStores(storesCatalog);
+    // Show/hide no results message
+    const noResults = document.getElementById('no-stores-results');
+    if (noResults) {
+        if (filteredStores.length === 0) {
+            noResults.style.display = 'block';
+        } else {
+            noResults.style.display = 'none';
+        }
+    }
 }
 
 // Function to display products for a selected store
@@ -897,6 +940,126 @@ function initializePriceFilter() {
     }, 100);
 }
 
+// Function to initialize distance filter event listeners (for Stores page)
+function initializeDistanceFilter() {
+    const minInput = document.getElementById('min-distance-input');
+    const maxInput = document.getElementById('max-distance-input');
+    const minSlider = document.getElementById('min-distance-slider');
+    const maxSlider = document.getElementById('max-distance-slider');
+    
+    if (!minInput || !maxInput || !minSlider || !maxSlider) return;
+    
+    const step = 0.5;
+    const minLimit = 0;
+    const maxLimit = 20;
+    
+    // Initialize track fill
+    updateDistanceSliderTrack();
+    
+    // Min slider event listener
+    minSlider.addEventListener('input', function() {
+        let value = parseFloat(this.value);
+        const maxValue = parseFloat(maxSlider.value);
+        
+        // Constraint: min cannot be greater than max - step
+        if (value > maxValue - step) {
+            value = maxValue - step;
+        }
+        
+        // Clamp to limits
+        if (value < minLimit) value = minLimit;
+        
+        // Update slider and input
+        this.value = value;
+        minInput.value = value;
+        
+        // Update visual track
+        updateDistanceSliderTrack();
+        
+        // Apply filter
+        filterByDistance(value, maxValue);
+    });
+    
+    // Max slider event listener
+    maxSlider.addEventListener('input', function() {
+        let value = parseFloat(this.value);
+        const minValue = parseFloat(minSlider.value);
+        
+        // Constraint: max cannot be less than min + step
+        if (value < minValue + step) {
+            value = minValue + step;
+        }
+        
+        // Clamp to limits
+        if (value > maxLimit) value = maxLimit;
+        
+        // Update slider and input
+        this.value = value;
+        maxInput.value = value;
+        
+        // Update visual track
+        updateDistanceSliderTrack();
+        
+        // Apply filter
+        filterByDistance(minValue, value);
+    });
+    
+    // Min input event listener
+    minInput.addEventListener('input', function() {
+        let value = parseFloat(this.value) || 0;
+        const maxValue = parseFloat(maxSlider.value);
+        
+        // Constraint: min cannot be greater than max - step
+        if (value > maxValue - step) {
+            value = maxValue - step;
+        }
+        
+        // Clamp to limits
+        if (value < minLimit) value = minLimit;
+        if (value > maxLimit) value = maxLimit;
+        
+        // Update input and slider
+        this.value = value;
+        minSlider.value = value;
+        
+        // Update visual track
+        updateDistanceSliderTrack();
+        
+        // Apply filter
+        filterByDistance(value, maxValue);
+    });
+    
+    // Max input event listener
+    maxInput.addEventListener('input', function() {
+        let value = parseFloat(this.value) || 20;
+        const minValue = parseFloat(minSlider.value);
+        
+        // Constraint: max cannot be less than min + step
+        if (value < minValue + step) {
+            value = minValue + step;
+        }
+        
+        // Clamp to limits
+        if (value < minLimit) value = minLimit;
+        if (value > maxLimit) value = maxLimit;
+        
+        // Update input and slider
+        this.value = value;
+        maxSlider.value = value;
+        
+        // Update visual track
+        updateDistanceSliderTrack();
+        
+        // Apply filter
+        filterByDistance(minValue, value);
+    });
+    
+    // Initialize track
+    setTimeout(() => {
+        updateDistanceSliderTrack();
+    }, 100);
+}
+
 // Function to display all products on the products page
 function displayAllProducts(searchTerm = '') {
     const productsGrid = document.getElementById('products-grid');
@@ -1098,6 +1261,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     if (document.getElementById('storesGrid')) {
+        initializeDistanceFilter();
         displayStores();
     }
     
