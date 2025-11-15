@@ -41,6 +41,17 @@ The website is fully functional with multiple pages:
 ## Recent Changes
 
 ### November 15, 2025
+- **Added Shopping Cart Feature**
+  - Created new cart.html page with full cart management
+  - Added Cart link to navigation bar on all pages with dynamic item count badge
+  - Implemented localStorage for cart persistence across sessions
+  - Cart displays product image, name, store, price, and quantity controls
+  - Add/remove items with quantity adjustment (+ and - buttons)
+  - Real-time cart total calculation with subtotal, shipping ($5), and total
+  - Empty cart state with "Browse Products" button
+  - Checkout button placeholder for future payment integration
+  - Cart count badge (red badge) updates automatically across all pages
+  - Responsive design for mobile and desktop
 - **Implemented "Most Selling Products Near You" feature**
   - Added popularity scores (sales count) to all products
   - Added location data (distance in km) to all products
@@ -92,7 +103,8 @@ The website is fully functional with multiple pages:
 ### Home Page (index.html)
 - Welcome heading and intro text
 - **Product search bar** - Redirects to Products page with search results
-- Navigation bar linking to all pages (Home, Stores, Products, Sign Up)
+- Navigation bar linking to all pages (Home, Stores, Products, **Cart**, Sign Up)
+- **Cart badge** in navigation shows item count with red badge
 - Three feature cards highlighting website benefits
 - Call-to-action button to browse stores
 
@@ -117,6 +129,27 @@ The website is fully functional with multiple pages:
 - **URL-based filtering** - products.html?search=apple shows filtered results
 - **No results message** when search finds no matches
 - Responsive grid layout for all screen sizes
+
+### Cart Page (cart.html) - NEW!
+- **Full shopping cart management** with localStorage persistence
+- **Empty cart state** - Shows message and "Browse Products" button when cart is empty
+- **Cart items display** - Shows all added products with:
+  - Product image (100x100px)
+  - Product name and store name
+  - Unit price in green
+  - Quantity controls (+ and - buttons)
+  - Item subtotal
+  - Remove button (✕) to delete item
+- **Order summary** - Sticky sidebar showing:
+  - Subtotal (sum of all items)
+  - Shipping cost ($5.00)
+  - Total price (highlighted in green)
+  - Item count display
+- **Checkout button** - Placeholder for future payment integration
+- **Continue Shopping button** - Returns to products page
+- **Real-time updates** - Cart totals recalculate automatically
+- **Responsive design** - Stacks vertically on mobile devices
+- **Cart persists** - Items saved in localStorage across page refreshes
 
 ### Stores Page (stores.html)
 - **Product search bar** - Search across all stores by product name
@@ -165,18 +198,28 @@ The website is fully functional with multiple pages:
   - **getNearbyPopularProducts()** - Filter products by distance and sort by popularity
   - **getPopularityBadge()** - Get badge text based on sales count
   - **isTopSelling()** - Check if product has 2000+ sales
+- **Shopping cart management with localStorage**:
+  - **loadCartFromStorage()** - Loads cart from localStorage on page load
+  - **saveCartToStorage()** - Saves cart to localStorage after changes
+  - **updateCartCount()** - Updates cart badge count in navigation
+  - **addToCart()** - Adds products to cart with quantity support
+  - **removeFromCart()** - Removes items from cart
+  - **updateCartQuantity()** - Increases/decreases item quantity
+  - **clearCart()** - Empties entire cart
+  - **displayCartItems()** - Renders cart items on cart.html
+  - **getCartTotal()** - Calculates total price
+  - **handleCheckout()** - Placeholder for future checkout
 - Store data management with filtered product arrays
 - **Dynamic product display** with images, prices, popularity badges, distance info, and action buttons
 - **Popularity-based sorting** - Products sorted by sales count (highest first)
 - **Location filtering** - Shows products within 3 km by default
 - **Product search across all stores** - Case-insensitive matching
 - **Search results display** - Shows images, prices, store info, and action buttons
-- Shopping cart array to track added items
 - Tab switching for sign-up forms
 - Form submission handling with console logging
 - Visual notifications for user actions
 - Enter key handling for search input
-- DOMContentLoaded initialization
+- DOMContentLoaded initialization with cart loading
 - Product detail page rendering with query parameter parsing
 
 ## How to Use
