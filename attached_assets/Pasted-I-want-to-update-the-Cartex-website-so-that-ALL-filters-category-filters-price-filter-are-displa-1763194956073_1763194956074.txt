@@ -1,0 +1,55 @@
+I want to update the Cartex website so that ALL filters (category filters + price filter) are displayed on the LEFT SIDE of the Products page instead of above the product grid.
+
+Please update the website with the following requirements:
+
+1. **Products Page Layout (products.html):**
+   - Create a LEFT SIDEBAR for all filters.
+   - The sidebar must include:
+       - Category Filters (All, Tech Devices, Grocery, Clothing, Home Items, etc.)
+       - Price Filter (smaller size)
+   - The right side should contain the product grid.
+   - Make the sidebar fixed in width and clean.
+
+2. **Price Filter (smaller sized):**
+   - Reduce overall size of the price filter UI.
+   - Add:
+       - A compact price slider (min 0, max 200000)
+       - Small boxes/text showing selected Min and Max price
+       - Small quick-price buttons:
+           - Under Rs. 2,000
+           - Rs. 2,000 – 10,000
+           - Rs. 10,000 – 50,000
+           - Above Rs. 50,000
+   - Make everything neat and vertically aligned.
+
+3. **Category Filters:**
+   - Move category filter buttons to the sidebar as well.
+   - Make them small, simple buttons arranged vertically.
+   - Active category should be highlighted.
+
+4. **script.js updates:**
+   - Make sure product filtering still works with:
+       - Category filter
+       - Price filter
+       - Search bar
+   - All filters must COMBINE together (AND logic).
+   - When any filter changes, update the product grid on the right.
+
+5. **style.css updates:**
+   - Add styling for the left sidebar:
+       - Width around 250px
+       - Light background
+       - Clean spacing
+   - Smaller styling for:
+       - Price slider
+       - Price buttons
+       - Category buttons
+   - Make layout responsive:
+       - On mobile: sidebar should collapse above products.
+
+6. **Deliverables:**
+   - Updated products.html (new sidebar + layout)
+   - Updated script.js (combined filter logic)
+   - Updated style.css (sidebar + compact filter styling)
+
+Make everything simple, clean, minimal, and ready to paste into Replit.

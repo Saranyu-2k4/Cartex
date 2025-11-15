@@ -436,8 +436,8 @@ function handleSignup(event, userType) {
 function filterProducts(category) {
     currentCategoryFilter = category;
     
-    // Update active filter button
-    const filterButtons = document.querySelectorAll('.filter-btn');
+    // Update active filter button (updated class name)
+    const filterButtons = document.querySelectorAll('.category-filter-btn');
     filterButtons.forEach(btn => {
         if (btn.getAttribute('data-category') === category) {
             btn.classList.add('active');
@@ -495,8 +495,8 @@ function filterByPrice(minPrice, maxPrice) {
 
 // Function to apply quick price filter buttons
 function applyQuickPriceFilter(minPrice, maxPrice, event) {
-    // Update active button state
-    const priceButtons = document.querySelectorAll('.price-filter-btn');
+    // Update active button state (updated class name)
+    const priceButtons = document.querySelectorAll('.compact-price-btn');
     priceButtons.forEach(btn => {
         btn.classList.remove('active');
     });

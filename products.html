@@ -19,10 +19,12 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
+    <!-- Main Content with Sidebar Layout -->
     <div class="container">
-        <h1>Most Selling Products Near You</h1>
-        <p id="products-subtitle">Browse our complete catalog of products from all stores.</p>
+        <div class="page-header">
+            <h1>Most Selling Products Near You</h1>
+            <p id="products-subtitle">Browse our complete catalog of products from all stores.</p>
+        </div>
 
         <!-- Search Bar -->
         <div class="search-section">
@@ -30,55 +32,64 @@
             <button id="product-search-btn">🔍 Search</button>
         </div>
 
-        <!-- Price Filter Section -->
-        <div class="price-filter-section">
-            <h3 class="filter-title">Filter by Price</h3>
-            
-            <!-- Price Range Slider -->
-            <div class="price-slider-container">
-                <div class="price-inputs">
-                    <div class="price-input-group">
-                        <label>Min Price (Rs.)</label>
-                        <input type="number" id="min-price-input" min="0" max="200000" value="0" />
-                    </div>
-                    <div class="price-input-group">
-                        <label>Max Price (Rs.)</label>
-                        <input type="number" id="max-price-input" min="0" max="200000" value="200000" />
+        <!-- Products Page Layout: Sidebar + Content -->
+        <div class="products-layout">
+            <!-- Left Sidebar with Filters -->
+            <aside class="filters-sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Categories</h3>
+                    <div class="category-filters">
+                        <button class="category-filter-btn active" onclick="filterProducts('All')" data-category="All">All Products</button>
+                        <button class="category-filter-btn" onclick="filterProducts('Electronics')" data-category="Electronics">Electronics</button>
+                        <button class="category-filter-btn" onclick="filterProducts('Groceries')" data-category="Groceries">Groceries</button>
+                        <button class="category-filter-btn" onclick="filterProducts('Fashion')" data-category="Fashion">Fashion</button>
                     </div>
                 </div>
-                <div class="slider-wrapper">
-                    <input type="range" id="min-price-slider" min="0" max="200000" value="0" step="100" />
-                    <input type="range" id="max-price-slider" min="0" max="200000" value="200000" step="100" />
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Price Range</h3>
+                    
+                    <!-- Compact Price Inputs -->
+                    <div class="price-range-display">
+                        <div class="price-display-box">
+                            <span class="price-label">Min</span>
+                            <input type="number" id="min-price-input" min="0" max="200000" value="0" class="compact-price-input" />
+                        </div>
+                        <div class="price-display-box">
+                            <span class="price-label">Max</span>
+                            <input type="number" id="max-price-input" min="0" max="200000" value="200000" class="compact-price-input" />
+                        </div>
+                    </div>
+
+                    <!-- Compact Slider -->
+                    <div class="compact-slider-wrapper">
+                        <input type="range" id="min-price-slider" min="0" max="200000" value="0" step="100" class="compact-slider" />
+                        <input type="range" id="max-price-slider" min="0" max="200000" value="200000" step="100" class="compact-slider" />
+                    </div>
+
+                    <!-- Compact Quick Price Buttons -->
+                    <div class="compact-price-buttons">
+                        <button class="compact-price-btn" onclick="applyQuickPriceFilter(0, 2000, event)" data-range="0-2000">Under 2K</button>
+                        <button class="compact-price-btn" onclick="applyQuickPriceFilter(2000, 10000, event)" data-range="2000-10000">2K - 10K</button>
+                        <button class="compact-price-btn" onclick="applyQuickPriceFilter(10000, 50000, event)" data-range="10000-50000">10K - 50K</button>
+                        <button class="compact-price-btn" onclick="applyQuickPriceFilter(50000, 200000, event)" data-range="50000-200000">Above 50K</button>
+                        <button class="compact-price-btn active" onclick="applyQuickPriceFilter(0, 200000, event)" data-range="all">All Prices</button>
+                    </div>
                 </div>
-            </div>
+            </aside>
 
-            <!-- Quick Price Filter Buttons -->
-            <div class="quick-price-filters">
-                <button class="price-filter-btn" onclick="applyQuickPriceFilter(0, 2000, event)" data-range="0-2000">Under Rs. 2,000</button>
-                <button class="price-filter-btn" onclick="applyQuickPriceFilter(2000, 10000, event)" data-range="2000-10000">Rs. 2,000 – Rs. 10,000</button>
-                <button class="price-filter-btn" onclick="applyQuickPriceFilter(10000, 50000, event)" data-range="10000-50000">Rs. 10,000 – Rs. 50,000</button>
-                <button class="price-filter-btn" onclick="applyQuickPriceFilter(50000, 200000, event)" data-range="50000-200000">Above Rs. 50,000</button>
-                <button class="price-filter-btn active" onclick="applyQuickPriceFilter(0, 200000, event)" data-range="all">All Prices</button>
-            </div>
-        </div>
+            <!-- Right Content Area with Products -->
+            <main class="products-content">
+                <!-- Products Grid -->
+                <div id="products-grid" class="products-grid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
 
-        <!-- Category Filter Bar -->
-        <div class="filter-bar">
-            <span class="filter-label">Filter by Category:</span>
-            <button class="filter-btn active" onclick="filterProducts('All')" data-category="All">All</button>
-            <button class="filter-btn" onclick="filterProducts('Electronics')" data-category="Electronics">Electronics</button>
-            <button class="filter-btn" onclick="filterProducts('Groceries')" data-category="Groceries">Groceries</button>
-            <button class="filter-btn" onclick="filterProducts('Fashion')" data-category="Fashion">Fashion</button>
-        </div>
-
-        <!-- Products Grid -->
-        <div id="products-grid" class="products-grid">
-            <!-- Products will be dynamically loaded here -->
-        </div>
-
-        <!-- No Results Message -->
-        <div id="no-results" class="no-results" style="display: none;">
-            <p>No products found. Try searching for something else!</p>
+                <!-- No Results Message -->
+                <div id="no-results" class="no-results" style="display: none;">
+                    <p>No products found. Try adjusting your filters or search terms!</p>
+                </div>
+            </main>
         </div>
     </div>
 
