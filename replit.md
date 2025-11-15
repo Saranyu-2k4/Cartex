@@ -43,6 +43,11 @@ The website is fully functional with multiple pages:
 ### November 15, 2025
 - **Added dedicated Products page** (products.html)
 - Added "Products" link to navigation on all pages
+- **Made navigation bar compact and professional** across all pages
+  - Reduced navbar padding from 1rem to 0.6rem
+  - Reduced brand font size from 1.5rem to 1.2rem
+  - Reduced nav link font size to 0.9rem with compact padding
+  - Mobile-responsive navbar that stays horizontal
 - Updated home page search to redirect to Products page
 - Implemented search filtering on Products page via query parameters
 - Products page displays all 9 products from all stores
