@@ -66,7 +66,7 @@ const storesCatalog = [
         rating: 4,
         ratingStars: "⭐⭐⭐⭐",
         description: "Trendy clothing for all occasions",
-        category: "Clothing Stores",
+        category: "Fashion Stores",
         distance: 2.5,
         products: productsCatalog.filter(p => p.storeId === "storeC")
     },
