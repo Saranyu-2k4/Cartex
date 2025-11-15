@@ -29,7 +29,15 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 - **Search & Filtering:**
     - **Product Search:** Global search functionality on the Home and Products pages.
     - **Category Filtering:** On the Products page, allowing filtering by "All," "Electronics," "Groceries," and "Fashion."
-    - **Price Filtering:** On the Products page, with a range slider, input boxes, and quick filter buttons (e.g., "Under Rs. 2,000").
+    - **Price Filtering:** On the Products page, with a **dual-handle range slider** (Rs. 0-200,000):
+        - **Two independent slider handles** (MIN and MAX) with constraint logic preventing overlap
+        - **Visual track gradient** dynamically updates to show active price range
+        - **Number inputs** for precise manual entry, synced bidirectionally with sliders
+        - **Quick filter buttons** (Under 2K, 2K-10K, 10K-50K, Above 50K, All Prices)
+        - **Constraint enforcement:** Min value never exceeds Max - 100, Max value never goes below Min + 100
+        - **Z-index management:** Brings min slider to front when thumbs are close for better accessibility
+        - **Touch-friendly:** 20px thumbs with grab cursor, works on desktop (Chrome, Edge, Firefox) and mobile devices
+        - **Real-time filtering:** Product display updates instantly as slider values change
     - **Popularity & Proximity Filtering:** Products on the `products.html` page are sorted by sales popularity and filtered by distance (defaulting to 3km).
 - **Shopping Cart System:**
     - Fully functional cart on `cart.html` with add/remove, quantity adjustments, and real-time total calculation (subtotal, shipping, total).
