@@ -13,16 +13,20 @@ Cartex is a multi-page e-commerce website designed to provide a comprehensive on
 Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3, and JavaScript.
 
 **UI/UX Decisions:**
-- Clean, modern design with a blue color scheme and centered content.
+- **Shiny Black & White Theme:** Clean, modern design with glossy black gradients, white backgrounds, and high contrast.
 - **Products and Stores pages feature left sidebar layout** with filters on the left and content grid on the right.
 - **250px sticky sidebar** on both Products and Stores pages containing all filters (category, price/distance, and rating).
 - **Consistent filter design:** Both pages share the same sidebar styling, button design, and dual-handle slider components.
+- **Black gradient buttons:** All buttons use shiny black gradients (linear-gradient from #000000 to #3a3a3a) with white text and smooth hover effects.
+- **Search icon positioning:** Magnifying glass icon appears on the LEFT side of search button text across all pages.
+- **Dual-handle sliders:** Use black gradient tracks with light grey inactive portions for price and distance filtering.
 - Responsive design implemented with CSS Grid and Flexbox for optimal viewing across devices.
 - **Sidebar stacks above content on mobile devices** (<768px) for seamless mobile experience.
-- Professional navigation bar with active states and dynamic cart item count badge.
-- Product cards display images, names, store info, prices, popularity badges, and distance.
-- Store cards display name, rating, description, category, distance, and product count.
-- Modern gradient sliders for price and distance filtering with distinct highlights for active ranges.
+- **Navigation bar:** Black background with white text, active page shown with white button style.
+- **Cards:** White backgrounds with subtle grey borders (#dcdcdc), black text, and smooth box-shadow effects.
+- Product cards display images, names, store info, prices, popularity badges (red/pink gradients), and distance.
+- Store cards display name, rating (yellow stars), description, category, distance, and product count.
+- **Color exceptions:** Only yellow star ratings and red/pink popularity badges retain their original colors for visual emphasis.
 
 **Technical Implementations & Feature Specifications:**
 - **Multi-page Structure:** Includes Home, Stores, Products, Product Detail, Cart, and Sign-Up pages.
@@ -51,7 +55,7 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
     - **Store Search:** Dedicated search bar that filters stores by name, category, or description
     - **Combined Filtering (AND logic):** All filters work together (category + rating + distance range + search)
     - **Store Cards:** Display store name, rating, description, category, distance, and product count
-    - **Real-time Filtering:** All filters update instantly with active button styling (green for active)
+    - **Real-time Filtering:** All filters update instantly with active button styling (black gradient for active)
     - **View Products Button:** Links to each store's product catalog
     - **Responsive Layout:** Sidebar stacks above stores on mobile devices (<768px)
     - **No Results Message:** Shows helpful message when no stores match the filters
