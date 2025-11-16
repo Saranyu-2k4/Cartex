@@ -154,6 +154,7 @@ function getAllStoresFromStorage() {
  * Save a new store to localStorage
  * @param {Object} store - Store object
  * @returns {Object} The saved store with generated ID
+ * @throws {Error} If localStorage quota is exceeded
  */
 function saveStoreToStorage(store) {
     const stores = getAllStoresFromStorage();
@@ -165,8 +166,17 @@ function saveStoreToStorage(store) {
         createdAt: new Date().toISOString()
     };
     stores.push(newStore);
-    localStorage.setItem('stores', JSON.stringify(stores));
-    return newStore;
+    
+    try {
+        localStorage.setItem('stores', JSON.stringify(stores));
+        return newStore;
+    } catch (e) {
+        // Handle quota exceeded error
+        if (e.name === 'QuotaExceededError' || e.code === 22) {
+            throw new Error('Storage quota exceeded. Please use smaller images or clear some data.');
+        }
+        throw e;
+    }
 }
 
 /**
@@ -194,6 +204,7 @@ function getAllProductsFromStorage() {
  * Save a new product to localStorage
  * @param {Object} product - Product object
  * @returns {Object} The saved product with generated ID
+ * @throws {Error} If localStorage quota is exceeded
  */
 function saveProductToStorage(product) {
     const products = getAllProductsFromStorage();
@@ -205,12 +216,21 @@ function saveProductToStorage(product) {
         createdAt: new Date().toISOString()
     };
     products.push(newProduct);
-    localStorage.setItem('products', JSON.stringify(products));
     
-    // Update store's product count
-    updateStoreProductCount(product.storeId);
-    
-    return newProduct;
+    try {
+        localStorage.setItem('products', JSON.stringify(products));
+        
+        // Update store's product count
+        updateStoreProductCount(product.storeId);
+        
+        return newProduct;
+    } catch (e) {
+        // Handle quota exceeded error
+        if (e.name === 'QuotaExceededError' || e.code === 22) {
+            throw new Error('Storage quota exceeded. Please use smaller images or clear some data.');
+        }
+        throw e;
+    }
 }
 
 /**
@@ -324,6 +344,235 @@ function updateCartCount() {
             element.style.display = totalItems > 0 ? 'inline' : 'none';
         }
     });
+}
+
+// ===== IMAGE UPLOAD HELPERS =====
+
+/**
+ * Convert image file to Base64 string
+ * @param {File} file - Image file
+ * @param {Function} callback - Callback function receives Base64 string
+ */
+function imageToBase64(file, callback) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        callback(e.target.result);
+    };
+    reader.readAsDataURL(file);
+}
+
+/**
+ * Setup drag-and-drop functionality for an image upload zone
+ * @param {HTMLElement} dropZone - Drop zone element
+ * @param {HTMLElement} preview - Image preview element
+ * @param {Function} onImageLoaded - Callback function receives Base64 string
+ */
+function setupDropZone(dropZone, preview, onImageLoaded) {
+    let imageBase64 = null;
+    const MAX_FILE_SIZE = 800 * 1024; // 800 KB limit to prevent localStorage quota issues
+    
+    // Prevent default drag behaviors
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, preventDefaults, false);
+        document.body.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    
+    // Highlight drop zone when item is dragged over
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, highlight, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, unhighlight, false);
+    });
+    
+    function highlight(e) {
+        dropZone.classList.add('drag-over');
+    }
+    
+    function unhighlight(e) {
+        dropZone.classList.remove('drag-over');
+    }
+    
+    // Handle dropped files
+    dropZone.addEventListener('drop', handleDrop, false);
+    
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handleFiles(files);
+    }
+    
+    // Handle file input click
+    dropZone.addEventListener('click', () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (e) => handleFiles(e.target.files);
+        input.click();
+    });
+    
+    function handleFiles(files) {
+        if (files.length > 0) {
+            const file = files[0];
+            
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file.');
+                return;
+            }
+            
+            // Validate file size (CRITICAL: prevent localStorage quota exceeded errors)
+            if (file.size > MAX_FILE_SIZE) {
+                const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+                const maxMB = (MAX_FILE_SIZE / 1024 / 1024).toFixed(2);
+                alert(`Image is too large (${sizeMB} MB). Please upload an image smaller than ${maxMB} MB to prevent storage issues.`);
+                return;
+            }
+            
+            // Convert to Base64
+            imageToBase64(file, (base64) => {
+                imageBase64 = base64;
+                preview.src = base64;
+                preview.style.display = 'block';
+                dropZone.querySelector('.drop-text').style.display = 'none';
+                if (onImageLoaded) {
+                    onImageLoaded(base64);
+                }
+            });
+        }
+    }
+}
+
+// ===== REVIEW & RATING SYSTEM =====
+
+/**
+ * Add a review to a store
+ * @param {string} storeId - Store ID
+ * @param {number} stars - Rating (1-5 stars)
+ * @param {string} reviewText - Review text (optional)
+ * @returns {Object|null} Updated store or null if failed
+ */
+function addReview(storeId, stars, reviewText = '') {
+    const user = getCurrentUser();
+    if (!user || user.role !== 'Customer') {
+        alert('Only customers can add reviews.');
+        return null;
+    }
+    
+    // Get stores from both localStorage and catalog
+    const customStores = getAllStoresFromStorage();
+    const allStores = [...storesCatalog, ...customStores];
+    const storeIndex = allStores.findIndex(s => s.id === storeId);
+    
+    if (storeIndex === -1) {
+        alert('Store not found.');
+        return null;
+    }
+    
+    const store = allStores[storeIndex];
+    
+    // Initialize reviews array if it doesn't exist
+    if (!store.reviews) {
+        store.reviews = [];
+    }
+    
+    // Check if user already reviewed this store
+    const existingReviewIndex = store.reviews.findIndex(r => r.userId === user.id);
+    
+    const newReview = {
+        userId: user.id,
+        userName: user.name,
+        stars: stars,
+        text: reviewText,
+        date: new Date().toISOString()
+    };
+    
+    if (existingReviewIndex !== -1) {
+        // Update existing review
+        store.reviews[existingReviewIndex] = newReview;
+    } else {
+        // Add new review
+        store.reviews.push(newReview);
+    }
+    
+    // Recalculate average rating
+    const totalStars = store.reviews.reduce((sum, review) => sum + review.stars, 0);
+    store.rating = totalStars / store.reviews.length;
+    store.ratingCount = store.reviews.length;
+    
+    // Save updated store
+    if (store.id.startsWith('store_')) {
+        // Custom store - update in localStorage
+        const customStoreIndex = customStores.findIndex(s => s.id === storeId);
+        if (customStoreIndex !== -1) {
+            customStores[customStoreIndex] = store;
+            localStorage.setItem('stores', JSON.stringify(customStores));
+        }
+    } else {
+        // Catalog store - save review data separately
+        const catalogReviews = JSON.parse(localStorage.getItem('catalogStoreReviews') || '{}');
+        catalogReviews[storeId] = {
+            rating: store.rating,
+            ratingCount: store.ratingCount,
+            reviews: store.reviews
+        };
+        localStorage.setItem('catalogStoreReviews', JSON.stringify(catalogReviews));
+    }
+    
+    return store;
+}
+
+/**
+ * Get reviews for a store
+ * @param {string} storeId - Store ID
+ * @returns {Array} Array of reviews
+ */
+function getStoreReviews(storeId) {
+    const customStores = getAllStoresFromStorage();
+    const store = customStores.find(s => s.id === storeId);
+    
+    if (store && store.reviews) {
+        return store.reviews;
+    }
+    
+    // Check catalog store reviews
+    const catalogReviews = JSON.parse(localStorage.getItem('catalogStoreReviews') || '{}');
+    return catalogReviews[storeId]?.reviews || [];
+}
+
+/**
+ * Get store with reviews merged
+ * @param {string} storeId - Store ID
+ * @returns {Object|null} Store object with reviews
+ */
+function getStoreWithReviews(storeId) {
+    const customStores = getAllStoresFromStorage();
+    let store = customStores.find(s => s.id === storeId);
+    
+    if (!store) {
+        store = storesCatalog.find(s => s.id === storeId);
+        if (store) {
+            // Merge catalog store with review data
+            const catalogReviews = JSON.parse(localStorage.getItem('catalogStoreReviews') || '{}');
+            const reviewData = catalogReviews[storeId];
+            if (reviewData) {
+                store = {
+                    ...store,
+                    rating: reviewData.rating,
+                    ratingCount: reviewData.ratingCount,
+                    reviews: reviewData.reviews
+                };
+            }
+        }
+    }
+    
+    return store;
 }
 
 // ===== NAVIGATION & UI HELPERS =====

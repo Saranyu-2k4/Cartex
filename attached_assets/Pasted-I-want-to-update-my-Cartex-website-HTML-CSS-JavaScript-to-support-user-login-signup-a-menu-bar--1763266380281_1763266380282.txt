@@ -1,0 +1,253 @@
+I want to update my Cartex website (HTML, CSS, JavaScript) to support user login/signup, a menu bar, a Store Owner dashboard, and drag-and-drop image upload when adding a store or product. IMPORTANT: Store Owners cannot add ratings. Ratings must be given only by customers through a review system.
+
+Use plain HTML, CSS, and JavaScript with localStorage only (no backend). Use a shiny black & white theme across the whole site.
+
+------------------------------------------
+FILES TO CREATE / UPDATE
+------------------------------------------
+- index.html
+- stores.html
+- products.html
+- login.html
+- signup.html
+- profile.html
+- owner-dashboard.html
+- add-store.html
+- add-product.html
+- cart.html
+- style.css
+- script.js
+
+------------------------------------------
+AUTHENTICATION (login + signup)
+------------------------------------------
+
+SIGNUP PAGE (signup.html):
+- Fields: Full Name, Email, Password, Role (Customer or Store Owner)
+- Save new user into localStorage as:
+  users = [{ id, name, email, pass, role }]
+- After signup:
+  - Customer → redirect to index.html
+  - Store Owner → redirect to owner-dashboard.html
+
+LOGIN PAGE (login.html):
+- Email + Password login
+- On success save currentUser in localStorage
+- Redirect:
+  - customer → index.html
+  - store owner → owner-dashboard.html
+
+------------------------------------------
+MENU BAR (global, all pages)
+------------------------------------------
+Add a glossy black navbar:
+
+LEFT:
+- Cartex logo/title
+
+CENTER:
+- Home, Stores, Products
+
+RIGHT:
+- Search bar with shiny black search button and white/black magnifying glass icon
+- Cart (updates count)
+- If logged in:
+    - Profile
+    - Settings
+    - Contact
+    - Logout
+- If role == Store Owner:
+    - “Owner Dashboard” link
+- If not logged in:
+    - Login, Signup
+
+Nav bar collapses into hamburger menu on small screens.
+
+------------------------------------------
+STORE OWNER FEATURES
+------------------------------------------
+
+OWNER DASHBOARD (owner-dashboard.html):
+- Only accessible if currentUser.role == "Store Owner"
+- Sections:
+  - My Stores (list stores owned by this user)
+  - Button: Add New Store → add-store.html
+  - For each store:
+      - Manage Products → add-product.html?storeId=xxx
+      - View Store Products
+- Display simple stats stored in localStorage:
+  total stores, total products
+
+------------------------------------------
+ADD STORE (add-store.html)
+------------------------------------------
+
+IMPORTANT CHANGES:
+- REMOVE rating input from the form completely.
+- Rating must NOT be added by the store owner.
+- Rating must come from customers only through a review system.
+
+ADD STORE FORM FIELDS:
+- Store Name
+- Category (Grocery, Clothes, Electronics, Bakery, etc.)
+- Distance (number, km)
+- Description
+- Drag-and-drop image upload:
+    - User drags an image into a dropzone
+    - Preview image shown instantly
+    - Convert to Base64 string and save inside the store object
+- On save:
+    - Create object:
+      {
+        id,
+        ownerId,
+        name,
+        category,
+        distance,
+        description,
+        imageBase64,
+        rating: 0,
+        ratingCount: 0,
+        reviews: []
+      }
+    - Save to localStorage
+    - Redirect to owner-dashboard.html
+
+------------------------------------------
+ADD PRODUCT (add-product.html)
+------------------------------------------
+- Store Owner can choose store (dropdown populated from owner’s stores)
+- Fields:
+  - Product name
+  - Price
+  - Category
+  - Description
+  - Drag-and-drop product image
+- Save product as:
+  products = [{ id, storeId, ownerId, name, price, imageBase64, category, description }]
+- Redirect to owner-dashboard.html
+
+------------------------------------------
+CUSTOMER RATINGS & REVIEWS
+------------------------------------------
+
+In stores.html and products.html customers must be able to:
+- View store rating (average)
+- Add rating 1–5 stars (only if logged in as customer)
+- Add review text (optional)
+- After rating:
+    store.ratingCount += 1
+    store.rating = (oldTotal + newRating) / newCount
+    store.reviews.push({ userId, stars, text, date })
+- Save back to localStorage
+
+UI Requirements:
+- Star rating display (filled and outline stars)
+- Review list under each store
+- “Write a Review” button (only for logged in customers)
+- All ratings update dynamically.
+
+------------------------------------------
+STORES PAGE (stores.html)
+------------------------------------------
+Left sidebar filter (same style as screenshot):
+- Distance range slider
+- Store Category filter
+- Rating filter (4 stars & up, 3 stars & up…)
+- Sort options:
+  - Nearest
+  - Highest Rated
+  - Most Popular (ratingCount)
+- Store cards show:
+  - Image
+  - Store name
+  - Category
+  - Distance
+  - Rating (stars)
+  - “View Products” button
+
+Text "High Rated Stores Near You" must be CENTERED on the page.
+
+------------------------------------------
+DRAG-AND-DROP IMAGE UPLOAD (GLOBAL)
+------------------------------------------
+Create a reusable JS component:
+- A drop zone area (dashed border, black/white theme)
+- On dragover → highlight
+- On drop → read file using FileReader → convert to Base64
+- Show preview
+- Store Base64 image string in form data
+
+Use the same code for add-store.html and add-product.html.
+
+------------------------------------------
+LOCALSTORAGE STRUCTURE
+------------------------------------------
+Save persistent data:
+
+users = [ { id, name, email, pass, role } ]
+currentUser = { id, name, email, role } or null
+stores = [
+  { id, ownerId, name, category, distance, description, imageBase64, rating, ratingCount, reviews: [] }
+]
+products = [
+  { id, storeId, ownerId, name, price, imageBase64, category, description }
+]
+cart = [ { productId, quantity } ]
+
+------------------------------------------
+STYLE (style.css)
+------------------------------------------
+Theme: glossy black & white
+
+- shiny black buttons (gradient, glossy effect)
+- white text on black
+- curved edges radius: 12px+
+- drop shadow for cards (white or soft gray)
+- hover: deep white glow
+- star icons: black outline, filled black
+- drop zones: dashed white border on shiny black background
+
+------------------------------------------
+script.js (GLOBAL)
+------------------------------------------
+Implement helper functions:
+- loadUsers(), saveUsers()
+- registerUser(), loginUser(), logoutUser()
+- loadStores(), saveStores()
+- loadProducts(), saveProducts()
+- addStore(), addProduct()
+- addRating(storeId, stars, text)
+- updateNavBarState()
+- imageToBase64(file, callback)
+
+Implement page initializers:
+- initSignupPage()
+- initLoginPage()
+- initOwnerDashboard()
+- initAddStorePage()
+- initAddProductPage()
+- initStoresPage()
+- initProductsPage()
+
+Keep code beginner-friendly with clear comments.
+
+------------------------------------------
+DELIVERABLE:
+Output the complete updated code for:
+- index.html
+- stores.html
+- products.html
+- login.html
+- signup.html
+- profile.html
+- owner-dashboard.html
+- add-store.html
+- add-product.html
+- cart.html
+- style.css
+- script.js
+
+Make everything work instantly in Replit with no server.
+Use only localStorage for data.
+

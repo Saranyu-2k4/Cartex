@@ -64,44 +64,36 @@
                     ></textarea>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="storeRating">Rating (0-5) *</label>
-                        <input 
-                            type="number" 
-                            id="storeRating" 
-                            name="rating" 
-                            required
-                            min="0" 
-                            max="5" 
-                            step="0.5"
-                            value="4"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="storeDistance">Distance (km) *</label>
-                        <input 
-                            type="number" 
-                            id="storeDistance" 
-                            name="distance" 
-                            required
-                            min="0" 
-                            step="0.1"
-                            value="1.0"
-                            placeholder="Distance from center"
-                        >
-                    </div>
+                <div class="form-group">
+                    <label for="storeDistance">Distance (km) *</label>
+                    <input 
+                        type="number" 
+                        id="storeDistance" 
+                        name="distance" 
+                        required
+                        min="0" 
+                        step="0.1"
+                        value="1.0"
+                        placeholder="Distance from center"
+                    >
+                    <small class="form-help">Distance from your business center in kilometers</small>
                 </div>
 
                 <div class="form-group">
-                    <label for="storeImage">Store Image URL</label>
-                    <input 
-                        type="url" 
-                        id="storeImage" 
-                        name="image"
-                        placeholder="https://example.com/store-image.jpg (optional)"
-                    >
+                    <label>Store Image *</label>
+                    <div id="imageDropZone" class="drop-zone">
+                        <div class="drop-text">
+                            <svg class="drop-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Drag and drop your store image here</p>
+                            <p class="drop-hint">or click to browse</p>
+                        </div>
+                        <img id="imagePreview" class="image-preview" alt="Store preview" style="display:none;">
+                    </div>
+                    <small class="form-help">Recommended size: 800x600px or larger</small>
                 </div>
 
                 <div id="successMessage" class="success-message" style="display:none;"></div>
@@ -117,6 +109,9 @@
 
     <script src="script.js"></script>
     <script>
+        // Global variable to store uploaded image
+        let uploadedImageBase64 = null;
+
         document.addEventListener('DOMContentLoaded', function() {
             // CRITICAL: Require store owner access - prevents unauthorized access
             if (!requireStoreOwner()) {
@@ -124,6 +119,14 @@
             }
 
             updateNavigation();
+
+            // Setup drag-and-drop image upload
+            const dropZone = document.getElementById('imageDropZone');
+            const preview = document.getElementById('imagePreview');
+            
+            setupDropZone(dropZone, preview, (base64) => {
+                uploadedImageBase64 = base64;
+            });
 
             // Handle form submission
             document.getElementById('addStoreForm').addEventListener('submit', function(e) {
@@ -153,9 +156,7 @@
             const storeName = document.getElementById('storeName').value.trim();
             const category = document.getElementById('storeCategory').value;
             const description = document.getElementById('storeDescription').value.trim();
-            const rating = parseFloat(document.getElementById('storeRating').value);
             const distance = parseFloat(document.getElementById('storeDistance').value);
-            const image = document.getElementById('storeImage').value.trim();
 
             // Validation
             if (!storeName || !category || !description) {
@@ -164,8 +165,8 @@
                 return;
             }
 
-            if (rating < 0 || rating > 5) {
-                errorMsg.textContent = 'Rating must be between 0 and 5';
+            if (!uploadedImageBase64) {
+                errorMsg.textContent = 'Please upload a store image';
                 errorMsg.style.display = 'block';
                 return;
             }
@@ -177,32 +178,44 @@
             }
 
             // Create store object
+            // IMPORTANT: Rating starts at 0 and can only be updated by customers through reviews
             const storeData = {
                 name: storeName,
                 shortName: storeName,
                 category: category,
                 description: description,
-                rating: rating,
-                ratingStars: '⭐'.repeat(Math.floor(rating)),
+                rating: 0,
+                ratingCount: 0,
+                ratingStars: '',
+                reviews: [],
                 distance: distance,
-                image: image || null,
+                imageBase64: uploadedImageBase64,
                 ownerId: user.id
             };
 
-            // Save store
-            const newStore = saveStoreToStorage(storeData);
+            // Save store with error handling
+            try {
+                const newStore = saveStoreToStorage(storeData);
 
-            // Show success message
-            successMsg.textContent = `Store "${storeName}" added successfully!`;
-            successMsg.style.display = 'block';
+                // Show success message
+                successMsg.textContent = `Store "${storeName}" added successfully!`;
+                successMsg.style.display = 'block';
 
-            // Reset form
-            document.getElementById('addStoreForm').reset();
+                // Reset form
+                document.getElementById('addStoreForm').reset();
+                uploadedImageBase64 = null;
+                document.getElementById('imagePreview').style.display = 'none';
+                document.querySelector('.drop-text').style.display = 'block';
 
-            // Redirect to dashboard after a delay
-            setTimeout(() => {
-                window.location.href = 'owner-dashboard.html';
-            }, 2000);
+                // Redirect to dashboard after a delay
+                setTimeout(() => {
+                    window.location.href = 'owner-dashboard.html';
+                }, 2000);
+            } catch (error) {
+                // Handle storage errors (quota exceeded, etc.)
+                errorMsg.textContent = error.message || 'Failed to save store. Please try with a smaller image.';
+                errorMsg.style.display = 'block';
+            }
         }
     </script>
 </body>
