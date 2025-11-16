@@ -45,10 +45,11 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 - **Stores Page:**
     - **Left Filter Sidebar (250px):** Sticky sidebar matching Products page design with three filter sections
         - **Category Filter:** All Stores, Electronics Stores, Grocery Stores, Clothing Stores, Home & Kitchen, Fashion Stores
-        - **Distance Filter:** Dual-handle range slider (0-20 km) with:
+        - **Distance Filter:** Dual-handle range slider (0-50 km) with:
+            - **Geolocation-Based:** Distances calculated dynamically using customer's location and Haversine formula
             - **MIN/MAX input boxes** for precise manual entry, synced bidirectionally with sliders
             - **Visual track gradient** dynamically updates to show active distance range
-            - **Quick filter buttons** (Within 1 km, Within 5 km, Within 10 km, Above 10 km, All Distances)
+            - **Quick filter buttons** (Within 5 km, Within 10 km, Within 20 km, Above 20 km, All Distances)
             - **Constraint enforcement:** Min value never exceeds Max - 0.5 km
             - **Touch-friendly:** Works on desktop and mobile devices
         - **Rating Filter:** 4★ & Above, 3★ & Above, 2★ & Above, All Ratings
@@ -101,8 +102,10 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
         - Real-time updates from localStorage
     - **Add Store Page (`add-store.html`):** Store creation form for owners
         - **Security:** Role verification and owner-only access control
-        - Create new stores with name, category, description, and distance
-        - Automatic ID generation and rating initialization
+        - Create new stores with name, category, description, latitude, and longitude
+        - **Geolocation Input:** Store owners enter coordinates; distances calculated dynamically for each customer
+        - **Drag-and-Drop Image Upload:** 800KB file size limit with Base64 conversion and localStorage quota protection
+        - Automatic ID generation and rating initialization (starts at 0, updated by customer reviews only)
         - Success/error messaging with form reset
     - **Add Product Page (`add-product.html`):** Product creation form for owners
         - **Security:** Role verification + store ownership validation
@@ -123,6 +126,17 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
         - Store ownership validation preventing cross-tenant product creation
         - Automatic redirects for unauthorized access attempts
     - **Data Persistence:** Users, stores, and products stored in localStorage with automatic catalog sync
+- **Geolocation & Distance Calculation:**
+    - **Browser Geolocation API:** Fetches customer's current location using navigator.geolocation
+    - **Haversine Formula:** Calculates accurate distances between customer and stores in kilometers
+    - **30-Minute Location Caching:** Customer location cached in localStorage to reduce API calls
+    - **Graceful Fallback:** If geolocation denied/unavailable, defaults to NYC coordinates (40.7128, -74.0060)
+    - **Dynamic Distance:** Store distances NOT stored in database; calculated real-time based on customer location
+    - **Legacy Store Support:** Old stores without lat/lon default to 5.0 km distance
+    - **Functions:**
+        - `getCustomerLocation(callback)` - Fetches/caches customer location
+        - `getDistance(lat1, lon1, lat2, lon2)` - Haversine formula implementation
+        - `calculateStoreDistances(customerLocation)` - Maps all stores with calculated distances
 
 **System Design Choices:**
 - **Client-Side Only:** No backend or database; all data and logic reside in the browser.
