@@ -29,7 +29,7 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 - **Color exceptions:** Only yellow star ratings and red/pink popularity badges retain their original colors for visual emphasis.
 
 **Technical Implementations & Feature Specifications:**
-- **Multi-page Structure:** Includes Home, Stores, Products, Product Detail, Cart, and Sign-Up pages.
+- **Multi-page Structure:** Includes Home, Stores, Products, Product Detail, Cart, Sign-Up, Login, Profile, Owner Dashboard, Add Store, and Add Product pages.
 - **Centralized Data Catalogs:** 
     - **productsCatalog:** Single array containing all product data with categories, sales (popularity), and distance
     - **storesCatalog:** Single source of truth for all store data (id, name, rating, description, category, distance, products)
@@ -79,13 +79,58 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
     - Cart persistence across sessions using `localStorage`.
     - Dynamic cart item count badge in the navigation bar.
 - **Product Detail Pages:** Dynamically generated via URL query parameters (e.g., `product.html?slug=apple`), displaying detailed information, popularity, and sales count.
-- **Sign-Up Forms:** Dual forms for customers and store owners with tab switching and client-side validation (no backend persistence).
+- **User Authentication System:**
+    - **Login Page (`login.html`):** Email/password authentication with demo accounts pre-seeded
+        - Demo Customer: customer@cartex.com / customer123
+        - Demo Store Owner: owner@cartex.com / owner123
+        - Client-side validation and error handling
+        - Auto-redirect after successful login
+    - **Sign-Up Page (`signup.html`):** Enhanced with role selector (Customer vs Store Owner)
+        - Tab-based interface for role selection
+        - Auto-login after registration with role-based redirect
+        - Customers → Home page, Store Owners → Owner Dashboard
+    - **Profile Page (`profile.html`):** User account management
+        - View and edit profile information (name, email, phone, address)
+        - Logout functionality
+        - Accessible to all authenticated users
+    - **Owner Dashboard (`owner-dashboard.html`):** Store owner control panel
+        - **Access Control:** Restricted to Store Owner role only via `requireStoreOwner()`
+        - **Quick Stats:** Total stores and products owned
+        - **Store Management:** View all owned stores with product counts
+        - **Quick Actions:** Add Store and Add Product buttons
+        - Real-time updates from localStorage
+    - **Add Store Page (`add-store.html`):** Store creation form for owners
+        - **Security:** Role verification and owner-only access control
+        - Create new stores with name, category, description, and distance
+        - Automatic ID generation and rating initialization
+        - Success/error messaging with form reset
+    - **Add Product Page (`add-product.html`):** Product creation form for owners
+        - **Security:** Role verification + store ownership validation
+        - **Ownership Enforcement:** Only shows owner's stores in dropdown, validates storeId before submission
+        - Add products to owned stores with name, category, price, stock, image, description, and sales data
+        - Automatic ID generation and catalog updates
+        - Prevents privilege escalation and unauthorized product creation
+    - **Dynamic Navigation Bar:** Context-aware authentication links on all pages
+        - **Not Logged In:** Shows "Login" and "Sign Up" buttons
+        - **Logged In (Customer):** Shows "Profile", "Cart", and "Logout"
+        - **Logged In (Store Owner):** Shows "Owner Dashboard", "Profile", and "Logout"
+        - Real-time cart count badge updates
+        - Consistent across all pages (index, stores, products, cart, profile, dashboard)
+    - **Session Management:** Tracks current user in localStorage with role-based access
+    - **Security Features:**
+        - Page-level access control via `requireStoreOwner()` for owner-only pages
+        - Role verification in form submission handlers
+        - Store ownership validation preventing cross-tenant product creation
+        - Automatic redirects for unauthorized access attempts
+    - **Data Persistence:** Users, stores, and products stored in localStorage with automatic catalog sync
 
 **System Design Choices:**
 - **Client-Side Only:** No backend or database; all data and logic reside in the browser.
 - **Static Website:** Hosted via a simple HTTP server (e.g., Python's `http.server`).
-- **Data Persistence:** `localStorage` is used for the shopping cart.
+- **Data Persistence:** `localStorage` is used for shopping cart, user accounts, stores, and products.
+- **Role-Based Access Control:** Customer and Store Owner roles with page-level and feature-level restrictions.
 - **Responsive Design:** Core to the UI/UX, ensuring adaptability across various screen sizes.
+- **Security Model:** Client-side authentication with role verification, ownership validation, and access control checks to prevent unauthorized actions.
 
 ## External Dependencies
 None. The project is built entirely with Vanilla HTML, CSS, and JavaScript, demonstrating a zero-dependency approach to web development.
