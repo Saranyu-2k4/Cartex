@@ -1,0 +1,167 @@
+Update my Cartex project so that Store Owners select their store location by dropping a pin on a map instead of manually typing coordinates.
+
+---------------------------------------------------------
+STORE LOCATION SELECTION (CRITICAL UPDATE)
+---------------------------------------------------------
+
+Remove latitude/longitude number input fields completely.
+
+Instead, in add-store.html, add a fully interactive map:
+
+Technology:
+- Use Leaflet.js
+- Use OpenStreetMap tiles (free)
+- Default map center: customer’s detected location OR a fallback city center
+- User can drag the map
+- A marker pin appears at the clicked location
+- The marker is movable by dragging
+
+On clicking the map:
+    - Move (or create) a pin at the clicked coordinates
+    - Save the pinned coordinates into temporary variables:
+      selectedLat
+      selectedLon
+
+When saving the store, include:
+{
+  latitude: selectedLat,
+  longitude: selectedLon,
+  ...
+}
+
+No manual coordinate fields anywhere.
+
+---------------------------------------------------------
+MAP DESIGN REQUIREMENTS
+---------------------------------------------------------
+
+Map styling:
+- Shiny black & white theme around the container
+- White border
+- Rounded corners
+- Add a title: “Select Store Location”
+
+Map container:
+- Height: 350–450px
+- Width: 100%
+
+Map pin:
+- Use a black-and-white custom marker icon
+
+---------------------------------------------------------
+GLOBAL DISTANCE CALCULATION (NO CHANGE)
+---------------------------------------------------------
+
+Customer distance is calculated via:
+navigator.geolocation.getCurrentPosition()
+
+Then apply the Haversine formula to compute:
+store.distance = distance between (customerLat, customerLon) and (store.latitude, store.longitude)
+
+---------------------------------------------------------
+ADD-STORE PAGE (FINAL SPEC)
+---------------------------------------------------------
+
+Fields on add-store.html:
+- Store Name
+- Category
+- Description
+- Drag-and-drop image uploader (Base64)
+- Map with draggable pin for store location
+- Submit button
+
+Store Owner CANNOT set rating.
+
+Store object stored as:
+{
+  id,
+  ownerId,
+  name,
+  category,
+  description,
+  latitude,
+  longitude,
+  imageBase64,
+  rating: 0,
+  ratingCount: 0,
+  reviews: []
+}
+
+---------------------------------------------------------
+STORES PAGE (stores.html)
+---------------------------------------------------------
+
+Distance must automatically use the pinned coordinates.
+
+Left-side filters:
+- Distance slider (0–50+ km) using real calculated distances
+- Category filter
+- Rating filter
+
+Store cards show:
+- Image
+- Name
+- Category
+- Distance (auto-calculated)
+- Rating
+- View Products button
+
+Title “High Rated Stores Near You” must be centered and styled shiny black.
+
+---------------------------------------------------------
+PRODUCTS PAGE
+---------------------------------------------------------
+
+When showing store details:
+- Show distance calculated from pinned location
+
+---------------------------------------------------------
+SCRIPT.JS UPDATES
+---------------------------------------------------------
+
+Add function:
+initMapPicker()
+- Load Leaflet map
+- Add click event to place and move pin
+- Save lat/lon to variables
+
+Add helper:
+saveStoreWithPinLocation()
+
+“Calculate distance” and Haversine logic stays the same.
+
+---------------------------------------------------------
+REQUIRED FILE CHANGES
+---------------------------------------------------------
+
+Please update or generate the full code for:
+
+1. add-store.html  
+   (map picker UI + drag-and-drop image upload)
+
+2. script.js  
+   (Leaflet map setup, pin logic, distance calculations)
+
+3. stores.html  
+   (must read store.latitude and store.longitude and calculate distance)
+
+4. style.css  
+   (shiny black & white theme for map container and UI)
+
+Ensure the code:
+- Works with localStorage only  
+- Uses Leaflet + OpenStreetMap  
+- Is beginner friendly  
+- Requires NO backend  
+
+---------------------------------------------------------
+DELIVERABLE
+---------------------------------------------------------
+
+Generate the updated full code for:
+- add-store.html (with clickable/droppable map)
+- script.js (map logic + Haversine)
+- stores.html (auto distance)
+- style.css adjustments
+
+Everything must match the shiny black & white theme already used across Cartex.

@@ -459,6 +459,119 @@ function calculateStoreDistances(customerLocation) {
     });
 }
 
+// ===== LEAFLET MAP PICKER FOR STORE LOCATION =====
+
+/**
+ * Initialize the interactive map for store location selection
+ * Used on add-store.html page
+ */
+function initMapPicker() {
+    // Check if we're on the add-store page
+    const mapContainer = document.getElementById('mapPicker');
+    if (!mapContainer) {
+        return;
+    }
+
+    // Check if Leaflet library loaded successfully
+    if (typeof L === 'undefined') {
+        window.mapInitialized = false;
+        mapContainer.innerHTML = '<div style="padding: 2rem; text-align: center; background: #fff3cd; color: #856404; border-radius: 8px;">' +
+            '<p style="margin: 0; font-weight: 600;">⚠️ Map Failed to Load</p>' +
+            '<p style="margin: 0.5rem 0 0; font-size: 0.875rem;">Please check your internet connection and refresh the page to add your store.</p>' +
+            '</div>';
+        console.error('Leaflet library (L) is not loaded. Cannot initialize map.');
+        return;
+    }
+
+    // Default center: Try to get user's location, otherwise use NYC
+    let defaultLat = 40.7128;
+    let defaultLon = -74.0060;
+
+    // Try to get customer's location for map center
+    getCustomerLocation((location, error) => {
+        if (!error && location) {
+            defaultLat = location.lat;
+            defaultLon = location.lon;
+        }
+
+        try {
+            // Initialize the map
+            window.storeMap = L.map('mapPicker').setView([defaultLat, defaultLon], 13);
+
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19
+            }).addTo(window.storeMap);
+
+            // Handle map clicks to place/move marker
+            window.storeMap.on('click', function(e) {
+                placeMarker(e.latlng);
+            });
+
+            // Mark map as successfully initialized
+            window.mapInitialized = true;
+        } catch (err) {
+            window.mapInitialized = false;
+            mapContainer.innerHTML = '<div style="padding: 2rem; text-align: center; background: #f8d7da; color: #721c24; border-radius: 8px;">' +
+                '<p style="margin: 0; font-weight: 600;">❌ Map Initialization Failed</p>' +
+                '<p style="margin: 0.5rem 0 0; font-size: 0.875rem;">Please refresh the page to add your store.</p>' +
+                '</div>';
+            console.error('Error initializing Leaflet map:', err);
+        }
+    });
+}
+
+/**
+ * Place or move marker on the map
+ * @param {Object} latlng - Leaflet LatLng object with lat and lng properties
+ */
+function placeMarker(latlng) {
+    // Remove existing marker if any
+    if (window.storeMarker) {
+        window.storeMap.removeLayer(window.storeMarker);
+    }
+
+    // Create new marker at clicked location
+    window.storeMarker = L.marker(latlng, {
+        draggable: true,
+        autoPan: true
+    }).addTo(window.storeMap);
+
+    // Save coordinates
+    window.selectedLat = latlng.lat;
+    window.selectedLon = latlng.lng;
+
+    // Update display
+    updateCoordinatesDisplay(latlng.lat, latlng.lng);
+
+    // Handle marker drag
+    window.storeMarker.on('dragend', function(e) {
+        const newLatLng = e.target.getLatLng();
+        window.selectedLat = newLatLng.lat;
+        window.selectedLon = newLatLng.lng;
+        updateCoordinatesDisplay(newLatLng.lat, newLatLng.lng);
+    });
+
+    // Add popup to marker
+    window.storeMarker.bindPopup(`<b>Store Location</b><br>Drag to adjust`).openPopup();
+}
+
+/**
+ * Update the coordinates display
+ * @param {number} lat - Latitude
+ * @param {number} lon - Longitude
+ */
+function updateCoordinatesDisplay(lat, lon) {
+    const coordsDisplay = document.getElementById('coordsDisplay');
+    const coordsContainer = document.getElementById('selectedCoordinates');
+    
+    if (coordsDisplay && coordsContainer) {
+        coordsDisplay.textContent = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+        coordsContainer.style.display = 'block';
+    }
+}
+
 // ===== IMAGE UPLOAD HELPERS =====
 
 /**
