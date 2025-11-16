@@ -1,0 +1,74 @@
+Update my Cartex website so that the Stores page does NOT use any
+location tracking, GPS, or distance calculations.
+
+Make the following changes:
+
+1. REMOVE ALL LOCATION FEATURES
+   - Remove any code in stores.html and script.js that:
+        • Uses navigator.geolocation
+        • Calculates distance between customer and store
+        • Uses the Haversine formula
+        • Displays “distance”
+        • Sorts or filters stores by distance
+   - Stores should NOT depend on customer location at all.
+
+2. STORES PAGE (stores.html)
+   - Simply show all stores saved in localStorage.
+   - Store card elements should include:
+        • store image (Base64)
+        • store name
+        • category
+        • rating (average)
+        • rating count
+        • “View Products” button
+   - No distance field at all.
+
+3. FILTERS ON THE LEFT SIDE
+   Filters should work ONLY on store data that exists:
+   - Category filter (Grocery, Tech, Fashion, Bakery, etc.)
+   - Rating filter (4★ & up, 3★ & up, etc.)
+   - Sorting options (based on rating or alphabetical)
+   - REMOVE distance filter completely.
+
+4. SCRIPT.JS UPDATES
+   - Delete ALL functions related to:
+        getCustomerLocation()
+        calculateStoreDistances()
+        getDistance()
+   - Delete any code that tried to insert “distance” into store objects.
+   - Create a function:
+        loadStoresPage()
+        - Reads stores from localStorage
+        - Applies category/rating filters
+        - Renders store cards
+
+5. STORE DATA STRUCTURE
+   Keep store objects as:
+   {
+     id,
+     ownerId,
+     name,
+     category,
+     description,
+     latitude,
+     longitude,
+     imageBase64,
+     rating,
+     ratingCount,
+     reviews: []
+   }
+
+   (Even though latitude/longitude stay in storage, DO NOT use them.)
+
+6. DESIGN (SHINY BLACK & WHITE THEME)
+   - Store filters on the LEFT side
+   - Stores list/grid on the RIGHT
+   - Center the heading:
+     “High Rated Stores Near You”
+     and keep it styled shiny black & white.
+
+7. DELIVERABLES
+   - Update stores.html
+   - Update style.css (if filter/sidebar needs adjustment)
+   - Update script.js to remove all location/distance logic
+   - Make the page show stores purely from localStorage with no GPS.

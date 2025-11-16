@@ -58,41 +58,6 @@
                     </div>
                 </div>
 
-                <!-- Distance Filter Section (Replaces Price Range) -->
-                <div class="sidebar-section">
-                    <h3 class="sidebar-title">Distance</h3>
-                    
-                    <!-- Compact Distance Inputs -->
-                    <div class="price-range-display">
-                        <div class="price-display-box">
-                            <span class="price-label">Min</span>
-                            <input type="number" id="min-distance-input" min="0" max="50" value="0" class="compact-price-input" />
-                        </div>
-                        <div class="price-display-box">
-                            <span class="price-label">Max</span>
-                            <input type="number" id="max-distance-input" min="0" max="50" value="50" class="compact-price-input" />
-                        </div>
-                    </div>
-
-                    <!-- Dual-Handle Slider -->
-                    <div class="dual-slider-wrapper">
-                        <div class="slider-track" id="distance-slider-track"></div>
-                        <input type="range" id="min-distance-slider" min="0" max="50" value="0" step="0.5" 
-                               class="dual-slider dual-slider-min" aria-label="Minimum distance" tabindex="0" />
-                        <input type="range" id="max-distance-slider" min="0" max="50" value="50" step="0.5" 
-                               class="dual-slider dual-slider-max" aria-label="Maximum distance" tabindex="0" />
-                    </div>
-
-                    <!-- Compact Quick Distance Buttons -->
-                    <div class="compact-price-buttons">
-                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(0, 5, event)" data-range="0-5">Within 5 km</button>
-                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(0, 10, event)" data-range="0-10">Within 10 km</button>
-                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(0, 20, event)" data-range="0-20">Within 20 km</button>
-                        <button class="compact-price-btn" onclick="applyQuickDistanceFilter(20, 50, event)" data-range="20-50">Above 20 km</button>
-                        <button class="compact-price-btn active" onclick="applyQuickDistanceFilter(0, 50, event)" data-range="all">All Distances</button>
-                    </div>
-                </div>
-
                 <!-- Rating Filter Section -->
                 <div class="sidebar-section">
                     <h3 class="sidebar-title">Ratings</h3>
@@ -136,48 +101,15 @@
 
     <script src="script.js"></script>
     <script>
-        // Global variable to store calculated stores
-        let storesWithDistance = [];
-
-        // Update navigation on page load and fetch geolocation
+        // Update navigation and load stores on page load
         document.addEventListener('DOMContentLoaded', function() {
             updateNavigation();
-            initializeStoresPage();
+            loadStoresPage();
         });
 
-        // Initialize stores page with geolocation
-        function initializeStoresPage() {
-            // Show loading message
-            const storesGrid = document.getElementById('storesGrid');
-            storesGrid.innerHTML = '<div class="loading-message"><p>Getting your location...</p></div>';
-
-            // Get customer location
-            getCustomerLocation((location, error) => {
-                if (error) {
-                    // If geolocation fails, use default location or show error
-                    console.error('Geolocation error:', error);
-                    // Use default location (e.g., New York City)
-                    const defaultLocation = { lat: 40.7128, lon: -74.0060 };
-                    storesWithDistance = calculateStoreDistances(defaultLocation);
-                    loadStoresPage();
-                    storesGrid.innerHTML = '<div class="info-message"><p>⚠️ ' + error + ' Using default location.</p></div>';
-                    setTimeout(() => {
-                        document.querySelector('.info-message')?.remove();
-                    }, 5000);
-                } else {
-                    // Calculate distances based on customer location
-                    storesWithDistance = calculateStoreDistances(location);
-                    loadStoresPage();
-                }
-            });
-        }
-
-        // Load stores page with calculated distances
+        // Load and display all stores from localStorage
         function loadStoresPage() {
-            // Initialize distance sliders
-            initDistanceSliders();
-            // Load and display stores
-            displayStores(storesWithDistance);
+            displayStores();
         }
     </script>
 </body>
