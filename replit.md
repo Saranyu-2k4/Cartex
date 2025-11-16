@@ -15,52 +15,47 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 **UI/UX Decisions:**
 - **Shiny Black & White Theme:** Clean, modern design with glossy black gradients, white backgrounds, and high contrast.
 - **Products and Stores pages feature left sidebar layout** with filters on the left and content grid on the right.
-- **250px sticky sidebar** on both Products and Stores pages containing all filters (category, price/distance, and rating).
+- **250px sticky sidebar** on both Products and Stores pages containing filters (Products: category, price, rating; Stores: category, rating only).
 - **Consistent filter design:** Both pages share the same sidebar styling, button design, and dual-handle slider components.
 - **Black gradient buttons:** All buttons use shiny black gradients (linear-gradient from #000000 to #3a3a3a) with white text and smooth hover effects.
 - **Search icon positioning:** Magnifying glass icon appears on the LEFT side of search button text across all pages.
-- **Dual-handle sliders:** Use black gradient tracks with light grey inactive portions for price and distance filtering.
+- **Dual-handle sliders:** Use black gradient tracks with light grey inactive portions for price filtering on Products page.
 - Responsive design implemented with CSS Grid and Flexbox for optimal viewing across devices.
 - **Sidebar stacks above content on mobile devices** (<768px) for seamless mobile experience.
 - **Navigation bar:** Black background with white text, active page shown with white button style.
 - **Cards:** White backgrounds with subtle grey borders (#dcdcdc), black text, and smooth box-shadow effects.
 - Product cards display images, names, store info, prices, popularity badges (red/pink gradients), and distance.
-- Store cards display name, rating (yellow stars), description, category, distance, and product count.
+- Store cards display name, rating (yellow stars), description, category, and product count (NO distance).
 - **Color exceptions:** Only yellow star ratings and red/pink popularity badges retain their original colors for visual emphasis.
 
 **Technical Implementations & Feature Specifications:**
 - **Multi-page Structure:** Includes Home, Stores, Products, Product Detail, Cart, Sign-Up, Login, Profile, Owner Dashboard, Add Store, and Add Product pages.
 - **Centralized Data Catalogs:** 
-    - **productsCatalog:** Single array containing all product data with categories, sales (popularity), and distance
-    - **storesCatalog:** Single source of truth for all store data (id, name, rating, description, category, distance, products)
+    - **productsCatalog:** Single array containing all product data with categories and sales (popularity)
+    - **storesCatalog:** Single source of truth for all store data (id, name, rating, description, category, latitude, longitude, products)
     - Automatic product count calculation to keep store metadata in sync
+    - **Note:** latitude/longitude stored for future features but NOT used for customer browsing
 - **Home Page:**
     - **Top Selling Stores Near You:** Displays top 5 stores sorted by total popularity (sum of all products' popularity)
     - **Top Selling Products:** Shows top 9 products sorted by individual popularity
-    - **Store Cards:** Display store icon, name, rating, distance, category, and "View Products" button
+    - **Store Cards:** Display store icon, name, rating, category, and "View Products" button
     - **Product Cards:** Display product image, name, store, price, sold count, and action buttons (View/Add to Cart)
     - **Responsive Grid Layout:** Automatically adjusts from multi-column to single-column on mobile devices
     - **Hover Effects:** Cards elevate on hover for better user interaction feedback
 - **Dynamic Product Display:** Products are dynamically rendered with images, prices, popularity badges (e.g., "🔥 Best Seller"), and distance information (e.g., "📍 1.2 km away").
 - **Stores Page:**
-    - **Left Filter Sidebar (250px):** Sticky sidebar matching Products page design with three filter sections
+    - **Left Filter Sidebar (250px):** Sticky sidebar with two filter sections (NO DISTANCE TRACKING)
         - **Category Filter:** All Stores, Electronics Stores, Grocery Stores, Clothing Stores, Home & Kitchen, Fashion Stores
-        - **Distance Filter:** Dual-handle range slider (0-50 km) with:
-            - **Geolocation-Based:** Distances calculated dynamically using customer's location and Haversine formula
-            - **MIN/MAX input boxes** for precise manual entry, synced bidirectionally with sliders
-            - **Visual track gradient** dynamically updates to show active distance range
-            - **Quick filter buttons** (Within 5 km, Within 10 km, Within 20 km, Above 20 km, All Distances)
-            - **Constraint enforcement:** Min value never exceeds Max - 0.5 km
-            - **Touch-friendly:** Works on desktop and mobile devices
         - **Rating Filter:** 4★ & Above, 3★ & Above, 2★ & Above, All Ratings
     - **Store Search:** Dedicated search bar that filters stores by name, category, or description
-    - **Combined Filtering (AND logic):** All filters work together (category + rating + distance range + search)
-    - **Store Cards:** Display store name, rating, description, category, distance, and product count
+    - **Combined Filtering (AND logic):** All filters work together (category + rating + search)
+    - **Store Cards:** Display store name, rating, description, category, and product count (NO DISTANCE DISPLAY)
     - **Real-time Filtering:** All filters update instantly with active button styling (black gradient for active)
     - **View Products Button:** Links to each store's product catalog
     - **Responsive Layout:** Sidebar stacks above stores on mobile devices (<768px)
     - **No Results Message:** Shows helpful message when no stores match the filters
     - **Design Consistency:** Uses same .filters-sidebar and .products-layout classes as Products page
+    - **NO GEOLOCATION:** The Stores page does NOT track customer location or calculate distances
 - **Search & Filtering:**
     - **Product Search:** Global search functionality on the Home and Products pages
     - **Store Search:** Dedicated store search on the Stores page
@@ -74,7 +69,7 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
         - **Z-index management:** Brings min slider to front when thumbs are close for better accessibility
         - **Touch-friendly:** 20px thumbs with grab cursor, works on desktop (Chrome, Edge, Firefox) and mobile devices
         - **Real-time filtering:** Product display updates instantly as slider values change
-    - **Popularity & Proximity Filtering:** Products on the `products.html` page are sorted by sales popularity and filtered by distance (defaulting to 3km).
+    - **Popularity Filtering:** Products on the `products.html` page are sorted by sales popularity.
 - **Shopping Cart System:**
     - Fully functional cart on `cart.html` with add/remove, quantity adjustments, and real-time total calculation (subtotal, shipping, total).
     - Cart persistence across sessions using `localStorage`.
@@ -132,17 +127,14 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
         - Store ownership validation preventing cross-tenant product creation
         - Automatic redirects for unauthorized access attempts
     - **Data Persistence:** Users, stores, and products stored in localStorage with automatic catalog sync
-- **Geolocation & Distance Calculation:**
-    - **Browser Geolocation API:** Fetches customer's current location using navigator.geolocation
-    - **Haversine Formula:** Calculates accurate distances between customer and stores in kilometers
-    - **30-Minute Location Caching:** Customer location cached in localStorage to reduce API calls
-    - **Graceful Fallback:** If geolocation denied/unavailable, defaults to NYC coordinates (40.7128, -74.0060)
-    - **Dynamic Distance:** Store distances NOT stored in database; calculated real-time based on customer location
-    - **Legacy Store Support:** Old stores without lat/lon default to 5.0 km distance
-    - **Functions:**
-        - `getCustomerLocation(callback)` - Fetches/caches customer location
-        - `getDistance(lat1, lon1, lat2, lon2)` - Haversine formula implementation
-        - `calculateStoreDistances(customerLocation)` - Maps all stores with calculated distances
+- **Geolocation (Map Picker Only):**
+    - **Browser Geolocation API:** Used ONLY on add-store.html to center the map picker
+    - **getCustomerLocation(callback):** Single function that requests location for map centering (no caching)
+    - **Graceful Fallback:** If geolocation denied/unavailable, map defaults to NYC coordinates (40.7128, -74.0060)
+    - **NO Distance Calculations:** The Stores page does NOT calculate or display distances
+    - **NO Customer Location Tracking:** Browsing stores does NOT require or use customer location
+    - **Store Location Storage:** Latitude/longitude stored in store objects but NOT used for customer-facing features
+    - **Separation of Concerns:** Store owners select locations; customers browse without location tracking
 
 **System Design Choices:**
 - **Client-Side Only:** No backend or database; all data and logic reside in the browser.
