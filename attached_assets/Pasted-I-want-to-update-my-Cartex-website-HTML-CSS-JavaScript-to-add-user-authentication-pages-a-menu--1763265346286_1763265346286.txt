@@ -1,0 +1,149 @@
+I want to update my Cartex website (HTML, CSS, JavaScript) to add user authentication pages, a menu bar, and a Store Owner workflow that allows store owners to add stores and products. Use only plain HTML, CSS and JavaScript (no frameworks). Store data in localStorage so the features work immediately in Replit without a backend.
+
+Please add or update the following files and behavior:
+
+FILES TO CREATE / UPDATE
+- index.html         (Home — keep top selling stores/products)
+- stores.html        (Stores list + left sidebar filters)
+- products.html      (Products listing / filtered results)
+- login.html         (Login form)
+- signup.html        (Sign Up form - Customer / Store Owner)
+- profile.html       (User profile page)
+- owner-dashboard.html (Store Owner dashboard overview)
+- add-store.html     (Form for Store Owners to add a new store)
+- add-product.html   (Form for Store Owners to add a product to one of their stores)
+- cart.html          (Cart page)
+- style.css          (Shiny black & white theme + responsive styles)
+- script.js          (All site JavaScript: auth, routing helpers, store/product data, cart, filters)
+
+FEATURES & REQUIREMENTS
+
+1) SIGNUP (signup.html)
+- Signup form fields:
+  - Full name
+  - Email
+  - Password
+  - Role selector: "Customer" or "Store Owner" (radio or dropdown)
+- Validation: required fields, basic email format, password min length
+- On signup:
+  - Save user object to localStorage (e.g., users = [{id, name, email, passwordHashOrPlain, role}])
+  - Auto-login user and redirect to appropriate page:
+    - Customer -> index.html / profile.html
+    - Store Owner -> owner-dashboard.html
+- Keep code commented and beginner-friendly.
+
+2) LOGIN (login.html)
+- Simple login form: Email + Password
+- Validate against users in localStorage
+- On success:
+  - Save `currentUser` in localStorage/sessionStorage and update nav bar state (show cart, profile, logout)
+  - Redirect to index.html (or owner-dashboard for store owners)
+
+3) MENU BAR (on all pages)
+- Add a consistent top nav with small height (shiny black & white theme):
+  - Left: Logo or site name (Cartex)
+  - Middle or left: Links — Home, Stores, Products
+  - Right: Links/buttons — Search icon, Cart (Cart (n)), Menu dropdown or icons for:
+      - Profile (links to profile.html)
+      - Settings (placeholder page/modal)
+      - Contact (placeholder page/modal)
+      - If logged in as Store Owner show: "Owner Dashboard"
+      - Login/Signup (shows if not logged in)
+      - Logout (shows when logged in)
+- Cart count updates dynamically from localStorage cart.
+- Menu must be responsive; collapse into hamburger on small screens.
+
+4) PROFILE PAGE (profile.html)
+- Show user details (name, email, role).
+- If Store Owner, show a link/button to Owner Dashboard.
+- Allow editing basic info (store updates not required here).
+- Provide a Logout button that clears currentUser and redirects to index.html.
+
+5) OWNER DASHBOARD (owner-dashboard.html)
+- Only accessible to users with role "Store Owner". If non-owner visits, redirect to index.html.
+- Dashboard sections:
+  - My Stores (list stores that owner added)
+  - Buttons: "Add New Store" (links to add-store.html)
+  - For each store: "View Products" and "Add Product" (links to add-product.html?storeId=...)
+  - Quick stats: number of stores, total products, total items sold (placeholder)
+- All owner actions should save data in localStorage.
+
+6) ADD STORE (add-store.html)
+- Form fields:
+  - Store name
+  - Category (dropdown: Electronics, Grocery, Clothing, Home & Kitchen, Fashion, etc.)
+  - Rating (0 - 5)
+  - Distance (placeholder number in km)
+  - Image URL
+  - Description
+- On submit:
+  - Validate fields
+  - Save a new store object with an ownerId = currentUser.id to localStorage e.g., stores = [{id, ownerId, name, category, rating, distance, image, description}]
+  - Redirect back to owner-dashboard.html and show the new store in My Stores.
+
+7) ADD PRODUCT (add-product.html)
+- The owner must first select which store to add the product to (dropdown of owner’s stores).
+- Form fields:
+  - Product name
+  - Price (number)
+  - Category (Tech, Grocery, Fashion, etc.)
+  - Image URL
+  - Description
+  - Initial stock or quantity (optional)
+  - Sold count (optional placeholder)
+- On submit:
+  - Validate fields
+  - Save product with fields and storeId linking to the selected store; persist to localStorage e.g., products = [{id, storeId, name, price, image, category, description, sold, stock}]
+  - Redirect to owner-dashboard (or store product list)
+
+8) ACCESS CONTROL
+- Add simple client-side access checks:
+  - If `currentUser` not set, attempts to access owner pages redirect to login page.
+  - If `currentUser.role !== 'Store Owner'`, redirect from owner pages to index.html.
+- All redirects and checks done in script.js comments explain the logic.
+
+9) DATA & LOCAL STORAGE
+- Maintain these arrays/keys in localStorage:
+  - users
+  - currentUser (or session)
+  - stores
+  - products
+  - cart
+- Provide helper functions in script.js:
+  - getUsers(), saveUser(), getCurrentUser(), setCurrentUser(), logout()
+  - getStores(), saveStore(), getProducts(), saveProduct()
+  - addToCart(productId), removeFromCart(productId), getCartItems()
+- Initialize mock data if not present: a few stores and products so pages show content immediately.
+
+10) UX + UI
+- Keep shiny black & white theme across all new pages.
+- Buttons for important actions (Sign Up, Login, Add Store, Add Product) should use `.shiny-black-button`.
+- Provide clear success/error messages on actions (e.g., "Store added successfully").
+- Keep forms simple and accessible with labels and placeholders.
+
+11) NAVIGATION & LINKS
+- Ensure all new pages link correctly from the nav and from other flows:
+  - After signup/login -> redirect appropriately
+  - Owner Dashboard links -> add-store/add-product
+  - Store cards -> view store products on stores.html or products.html filtered by store
+
+12) COMMENTS & BEGINNER FRIENDLY CODE
+- Add clear comments in HTML/JS describing each block so a beginner can follow.
+- Keep code modular: separate functions for storage, rendering, validation.
+
+13) DELIVERABLES (please output the full updated files)
+- index.html
+- stores.html
+- products.html
+- login.html
+- signup.html
+- profile.html
+- owner-dashboard.html
+- add-store.html
+- add-product.html
+- cart.html
+- style.css
+- script.js
+
+Make sure everything works in Replit out-of-the-box (no server). Use localStorage for persistence. Keep code clean, commented, and beginner-friendly.
+

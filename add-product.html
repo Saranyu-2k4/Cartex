@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Cartex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Cartex</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="stores.html" class="nav-link">Stores</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="cart.html" class="nav-link">Cart <span id="nav-cart-count" class="cart-count-badge">0</span></a>
+            <a href="owner-dashboard.html" class="nav-link nav-owner-dashboard-link">Owner Dashboard</a>
+            <a href="profile.html" class="nav-link nav-profile-link">Profile</a>
+            <a href="#" class="nav-link nav-logout-link" onclick="logout(); return false;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-container">
+            <h1>Add New Product</h1>
+            <p class="form-subtitle">Add a product to one of your stores</p>
+
+            <form id="addProductForm" class="form-card">
+                <div class="form-group">
+                    <label for="selectStore">Select Store *</label>
+                    <select id="selectStore" name="storeId" required>
+                        <option value="">Choose a store...</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input 
+                        type="text" 
+                        id="productName" 
+                        name="productName" 
+                        required
+                        placeholder="e.g., Wireless Bluetooth Headphones"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category *</label>
+                    <select id="productCategory" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Groceries">Groceries</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Home & Kitchen">Home & Kitchen</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Books">Books</option>
+                        <option value="Beauty">Beauty</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Description *</label>
+                    <textarea 
+                        id="productDescription" 
+                        name="description" 
+                        required
+                        rows="4"
+                        placeholder="Describe your product features and benefits"
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Price ($) *</label>
+                        <input 
+                            type="number" 
+                            id="productPrice" 
+                            name="price" 
+                            required
+                            min="0" 
+                            step="0.01"
+                            placeholder="0.00"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productStock">Stock Quantity</label>
+                        <input 
+                            type="number" 
+                            id="productStock" 
+                            name="stock"
+                            min="0" 
+                            value="100"
+                            placeholder="Available quantity"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="productImage">Product Image URL *</label>
+                    <input 
+                        type="url" 
+                        id="productImage" 
+                        name="image"
+                        required
+                        placeholder="https://example.com/product-image.jpg"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="productSold">Already Sold Count (Optional)</label>
+                    <input 
+                        type="number" 
+                        id="productSold" 
+                        name="sold"
+                        min="0" 
+                        value="0"
+                        placeholder="Number of units sold"
+                    >
+                </div>
+
+                <div id="successMessage" class="success-message" style="display:none;"></div>
+                <div id="errorMessage" class="error-message" style="display:none;"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                    <a href="owner-dashboard.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // CRITICAL: Require store owner access - prevents unauthorized access
+            if (!requireStoreOwner()) {
+                return; // Stop execution if not authorized
+            }
+
+            updateNavigation();
+            loadOwnerStores();
+
+            // Handle form submission
+            document.getElementById('addProductForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleAddProduct();
+            });
+        });
+
+        function loadOwnerStores() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const myStores = getStoresByOwner(user.id);
+            const selectStore = document.getElementById('selectStore');
+
+            // Populate store dropdown
+            if (myStores.length === 0) {
+                selectStore.innerHTML = '<option value="">No stores available - please add a store first</option>';
+                selectStore.disabled = true;
+            } else {
+                selectStore.innerHTML = '<option value="">Choose a store...</option>' +
+                    myStores.map(store => `<option value="${store.id}">${store.name}</option>`).join('');
+                
+                // Pre-select store if passed in URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const storeId = urlParams.get('storeId');
+                if (storeId) {
+                    selectStore.value = storeId;
+                }
+            }
+        }
+
+        function handleAddProduct() {
+            const user = getCurrentUser();
+            
+            // Double-check: Verify user is a store owner before processing
+            if (!user || user.role !== 'Store Owner') {
+                alert('Access denied. Only store owners can add products.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Hide previous messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            // Get form values
+            const storeId = document.getElementById('selectStore').value;
+            const productName = document.getElementById('productName').value.trim();
+            const category = document.getElementById('productCategory').value;
+            const description = document.getElementById('productDescription').value.trim();
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const stock = parseInt(document.getElementById('productStock').value) || 0;
+            const image = document.getElementById('productImage').value.trim();
+            const sold = parseInt(document.getElementById('productSold').value) || 0;
+
+            // Validation
+            if (!storeId || !productName || !category || !description || !image) {
+                errorMsg.textContent = 'Please fill in all required fields';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // CRITICAL: Verify store ownership - prevent adding products to other owners' stores
+            const myStores = getStoresByOwner(user.id);
+            const ownsStore = myStores.some(store => store.id === storeId);
+            
+            if (!ownsStore) {
+                errorMsg.textContent = 'Access denied. You can only add products to your own stores.';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (price <= 0) {
+                errorMsg.textContent = 'Price must be greater than zero';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Get store to fetch distance
+            const allStores = [...storesCatalog, ...getAllStoresFromStorage()];
+            const store = allStores.find(s => s.id === storeId);
+            const distance = store ? store.distance : 1.0;
+
+            // Create product object
+            const productData = {
+                name: productName,
+                storeId: storeId,
+                price: price,
+                image: image,
+                category: category,
+                description: description,
+                stock: stock,
+                sold: sold,
+                distance: distance
+            };
+
+            // Save product
+            const newProduct = saveProductToStorage(productData);
+
+            // Show success message
+            successMsg.textContent = `Product "${productName}" added successfully!`;
+            successMsg.style.display = 'block';
+
+            // Reset form
+            document.getElementById('addProductForm').reset();
+
+            // Redirect to dashboard after a delay
+            setTimeout(() => {
+                window.location.href = 'owner-dashboard.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

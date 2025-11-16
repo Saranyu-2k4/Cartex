@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Cartex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Cartex</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="stores.html" class="nav-link">Stores</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="cart.html" class="nav-link">Cart <span id="nav-cart-count" class="cart-count-badge">0</span></a>
+            <a href="owner-dashboard.html" class="nav-link nav-owner-dashboard-link" style="display:none;">Owner Dashboard</a>
+            <a href="profile.html" class="nav-link active nav-profile-link">Profile</a>
+            <a href="#" class="nav-link nav-logout-link" onclick="logout(); return false;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="profile-container">
+            <h1>My Profile</h1>
+            
+            <div class="profile-card">
+                <div id="viewMode">
+                    <div class="profile-info">
+                        <p><strong>Name:</strong> <span id="displayName"></span></p>
+                        <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+                        <p><strong>Role:</strong> <span id="displayRole"></span></p>
+                        <p><strong>Member Since:</strong> <span id="displayCreatedAt"></span></p>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button onclick="enableEditMode()" class="btn btn-secondary">Edit Profile</button>
+                        <a href="owner-dashboard.html" id="ownerDashboardBtn" class="btn btn-primary" style="display:none;">Go to Owner Dashboard</a>
+                        <button onclick="logout()" class="btn btn-danger">Logout</button>
+                    </div>
+                </div>
+
+                <div id="editMode" style="display:none;">
+                    <form id="editProfileForm">
+                        <div class="form-group">
+                            <label for="editName">Full Name</label>
+                            <input type="text" id="editName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEmail">Email</label>
+                            <input type="email" id="editEmail" required>
+                        </div>
+                        
+                        <div id="successMessage" class="success-message" style="display:none;"></div>
+                        <div id="errorMessage" class="error-message" style="display:none;"></div>
+                        
+                        <div class="profile-actions">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <button type="button" onclick="cancelEdit()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        let currentUserData = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Require login
+            if (!requireLogin()) return;
+
+            updateNavigation();
+            loadProfileData();
+
+            // Handle profile edit form
+            document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfileChanges();
+            });
+        });
+
+        function loadProfileData() {
+            currentUserData = getCurrentUser();
+            
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Display profile information
+            document.getElementById('displayName').textContent = currentUserData.name;
+            document.getElementById('displayEmail').textContent = currentUserData.email;
+            document.getElementById('displayRole').textContent = currentUserData.role;
+            
+            // Format created date
+            if (currentUserData.createdAt) {
+                const date = new Date(currentUserData.createdAt);
+                document.getElementById('displayCreatedAt').textContent = date.toLocaleDateString();
+            } else {
+                document.getElementById('displayCreatedAt').textContent = 'N/A';
+            }
+
+            // Show owner dashboard button if store owner
+            if (currentUserData.role === 'Store Owner') {
+                document.getElementById('ownerDashboardBtn').style.display = 'inline-block';
+            }
+        }
+
+        function enableEditMode() {
+            document.getElementById('viewMode').style.display = 'none';
+            document.getElementById('editMode').style.display = 'block';
+            
+            // Populate edit form
+            document.getElementById('editName').value = currentUserData.name;
+            document.getElementById('editEmail').value = currentUserData.email;
+        }
+
+        function cancelEdit() {
+            document.getElementById('editMode').style.display = 'none';
+            document.getElementById('viewMode').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function saveProfileChanges() {
+            const name = document.getElementById('editName').value.trim();
+            const email = document.getElementById('editEmail').value.trim();
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Hide previous messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            // Validation
+            if (!name || !email) {
+                errorMsg.textContent = 'Please fill in all fields';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Check if email is already taken by another user
+            const users = getUsers();
+            const emailTaken = users.some(u => u.id !== currentUserData.id && u.email.toLowerCase() === email.toLowerCase());
+            
+            if (emailTaken) {
+                errorMsg.textContent = 'This email is already in use by another account';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Update user
+            const updated = updateUser(currentUserData.id, {
+                name: name,
+                email: email
+            });
+
+            if (updated) {
+                currentUserData = updated;
+                successMsg.textContent = 'Profile updated successfully!';
+                successMsg.style.display = 'block';
+                
+                // Reload profile data and switch back to view mode
+                setTimeout(() => {
+                    loadProfileData();
+                    cancelEdit();
+                }, 1500);
+            } else {
+                errorMsg.textContent = 'Failed to update profile. Please try again.';
+                errorMsg.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

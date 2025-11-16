@@ -1,3 +1,416 @@
+// ========================================
+// AUTHENTICATION & LOCAL STORAGE SYSTEM
+// ========================================
+// NOTE: This system uses localStorage for demonstration purposes.
+// For production use, replace with a proper backend database and authentication service.
+
+// ===== USER MANAGEMENT =====
+
+/**
+ * Get all users from localStorage
+ * @returns {Array} Array of user objects
+ */
+function getUsers() {
+    const users = localStorage.getItem('users');
+    return users ? JSON.parse(users) : [];
+}
+
+/**
+ * Save a new user to localStorage
+ * @param {Object} user - User object {name, email, password, role}
+ * @returns {Object} The saved user with generated ID
+ */
+function saveUser(user) {
+    const users = getUsers();
+    // Generate unique ID
+    const newUser = {
+        id: 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+        ...user,
+        createdAt: new Date().toISOString()
+    };
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+    return newUser;
+}
+
+/**
+ * Get currently logged-in user from localStorage
+ * @returns {Object|null} Current user object or null if not logged in
+ */
+function getCurrentUser() {
+    const currentUser = localStorage.getItem('currentUser');
+    return currentUser ? JSON.parse(currentUser) : null;
+}
+
+/**
+ * Set the current logged-in user
+ * @param {Object} user - User object to set as current
+ */
+function setCurrentUser(user) {
+    if (user) {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+    } else {
+        localStorage.removeItem('currentUser');
+    }
+}
+
+/**
+ * Logout current user and redirect to home page
+ */
+function logout() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+}
+
+/**
+ * Check if user is logged in as Store Owner
+ * @returns {boolean} True if current user is a store owner
+ */
+function isStoreOwner() {
+    const user = getCurrentUser();
+    return user && user.role === 'Store Owner';
+}
+
+/**
+ * Check if user is logged in
+ * @returns {boolean} True if user is logged in
+ */
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+/**
+ * Require login - redirect to login page if not logged in
+ */
+function requireLogin() {
+    if (!isLoggedIn()) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    return true;
+}
+
+/**
+ * Require store owner - redirect if not store owner
+ */
+function requireStoreOwner() {
+    if (!requireLogin()) return false;
+    if (!isStoreOwner()) {
+        alert('Access denied. This page is only for store owners.');
+        window.location.href = 'index.html';
+        return false;
+    }
+    return true;
+}
+
+/**
+ * Authenticate user with email and password
+ * @param {string} email - User email
+ * @param {string} password - User password
+ * @returns {Object|null} User object if authentication successful, null otherwise
+ */
+function authenticateUser(email, password) {
+    const users = getUsers();
+    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+    return user || null;
+}
+
+/**
+ * Update user profile
+ * @param {string} userId - User ID
+ * @param {Object} updates - Object with fields to update
+ * @returns {Object|null} Updated user or null if not found
+ */
+function updateUser(userId, updates) {
+    const users = getUsers();
+    const index = users.findIndex(u => u.id === userId);
+    if (index !== -1) {
+        users[index] = { ...users[index], ...updates };
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        // Update currentUser if it's the logged-in user
+        const currentUser = getCurrentUser();
+        if (currentUser && currentUser.id === userId) {
+            setCurrentUser(users[index]);
+        }
+        
+        return users[index];
+    }
+    return null;
+}
+
+// ===== STORE MANAGEMENT (for Store Owners) =====
+
+/**
+ * Get all stores from localStorage (merges with default catalog)
+ * @returns {Array} Array of store objects
+ */
+function getAllStoresFromStorage() {
+    const stores = localStorage.getItem('stores');
+    return stores ? JSON.parse(stores) : [];
+}
+
+/**
+ * Save a new store to localStorage
+ * @param {Object} store - Store object
+ * @returns {Object} The saved store with generated ID
+ */
+function saveStoreToStorage(store) {
+    const stores = getAllStoresFromStorage();
+    const newStore = {
+        id: 'store_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+        ...store,
+        products: [],
+        productsCount: 0,
+        createdAt: new Date().toISOString()
+    };
+    stores.push(newStore);
+    localStorage.setItem('stores', JSON.stringify(stores));
+    return newStore;
+}
+
+/**
+ * Get stores owned by a specific user
+ * @param {string} ownerId - User ID of the owner
+ * @returns {Array} Array of stores owned by the user
+ */
+function getStoresByOwner(ownerId) {
+    const stores = getAllStoresFromStorage();
+    return stores.filter(store => store.ownerId === ownerId);
+}
+
+// ===== PRODUCT MANAGEMENT (for Store Owners) =====
+
+/**
+ * Get all products from localStorage (merges with default catalog)
+ * @returns {Array} Array of product objects
+ */
+function getAllProductsFromStorage() {
+    const products = localStorage.getItem('products');
+    return products ? JSON.parse(products) : [];
+}
+
+/**
+ * Save a new product to localStorage
+ * @param {Object} product - Product object
+ * @returns {Object} The saved product with generated ID
+ */
+function saveProductToStorage(product) {
+    const products = getAllProductsFromStorage();
+    const newProduct = {
+        id: 'prod_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+        slug: product.name.toLowerCase().replace(/\s+/g, '-'),
+        ...product,
+        popularity: product.sold || 0,
+        createdAt: new Date().toISOString()
+    };
+    products.push(newProduct);
+    localStorage.setItem('products', JSON.stringify(products));
+    
+    // Update store's product count
+    updateStoreProductCount(product.storeId);
+    
+    return newProduct;
+}
+
+/**
+ * Update a store's product count
+ * @param {string} storeId - Store ID
+ */
+function updateStoreProductCount(storeId) {
+    const stores = getAllStoresFromStorage();
+    const products = getAllProductsFromStorage();
+    
+    const storeIndex = stores.findIndex(s => s.id === storeId);
+    if (storeIndex !== -1) {
+        stores[storeIndex].productsCount = products.filter(p => p.storeId === storeId).length;
+        localStorage.setItem('stores', JSON.stringify(stores));
+    }
+}
+
+/**
+ * Get products by store ID
+ * @param {string} storeId - Store ID
+ * @returns {Array} Array of products for the store
+ */
+function getProductsByStore(storeId) {
+    const products = getAllProductsFromStorage();
+    return products.filter(p => p.storeId === storeId);
+}
+
+// ===== CART MANAGEMENT =====
+
+/**
+ * Get cart items from localStorage
+ * @returns {Array} Array of cart items
+ */
+function getCartItems() {
+    const cart = localStorage.getItem('cart');
+    return cart ? JSON.parse(cart) : [];
+}
+
+/**
+ * Add item to cart
+ * @param {Object} product - Product object to add
+ * @param {number} quantity - Quantity to add (default: 1)
+ */
+function addToCart(product, quantity = 1) {
+    const cart = getCartItems();
+    const existingItem = cart.find(item => item.id === product.id);
+    
+    if (existingItem) {
+        existingItem.quantity += quantity;
+    } else {
+        cart.push({
+            ...product,
+            quantity: quantity
+        });
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+}
+
+/**
+ * Remove item from cart
+ * @param {string} productId - Product ID to remove
+ */
+function removeFromCart(productId) {
+    let cart = getCartItems();
+    cart = cart.filter(item => item.id !== productId);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+}
+
+/**
+ * Update cart item quantity
+ * @param {string} productId - Product ID
+ * @param {number} quantity - New quantity
+ */
+function updateCartQuantity(productId, quantity) {
+    const cart = getCartItems();
+    const item = cart.find(item => item.id === productId);
+    
+    if (item) {
+        if (quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            item.quantity = quantity;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+    }
+}
+
+/**
+ * Clear all items from cart
+ */
+function clearCart() {
+    localStorage.setItem('cart', JSON.stringify([]));
+    updateCartCount();
+}
+
+/**
+ * Update cart count badge in navigation
+ */
+function updateCartCount() {
+    const cartCountElements = document.querySelectorAll('#nav-cart-count, .cart-count-badge');
+    const cart = getCartItems();
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    
+    cartCountElements.forEach(element => {
+        if (element) {
+            element.textContent = totalItems;
+            element.style.display = totalItems > 0 ? 'inline' : 'none';
+        }
+    });
+}
+
+// ===== NAVIGATION & UI HELPERS =====
+
+/**
+ * Update navigation bar based on login status
+ * Call this on page load to show/hide login/logout/profile links
+ */
+function updateNavigation() {
+    const user = getCurrentUser();
+    
+    // Update cart count
+    updateCartCount();
+    
+    // Update login/logout links
+    const loginLinks = document.querySelectorAll('.nav-login-link');
+    const signupLinks = document.querySelectorAll('.nav-signup-link');
+    const profileLinks = document.querySelectorAll('.nav-profile-link');
+    const logoutLinks = document.querySelectorAll('.nav-logout-link');
+    const ownerDashboardLinks = document.querySelectorAll('.nav-owner-dashboard-link');
+    
+    if (user) {
+        // User is logged in
+        loginLinks.forEach(el => el.style.display = 'none');
+        signupLinks.forEach(el => el.style.display = 'none');
+        profileLinks.forEach(el => el.style.display = 'inline-block');
+        logoutLinks.forEach(el => el.style.display = 'inline-block');
+        
+        // Show owner dashboard link only for store owners
+        if (user.role === 'Store Owner') {
+            ownerDashboardLinks.forEach(el => el.style.display = 'inline-block');
+        } else {
+            ownerDashboardLinks.forEach(el => el.style.display = 'none');
+        }
+    } else {
+        // User is not logged in
+        loginLinks.forEach(el => el.style.display = 'inline-block');
+        signupLinks.forEach(el => el.style.display = 'inline-block');
+        profileLinks.forEach(el => el.style.display = 'none');
+        logoutLinks.forEach(el => el.style.display = 'none');
+        ownerDashboardLinks.forEach(el => el.style.display = 'none');
+    }
+}
+
+// ===== INITIALIZATION =====
+
+/**
+ * Initialize default data if localStorage is empty
+ * This provides sample stores and products for immediate use
+ */
+function initializeDefaultData() {
+    // Only initialize if no custom data exists
+    if (getAllStoresFromStorage().length === 0) {
+        // Default stores will be loaded from storesCatalog below
+        localStorage.setItem('stores', JSON.stringify([]));
+    }
+    
+    if (getAllProductsFromStorage().length === 0) {
+        // Default products will be loaded from productsCatalog below
+        localStorage.setItem('products', JSON.stringify([]));
+    }
+    
+    if (getUsers().length === 0) {
+        // Create a demo store owner and customer
+        saveUser({
+            name: 'Demo Owner',
+            email: 'owner@cartex.com',
+            password: 'owner123',
+            role: 'Store Owner'
+        });
+        
+        saveUser({
+            name: 'Demo Customer',
+            email: 'customer@cartex.com',
+            password: 'customer123',
+            role: 'Customer'
+        });
+    }
+}
+
+// Initialize data on script load
+initializeDefaultData();
+
+// ========================================
+// PRODUCT & STORE CATALOGS
+// ========================================
+
 // Centralized product catalog with popularity and location data
 const productsCatalog = [
     { id: 1, name: "Apple", slug: "apple", storeId: "storeA", price: 1.99, image: "assets/images/apple.jpg", category: "Groceries", popularity: 1250, distance: 0.8 },

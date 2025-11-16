@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Cartex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Cartex</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="stores.html" class="nav-link">Stores</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="cart.html" class="nav-link">Cart <span id="nav-cart-count" class="cart-count-badge">0</span></a>
+            <a href="signup.html" class="nav-link nav-signup-link">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Login Form -->
+        <div class="auth-container">
+            <h1>Login to Cartex</h1>
+            <p class="auth-subtitle">Welcome back! Please login to your account.</p>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your password"
+                        required
+                        minlength="6"
+                    >
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+                <div id="successMessage" class="success-message" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html" class="link">Sign Up</a></p>
+                <p class="demo-info">
+                    <strong>Demo Accounts:</strong><br>
+                    Owner: owner@cartex.com / owner123<br>
+                    Customer: customer@cartex.com / customer123
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Update navigation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+
+            const loginForm = document.getElementById('loginForm');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+
+            // Handle login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Get form values
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+
+                // Clear previous messages
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+
+                // Validate inputs
+                if (!email || !password) {
+                    errorMessage.textContent = 'Please enter both email and password.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+
+                // Authenticate user
+                const user = authenticateUser(email, password);
+
+                if (user) {
+                    // Login successful
+                    setCurrentUser(user);
+                    successMessage.textContent = 'Login successful! Redirecting...';
+                    successMessage.style.display = 'block';
+
+                    // Redirect based on user role
+                    setTimeout(() => {
+                        if (user.role === 'Store Owner') {
+                            window.location.href = 'owner-dashboard.html';
+                        } else {
+                            window.location.href = 'index.html';
+                        }
+                    }, 1000);
+                } else {
+                    // Login failed
+                    errorMessage.textContent = 'Invalid email or password. Please try again.';
+                    errorMessage.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

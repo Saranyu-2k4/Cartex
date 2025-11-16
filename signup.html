@@ -84,5 +84,94 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        // Update navigation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+        });
+
+        // Tab switching function
+        function switchTab(tab) {
+            const customerTab = document.getElementById('customerTab');
+            const storeOwnerTab = document.getElementById('storeOwnerTab');
+            const customerForm = document.getElementById('customerForm');
+            const storeOwnerForm = document.getElementById('storeOwnerForm');
+            const successMessage = document.getElementById('successMessage');
+
+            // Hide success message when switching tabs
+            successMessage.style.display = 'none';
+
+            if (tab === 'customer') {
+                customerTab.classList.add('active');
+                storeOwnerTab.classList.remove('active');
+                customerForm.classList.add('active');
+                storeOwnerForm.classList.remove('active');
+            } else {
+                customerTab.classList.remove('active');
+                storeOwnerTab.classList.add('active');
+                customerForm.classList.remove('active');
+                storeOwnerForm.classList.add('active');
+            }
+        }
+
+        // Handle signup form submission
+        function handleSignup(event, userType) {
+            event.preventDefault();
+
+            const form = event.target;
+            const successMessage = document.getElementById('successMessage');
+
+            // Get form values
+            const name = form.querySelector('[name="name"]').value.trim();
+            const email = form.querySelector('[name="email"]').value.trim();
+            const password = form.querySelector('[name="password"]').value;
+
+            // Validation
+            if (!name || !email || !password) {
+                alert('Please fill in all fields');
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return false;
+            }
+
+            // Check if email already exists
+            const existingUsers = getUsers();
+            const emailExists = existingUsers.some(u => u.email.toLowerCase() === email.toLowerCase());
+            if (emailExists) {
+                alert('An account with this email already exists. Please login instead.');
+                return false;
+            }
+
+            // Create user object
+            const role = userType === 'customer' ? 'Customer' : 'Store Owner';
+            const newUser = saveUser({
+                name: name,
+                email: email,
+                password: password,
+                role: role
+            });
+
+            // Auto-login
+            setCurrentUser(newUser);
+
+            // Show success message
+            successMessage.style.display = 'block';
+            successMessage.textContent = `Sign up successful! Welcome to Cartex, ${name}!`;
+
+            // Redirect based on role
+            setTimeout(() => {
+                if (role === 'Store Owner') {
+                    window.location.href = 'owner-dashboard.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }, 1500);
+
+            return false;
+        }
+    </script>
 </body>
 </html>

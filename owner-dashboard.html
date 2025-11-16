@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - Cartex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Cartex</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="stores.html" class="nav-link">Stores</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="cart.html" class="nav-link">Cart <span id="nav-cart-count" class="cart-count-badge">0</span></a>
+            <a href="owner-dashboard.html" class="nav-link active nav-owner-dashboard-link">Owner Dashboard</a>
+            <a href="profile.html" class="nav-link nav-profile-link">Profile</a>
+            <a href="#" class="nav-link nav-logout-link" onclick="logout(); return false;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Store Owner Dashboard</h1>
+                <p class="dashboard-welcome">Welcome, <span id="ownerName"></span>!</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="totalStores">0</h3>
+                    <p>My Stores</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalProducts">0</h3>
+                    <p>Total Products</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalSales">0</h3>
+                    <p>Total Sales</p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="dashboard-actions">
+                <a href="add-store.html" class="btn btn-primary">
+                    <span>➕</span> Add New Store
+                </a>
+            </div>
+
+            <!-- My Stores Section -->
+            <div class="dashboard-section">
+                <h2>My Stores</h2>
+                <div id="myStoresGrid" class="stores-grid">
+                    <!-- Stores will be loaded dynamically -->
+                </div>
+                <div id="noStoresMessage" class="empty-state" style="display:none;">
+                    <p>You haven't added any stores yet.</p>
+                    <a href="add-store.html" class="btn btn-primary">Add Your First Store</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Require store owner access
+            if (!requireStoreOwner()) return;
+
+            updateNavigation();
+            loadDashboard();
+        });
+
+        function loadDashboard() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            // Display owner name
+            document.getElementById('ownerName').textContent = user.name;
+
+            // Get owner's stores
+            const myStores = getStoresByOwner(user.id);
+            const allProducts = getAllProductsFromStorage();
+
+            // Calculate stats
+            const myStoreIds = myStores.map(s => s.id);
+            const myProducts = allProducts.filter(p => myStoreIds.includes(p.storeId));
+            const totalSales = myProducts.reduce((sum, p) => sum + (p.sold || 0), 0);
+
+            // Update stats
+            document.getElementById('totalStores').textContent = myStores.length;
+            document.getElementById('totalProducts').textContent = myProducts.length;
+            document.getElementById('totalSales').textContent = totalSales;
+
+            // Display stores
+            const storesGrid = document.getElementById('myStoresGrid');
+            const noStoresMessage = document.getElementById('noStoresMessage');
+
+            if (myStores.length === 0) {
+                storesGrid.style.display = 'none';
+                noStoresMessage.style.display = 'block';
+            } else {
+                storesGrid.style.display = 'grid';
+                noStoresMessage.style.display = 'none';
+                storesGrid.innerHTML = myStores.map(store => createStoreCard(store)).join('');
+            }
+        }
+
+        function createStoreCard(store) {
+            const products = getProductsByStore(store.id);
+            const productCount = products.length;
+            
+            return `
+                <div class="owner-store-card">
+                    <h3>${store.name}</h3>
+                    <div class="store-rating">${'⭐'.repeat(Math.floor(store.rating))}</div>
+                    <p class="store-description">${store.description}</p>
+                    <div class="store-meta">
+                        <span>📦 Category: ${store.category}</span>
+                        <span>🛍️ ${productCount} Products</span>
+                        <span>📍 ${store.distance} km away</span>
+                    </div>
+                    <div class="store-actions">
+                        <a href="add-product.html?storeId=${store.id}" class="btn btn-secondary">Add Product</a>
+                        <button onclick="viewStoreProducts('${store.id}')" class="btn btn-primary">View Products</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewStoreProducts(storeId) {
+            // Redirect to products page filtered by this store
+            window.location.href = `products.html?store=${storeId}`;
+        }
+    </script>
+</body>
+</html>

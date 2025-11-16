@@ -15,7 +15,11 @@
             <a href="stores.html" class="nav-link">Stores</a>
             <a href="products.html" class="nav-link active">Products</a>
             <a href="cart.html" class="nav-link">Cart <span id="nav-cart-count" class="cart-count-badge">0</span></a>
-            <a href="signup.html" class="nav-link">Sign Up</a>
+            <a href="owner-dashboard.html" class="nav-link nav-owner-dashboard-link" style="display:none;">Owner Dashboard</a>
+            <a href="login.html" class="nav-link nav-login-link">Login</a>
+            <a href="signup.html" class="nav-link nav-signup-link">Sign Up</a>
+            <a href="profile.html" class="nav-link nav-profile-link" style="display:none;">Profile</a>
+            <a href="#" class="nav-link nav-logout-link" style="display:none;" onclick="logout(); return false;">Logout</a>
         </div>
     </nav>
 
@@ -100,5 +104,11 @@
     <div id="cartNotification" class="cart-notification">Item added to cart!</div>
 
     <script src="script.js"></script>
+    <script>
+        // Update navigation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+        });
+    </script>
 </body>
 </html>
