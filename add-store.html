@@ -64,19 +64,32 @@
                     ></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label for="storeDistance">Distance (km) *</label>
-                    <input 
-                        type="number" 
-                        id="storeDistance" 
-                        name="distance" 
-                        required
-                        min="0" 
-                        step="0.1"
-                        value="1.0"
-                        placeholder="Distance from center"
-                    >
-                    <small class="form-help">Distance from your business center in kilometers</small>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="storeLatitude">Latitude *</label>
+                        <input 
+                            type="number" 
+                            id="storeLatitude" 
+                            name="latitude" 
+                            required
+                            step="any"
+                            placeholder="e.g., 40.7128"
+                        >
+                        <small class="form-help">Store's latitude coordinate</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storeLongitude">Longitude *</label>
+                        <input 
+                            type="number" 
+                            id="storeLongitude" 
+                            name="longitude" 
+                            required
+                            step="any"
+                            placeholder="e.g., -74.0060"
+                        >
+                        <small class="form-help">Store's longitude coordinate</small>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -156,7 +169,8 @@
             const storeName = document.getElementById('storeName').value.trim();
             const category = document.getElementById('storeCategory').value;
             const description = document.getElementById('storeDescription').value.trim();
-            const distance = parseFloat(document.getElementById('storeDistance').value);
+            const latitude = parseFloat(document.getElementById('storeLatitude').value);
+            const longitude = parseFloat(document.getElementById('storeLongitude').value);
 
             // Validation
             if (!storeName || !category || !description) {
@@ -171,24 +185,38 @@
                 return;
             }
 
-            if (distance < 0) {
-                errorMsg.textContent = 'Distance must be a positive number';
+            if (isNaN(latitude) || isNaN(longitude)) {
+                errorMsg.textContent = 'Please enter valid latitude and longitude coordinates';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (latitude < -90 || latitude > 90) {
+                errorMsg.textContent = 'Latitude must be between -90 and 90';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (longitude < -180 || longitude > 180) {
+                errorMsg.textContent = 'Longitude must be between -180 and 180';
                 errorMsg.style.display = 'block';
                 return;
             }
 
             // Create store object
             // IMPORTANT: Rating starts at 0 and can only be updated by customers through reviews
+            // Distance will be calculated dynamically based on customer's location
             const storeData = {
                 name: storeName,
                 shortName: storeName,
                 category: category,
                 description: description,
+                latitude: latitude,
+                longitude: longitude,
                 rating: 0,
                 ratingCount: 0,
                 ratingStars: '',
                 reviews: [],
-                distance: distance,
                 imageBase64: uploadedImageBase64,
                 ownerId: user.id
             };

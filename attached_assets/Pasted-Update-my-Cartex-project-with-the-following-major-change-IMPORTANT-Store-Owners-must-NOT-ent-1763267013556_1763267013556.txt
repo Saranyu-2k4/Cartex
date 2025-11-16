@@ -1,0 +1,168 @@
+Update my Cartex project with the following major change:
+
+⚠️ IMPORTANT: Store Owners must NOT enter distance manually.  
+Distance should be automatically calculated based on:
+
+- Customer’s current location (using browser geolocation API)
+- Store’s latitude + longitude (entered by store owner)
+- Use the Haversine formula in JavaScript to calculate distances (in km)
+
+---------------------------------------------------------
+UPDATE: ADD STORE PAGE (add-store.html)
+---------------------------------------------------------
+
+Store owners should fill:
+
+- Store Name
+- Category
+- Description
+- Store Latitude (number input)
+- Store Longitude (number input)
+- Drag-and-drop store image upload (Base64)
+- NO rating field
+- NO distance field
+
+The stored JSON object must be:
+
+{
+  id,
+  ownerId,
+  name,
+  category,
+  description,
+  latitude,
+  longitude,
+  imageBase64,
+  rating: 0,
+  ratingCount: 0,
+  reviews: []
+}
+
+Save into localStorage.
+
+---------------------------------------------------------
+CUSTOMER LOCATION + DISTANCE CALCULATION
+---------------------------------------------------------
+
+Whenever the customer opens:
+
+- stores.html
+- products.html (when showing store info)
+
+Call:
+
+navigator.geolocation.getCurrentPosition()
+
+Store customer coordinates as:
+
+customerLocation = { lat, lon }
+
+Then run the Haversine formula for each store:
+
+function getDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371; // KM
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a =
+      Math.sin(dLat/2) ** 2 +
+      Math.cos(lat1 * Math.PI/180) *
+      Math.cos(lat2 * Math.PI/180) *
+      Math.sin(dLon/2) ** 2;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
+}
+
+Each store object displayed must also include:
+
+store.distance = getDistance(customerLat, customerLon, store.latitude, store.longitude)
+
+Distance shown as:
+
+“Distance: X km”
+
+Rounded to 1 decimal.
+
+---------------------------------------------------------
+STORES PAGE (stores.html) UPDATES
+---------------------------------------------------------
+
+Left-side filters must use the auto-calculated distance:
+
+- Distance Range Slider should now filter by actual distance:
+  (0–50 km)
+- Sort Options:
+  - Nearest First (use distance)
+  - Highest Rated
+  - Most Popular (ratingCount)
+
+Store cards show:
+- Image
+- Store Name
+- Category
+- Distance (auto-calculated)
+- Rating
+- "View Products" button
+
+Center title:
+High Rated Stores Near You
+(Make centered, shiny black gradient text)
+
+---------------------------------------------------------
+PRODUCTS PAGE (products.html)
+---------------------------------------------------------
+
+If store distance is shown here:
+- Use the same auto-calculated distance value.
+
+---------------------------------------------------------
+ADD PRODUCT (add-product.html)
+---------------------------------------------------------
+
+No distance needed here.
+Product uses storeId to associate with store.
+
+---------------------------------------------------------
+RATINGS (NO CHANGE EXCEPT DISTANCE LOGIC)
+---------------------------------------------------------
+
+Store Owners cannot add ratings.  
+Only customers can add ratings & reviews.
+
+---------------------------------------------------------
+JAVASCRIPT UPDATES (script.js)
+---------------------------------------------------------
+
+Add global helper:
+
+getCustomerLocation(callback)
+
+that fetches geolocation and stores in localStorage:
+
+localStorage.setItem("customerLocation", JSON.stringify({ lat, lon }));
+
+Add:
+
+calculateStoreDistances()
+- Loop through all stores
+- Compute distance using Haversine
+- Save updated store.distance into memory (not saved permanently)
+
+Update Stores page initialization:
+- Wait for geolocation
+- Then compute distances
+- Then apply filters & sorting
+- Then render store list
+
+---------------------------------------------------------
+DELIVERABLE
+---------------------------------------------------------
+
+Output updated code for:
+- add-store.html (with latitude/longitude inputs)
+- stores.html (using calculated distance)
+- script.js (with geolocation + Haversine + distance integration)
+- style.css changes only if needed
+
+Keep the shiny black & white theme.
+
+Make everything work with localStorage and no backend.

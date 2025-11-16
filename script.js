@@ -346,6 +346,119 @@ function updateCartCount() {
     });
 }
 
+// ===== GEOLOCATION & DISTANCE CALCULATION =====
+
+/**
+ * Get customer's current location using browser geolocation API
+ * @param {Function} callback - Callback function receives {lat, lon} or error
+ */
+function getCustomerLocation(callback) {
+    // Check if geolocation is available
+    if (!navigator.geolocation) {
+        callback(null, 'Geolocation is not supported by your browser');
+        return;
+    }
+
+    // Try to get cached location first
+    const cachedLocation = localStorage.getItem('customerLocation');
+    const cacheTime = localStorage.getItem('customerLocationTime');
+    const now = Date.now();
+    const CACHE_DURATION = 30 * 60 * 1000; // 30 minutes
+
+    // Use cached location if it's recent
+    if (cachedLocation && cacheTime && (now - parseInt(cacheTime)) < CACHE_DURATION) {
+        callback(JSON.parse(cachedLocation), null);
+        return;
+    }
+
+    // Get fresh location
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            const location = {
+                lat: position.coords.latitude,
+                lon: position.coords.longitude
+            };
+            // Cache the location
+            localStorage.setItem('customerLocation', JSON.stringify(location));
+            localStorage.setItem('customerLocationTime', now.toString());
+            callback(location, null);
+        },
+        (error) => {
+            let errorMessage = 'Unable to get your location';
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    errorMessage = 'Location permission denied. Please enable location access.';
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    errorMessage = 'Location information unavailable.';
+                    break;
+                case error.TIMEOUT:
+                    errorMessage = 'Location request timed out.';
+                    break;
+            }
+            callback(null, errorMessage);
+        },
+        {
+            enableHighAccuracy: false,
+            timeout: 10000,
+            maximumAge: 0
+        }
+    );
+}
+
+/**
+ * Calculate distance between two coordinates using Haversine formula
+ * @param {number} lat1 - Latitude of first point
+ * @param {number} lon1 - Longitude of first point
+ * @param {number} lat2 - Latitude of second point
+ * @param {number} lon2 - Longitude of second point
+ * @returns {number} Distance in kilometers
+ */
+function getDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371; // Earth's radius in kilometers
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) ** 2;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+}
+
+/**
+ * Calculate distances for all stores based on customer location
+ * @param {Object} customerLocation - Customer's location {lat, lon}
+ * @returns {Array} Stores with calculated distance property
+ */
+function calculateStoreDistances(customerLocation) {
+    // Get all stores from both catalog and custom stores
+    const customStores = getAllStoresFromStorage();
+    const allStores = [...storesCatalog, ...customStores];
+
+    // Calculate distance for each store
+    return allStores.map(store => {
+        if (store.latitude !== undefined && store.longitude !== undefined) {
+            const distance = getDistance(
+                customerLocation.lat,
+                customerLocation.lon,
+                store.latitude,
+                store.longitude
+            );
+            return {
+                ...store,
+                distance: Math.round(distance * 10) / 10 // Round to 1 decimal
+            };
+        }
+        // For old stores without lat/lon, use default distance
+        return {
+            ...store,
+            distance: store.distance || 5.0
+        };
+    });
+}
+
 // ===== IMAGE UPLOAD HELPERS =====
 
 /**
