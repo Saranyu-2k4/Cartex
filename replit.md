@@ -102,8 +102,14 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
         - Real-time updates from localStorage
     - **Add Store Page (`add-store.html`):** Store creation form for owners
         - **Security:** Role verification and owner-only access control
-        - Create new stores with name, category, description, latitude, and longitude
-        - **Geolocation Input:** Store owners enter coordinates; distances calculated dynamically for each customer
+        - Create new stores with name, category, description, and location
+        - **Interactive Map Location Picker:** Leaflet.js map with OpenStreetMap tiles
+            - Click map to drop pin at store location
+            - Draggable marker to fine-tune position
+            - Map centers on store owner's detected location (or NYC fallback)
+            - Real-time coordinate display shows selected latitude/longitude
+            - Error handling for Leaflet load failures with clear user feedback
+            - No manual coordinate entry required
         - **Drag-and-Drop Image Upload:** 800KB file size limit with Base64 conversion and localStorage quota protection
         - Automatic ID generation and rating initialization (starts at 0, updated by customer reviews only)
         - Success/error messaging with form reset
@@ -147,4 +153,10 @@ Cartex is built as a static, client-side only website using Vanilla HTML5, CSS3,
 - **Security Model:** Client-side authentication with role verification, ownership validation, and access control checks to prevent unauthorized actions.
 
 ## External Dependencies
-None. The project is built entirely with Vanilla HTML, CSS, and JavaScript, demonstrating a zero-dependency approach to web development.
+- **Leaflet.js (v1.9.4):** Interactive map library for store location selection
+  - Loaded via CDN with integrity hashes for security
+  - Uses free OpenStreetMap tiles (no API key required)
+  - Only loaded on add-store.html page
+  - Graceful error handling if CDN fails to load
+
+All other functionality is built entirely with Vanilla HTML, CSS, and JavaScript.
